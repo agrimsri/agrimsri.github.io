@@ -123,11 +123,8 @@ img{display:block;max-width:100%}
 .role li:before{content:"";position:absolute;left:0;top:.8em;width:.55rem;height:1px;background:var(--soft)}
 
 /* ───────── 8. About ───────── */
-.about-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(2rem,7vw,6rem);align-items:start}
-.portrait{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:.92;transition:opacity .6s,transform 1.2s var(--ease)}
-.portrait:hover img{opacity:1;transform:scale(1.03)}
-.pull{font:400 clamp(1.9rem,3.8vw,3.1rem)/1.12 var(--serif);letter-spacing:-.025em;color:var(--strong);margin-bottom:2.25rem;text-wrap:balance}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,7vw,6rem);align-items:start}
+.pull{font:400 clamp(1.9rem,3.8vw,3.1rem)/1.12 var(--serif);letter-spacing:-.025em;color:var(--strong);text-wrap:balance}
 .about-text{display:grid;gap:1.1rem;max-width:38rem}
 .about-text .intro{font-size:1.2rem;color:var(--strong)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
@@ -171,7 +168,7 @@ img{display:block;max-width:100%}
 .foot a{transition:color .25s}.foot a:hover{color:var(--strong)}
 
 /* ───────── 12. Responsive ───────── */
-@media(max-width:1000px){.about-grid{grid-template-columns:1fr}.portrait{max-width:280px}.edu-grid{grid-template-columns:1fr}}
+@media(max-width:1000px){.about-grid{grid-template-columns:1fr}.edu-grid{grid-template-columns:1fr}}
 @media(max-width:800px){
   .nav a:not(.btn){display:none}.nav .btn{display:none}.burger{display:grid}
   .role{grid-template-columns:1fr;gap:.6rem}.role .when{padding:0}
@@ -319,9 +316,9 @@ img{display:block;max-width:100%}
         <h2 class="serif">Curious by nature.<br><em>Grounded in the details.</em></h2>
       </div>
       <div class="about-grid">
-        <figure class="portrait" data-reveal><img src="assets/portrait-grayscale.webp" alt="Portrait of Agrim Srivastava" loading="lazy" decoding="async"></figure>
+        
+        <blockquote class="pull" data-reveal>“Good systems make room for people to think, learn, and do more meaningful work.”</blockquote>
         <div>
-          <blockquote class="pull" data-reveal>“Good systems make room for people to think, learn, and do more meaningful work.”</blockquote>
           <div class="about-text" data-reveal>
             <p class="intro">I’m a software engineer and an undergraduate at IIT Madras, interested in how careful engineering can make complex things feel clear.</p>
             <p>I work across applied AI, full-stack products, and the infrastructure that supports them.</p>
