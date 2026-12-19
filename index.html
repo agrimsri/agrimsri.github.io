@@ -1,298 +1,590 @@
 <!doctype html>
-<html lang="en" data-theme="dusk">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preload" as="image" href="assets/portrait-dither.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/portrait-grayscale.webp" fetchpriority="high">
-  <meta name="theme-color" content="#090b14">
-  <meta name="description" content="Agrim Srivastava is a software engineer and IIT Madras student building thoughtful AI systems, developer tools, and full-stack products.">
-  <meta property="og:title" content="Agrim Srivastava — Systems with a human pulse">
-  <meta property="og:description" content="A quiet tour through the things I build, teach, and keep learning.">
-  <meta property="og:type" content="website">
-  <title>Agrim Srivastava — Systems with a human pulse</title>
-  <script>document.documentElement.classList.add('js')</script>
-  <noscript><style>.welcome-gate{display:none!important}</style></noscript>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z' fill='%23d4c2a1'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <style>
-    html,body{background:#090b14;color:#ece9e1}
-    :root{color-scheme:dark;--ink:#ece9e1;--soft:#bdbbb4;--faint:#a5a39d;--line:rgba(236,233,225,.12);--surface:rgba(255,255,255,.035);--bg0:#090b14;--bg1:#111923;--glow:#b7bceb;--accent:#d4c2a1;--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"DM Mono",monospace;--ease:cubic-bezier(.16,1,.3,1);--gutter:clamp(1.25rem,6vw,6.5rem);--max:1240px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:8vh}body{margin:0;min-width:320px;font-family:var(--sans);font-size:16px;line-height:1.65;letter-spacing:-.01em;overflow-x:clip;transition:color .7s ease,background-color .9s ease}body:before{position:fixed;inset:0;z-index:-2;content:"";pointer-events:none;background:radial-gradient(ellipse at 74% 8%,rgba(135,139,195,.1),transparent 42%),linear-gradient(155deg,var(--bg0),var(--bg1) 54%,var(--bg0));transition:background 1.2s ease}body:after{position:fixed;inset:-50%;z-index:10;content:"";pointer-events:none;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");animation:grain 8s steps(8) infinite}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offset:5px}::selection{background:rgba(183,188,235,.35);color:var(--ink)}img{display:block;max-width:100%}.skip{position:fixed;z-index:30;top:1rem;left:1rem;padding:.7rem 1rem;background:var(--ink);color:#111;border-radius:99px;transform:translateY(-160%)}.skip:focus{transform:none}.mono,.eyebrow,.meta,.nav-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}.muted{color:var(--soft)}.faint{color:var(--faint)}
-    @keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-2%,1%)}40%{transform:translate(1%,-2%)}60%{transform:translate(2%,1%)}80%{transform:translate(-1%,2%)}}@keyframes orbit{to{transform:rotate(1turn)}}@keyframes pulse{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}@keyframes mote{0%{transform:translateY(10px);opacity:0}20%,80%{opacity:.8}100%{transform:translateY(-22px);opacity:0}}
-    .world{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.world canvas{width:100%;height:100%;opacity:.8}.world-orb{position:absolute;width:min(48vw,640px);aspect-ratio:1;top:4vh;right:-15vw;border-radius:50%;border:1px solid rgba(221,227,241,.09);box-shadow:inset 0 0 80px rgba(183,188,235,.035),0 0 100px rgba(183,188,235,.025)}.world-orb:before,.world-orb:after{content:"";position:absolute;border:1px solid rgba(221,227,241,.07);border-radius:50%;inset:11%}.world-orb:after{inset:25%}.page{position:relative;z-index:1}.wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}.section{position:relative;padding:clamp(8rem,17vh,14rem) 0;isolation:isolate}.section:before{position:absolute;z-index:-1;inset:0;content:"";opacity:0;transition:opacity 1.2s ease;background:radial-gradient(ellipse at 72% 40%,color-mix(in srgb,var(--glow) 9%,transparent),transparent 62%)}.section.is-active:before{opacity:1}.section-head{display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start;margin-bottom:clamp(3rem,8vw,7rem)}.section-index{padding-top:.7rem;color:var(--accent)}.section h2{max-width:850px;margin:0;font:400 clamp(2.6rem,6vw,5.5rem)/1.02 var(--serif);letter-spacing:-.035em;text-wrap:balance}.section h2 em{font-weight:400}.section-intro{max-width:470px;grid-column:2;margin:1.25rem 0 0;color:var(--soft);font-size:1rem}.rule{height:1px;background:var(--line)}
-    .compass{position:fixed;z-index:20;top:50%;left:1.2rem;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:.42rem;padding:.55rem .42rem;border:1px solid var(--line);border-radius:999px;background:rgba(13,16,27,.66);backdrop-filter:blur(14px);box-shadow:0 16px 54px rgba(0,0,0,.17)}.compass a,.compass button{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--soft);opacity:.65;transition:background .35s ease,color .35s ease,opacity .35s ease,transform .5s var(--ease)}.compass a:hover,.compass button:hover,.compass [aria-current="location"]{opacity:1;color:var(--accent);background:rgba(255,255,255,.075);transform:scale(1.05)}.compass svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}.compass .tools{border-top:1px solid var(--line);padding-top:.4rem;margin-top:.15rem}.compass button{width:38px;height:38px}.tooltip{position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-4px,-50%);padding:.35rem .65rem;border:1px solid var(--line);border-radius:5px;background:#141722;color:var(--ink);font:11px var(--mono);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.compass a:hover .tooltip,.compass button:hover .tooltip{opacity:1;transform:translate(0,-50%)}
-    .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:5rem var(--gutter) 7rem}.hero-inner{position:relative;width:min(100%,var(--max));margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.8fr);align-items:center;gap:clamp(2rem,7vw,8rem);padding-left:4vw}.hero-copy{position:relative;z-index:2;padding-block:4rem}.hero-kicker{display:flex;align-items:center;gap:.8rem;color:var(--soft);margin:0 0 2.2rem;animation:arrive 1s var(--ease) both}.hero-kicker:before{content:"";width:34px;height:1px;background:var(--accent)}.hero h1{margin:0;max-width:800px;font:250 clamp(4rem,10vw,9rem)/.86 var(--serif);letter-spacing:-.055em;text-wrap:balance;text-shadow:0 14px 40px rgba(0,0,0,.18);animation:arrive 1.25s .08s var(--ease) both}.hero h1 span{display:block;color:#c6c5d9;font-style:italic;font-weight:260}.hero-lede{max-width:440px;margin:2.4rem 0 2.1rem;color:var(--soft);font-size:clamp(1rem,1.4vw,1.12rem);animation:arrive 1.15s .2s var(--ease) both}.hero-links{display:flex;gap:1.65rem;align-items:center;animation:arrive 1s .3s var(--ease) both}.text-link{position:relative;display:inline-flex;align-items:center;gap:.55rem;padding:.28rem 0;color:var(--ink);font-size:.9rem}.text-link:after{position:absolute;bottom:0;left:0;width:100%;height:1px;content:"";background:var(--accent);transform:scaleX(.32);transform-origin:left;transition:transform .45s var(--ease)}.text-link:hover:after,.text-link:focus-visible:after{transform:scaleX(1)}.text-link span{color:var(--accent);transition:transform .3s}.text-link:hover span{transform:translate(3px,-3px)}.portrait-stage{position:absolute;z-index:0;right:-1.5%;top:50%;width:min(64vw,760px);height:auto;aspect-ratio:1;min-height:0;display:grid;place-items:center;pointer-events:auto;transform:translateY(-50%);opacity:.94}.portrait-stage canvas{position:relative;z-index:1;width:100%;height:100%;display:block;opacity:.94}.portrait-static{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;opacity:calc(.76 * (1 - var(--portrait-reveal, 0)));pointer-events:none;transition:opacity .12s linear}.scroll-cue{position:absolute;bottom:2.5rem;left:50%;display:grid;justify-items:center;gap:.6rem;transform:translateX(-50%);color:var(--faint);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}.scroll-cue i{height:38px;width:1px;background:linear-gradient(var(--glow),transparent);animation:mote 2.5s 0.5s infinite}
-    @keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes portraitBreath{from{opacity:.86}to{opacity:1}}
-    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(3rem,10vw,10rem);align-items:start}.pull-quote{margin:0;font:300 clamp(2rem,4.4vw,4.15rem)/1.11 var(--serif);letter-spacing:-.035em;text-wrap:balance}.pull-quote em{color:#c7d9e7}.about-prose{padding-top:1rem;max-width:490px;color:var(--soft)}.about-prose p:first-child{margin-top:0;color:var(--ink);font-size:1.11rem}.about-prose p{margin:0 0 1.4rem}.values{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:2.5rem}.value{padding:.48rem .78rem;border:1px solid var(--line);border-radius:99px;color:var(--soft);font:10px var(--mono);letter-spacing:.06em}
-    .project-list{display:grid;gap:1.25rem}.project{--mx:70%;--my:20%;position:relative;display:grid;grid-template-columns:.48fr 1fr;gap:clamp(1.5rem,5vw,5rem);min-height:270px;padding:clamp(1.6rem,4.3vw,3.4rem);overflow:hidden;border:1px solid var(--line);border-radius:28px;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(240,137,74,.105),transparent 54%),linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.015));box-shadow:inset 0 1px rgba(255,255,255,.035);transition:border-color .5s ease,transform .6s var(--ease),background-color .6s}.project:nth-child(even){grid-template-columns:1fr .48fr}.project:nth-child(even) .project-mark{order:2}.project:hover{transform:translateY(-4px);border-color:rgba(240,137,74,.35)}.project-mark{position:relative;min-height:190px;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 56%,rgba(240,137,74,.22),transparent 63%),linear-gradient(145deg,rgba(8,10,16,.28),rgba(8,10,16,.7))}.project-mark:before,.project-mark:after{position:absolute;content:"";width:160px;aspect-ratio:1;border:1px solid rgba(244,193,107,.23);border-radius:50%;transform:rotate(-23deg) scaleX(1.32)}.project-mark:after{width:205px;transform:rotate(52deg) scaleX(1.15);border-color:rgba(240,137,74,.17)}.project-mark b{position:relative;z-index:1;color:rgba(244,193,107,.92);font:italic 300 clamp(3.8rem,7vw,6.2rem)/1 var(--serif);letter-spacing:-.08em}.project:nth-child(2) .project-mark{background:radial-gradient(ellipse at 50% 50%,rgba(110,194,190,.19),transparent 62%),linear-gradient(145deg,rgba(8,10,16,.28),rgba(8,10,16,.7))}.project:nth-child(2) .project-mark b{color:#a3d4d0}.project:nth-child(3) .project-mark{background:radial-gradient(ellipse at 50% 50%,rgba(183,188,235,.19),transparent 62%),linear-gradient(145deg,rgba(8,10,16,.28),rgba(8,10,16,.7))}.project:nth-child(3) .project-mark b{color:#c6c5d9}.project-copy{align-self:center;max-width:490px}.project-copy h3{margin:.55rem 0 .7rem;font:350 clamp(1.65rem,3vw,2.45rem)/1.05 var(--serif);letter-spacing:-.025em}.project-copy p{max-width:48ch;margin:0;color:var(--soft);font-size:.94rem}.project-meta{display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--faint)}.project-meta .mono{font-size:.63rem}.project-tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem}.project-tools span{padding:.34rem .58rem;border:1px solid var(--line);border-radius:99px;color:var(--soft);font:10px var(--mono)}.project-actions{display:flex;gap:1.2rem;margin-top:1.4rem}.project-actions a{color:#f4c16b;font-size:.84rem}.project-actions a:hover{text-decoration:underline;text-underline-offset:4px}.work-note{max-width:540px;margin:2.5rem 0 0 auto;color:var(--faint);font-size:.83rem;text-align:right}
-    .river{position:relative;display:grid;gap:1.4rem}.river:before{position:absolute;left:50%;top:0;bottom:0;width:1px;content:"";background:linear-gradient(transparent,rgba(110,194,190,.48) 8%,rgba(110,194,190,.25) 90%,transparent)}.role{position:relative;width:calc(50% - 3.3rem);padding:1.6rem 1.7rem 1.7rem;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:transform .5s var(--ease),border-color .4s}.role:nth-child(even){margin-left:auto}.role:hover{transform:translateY(-3px);border-color:rgba(110,194,190,.35)}.role:before{position:absolute;top:1.9rem;right:-3.78rem;width:10px;height:10px;content:"";border:2px solid #0c1a1e;border-radius:50%;background:var(--accent);box-shadow:0 0 17px color-mix(in srgb,var(--accent) 55%,transparent)}.role:nth-child(even):before{right:auto;left:-3.78rem}.role h3{margin:.35rem 0 .55rem;font:350 clamp(1.4rem,2.4vw,1.95rem)/1.12 var(--serif)}.role p{margin:0;color:var(--soft);font-size:.9rem}.role .meta{color:#9bcac6;font-size:.64rem}.role + .role{margin-top:2.1rem}.role:nth-child(even)+.role{margin-top:0}
-    .ground-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,9vw,9rem)}.study-card{position:relative;padding:clamp(1.5rem,4vw,2.6rem);border:1px solid var(--line);border-radius:24px;background:linear-gradient(140deg,rgba(255,255,255,.045),rgba(255,255,255,.012));overflow:hidden}.study-card:after{position:absolute;right:-55px;bottom:-55px;width:220px;height:220px;content:"";border:1px solid rgba(201,184,143,.2);border-radius:50%;box-shadow:0 0 0 15px rgba(201,184,143,.035),0 0 0 32px rgba(201,184,143,.025)}.study-card .eyebrow{color:#b2ad92}.study-card h3{position:relative;z-index:1;margin:.7rem 0 .4rem;font:350 clamp(1.6rem,3vw,2.4rem)/1.1 var(--serif)}.study-card p{position:relative;z-index:1;max-width:43ch;margin:.7rem 0 0;color:var(--soft);font-size:.92rem}.study-line{display:flex;gap:.8rem;align-items:center;margin-top:1.4rem;color:var(--soft);font-size:.82rem}.study-line:before{width:7px;height:7px;content:"";border-radius:50%;background:#8da16a;box-shadow:0 0 12px rgba(141,161,106,.5)}.soil{display:flex;flex-direction:column;gap:0}.soil-row{display:grid;grid-template-columns:104px 1fr;gap:1.2rem;padding:1.12rem 0;border-bottom:1px solid var(--line)}.soil-row:first-child{border-top:1px solid var(--line)}.soil-row dt{padding-top:.18rem;color:#a9a28a;font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase}.soil-row dd{margin:0;color:var(--soft);font-size:.9rem}.principle{display:grid;grid-template-columns:28px 1fr;gap:.7rem;margin-top:1.5rem;color:var(--ink);font:italic 1.12rem var(--serif)}.principle span{color:#9daa7e;font:11px var(--mono);padding-top:.25rem}
-    .contact{padding-bottom:4rem}.contact-stage{position:relative;min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(2rem,8vw,6rem);overflow:hidden;border:1px solid var(--line);border-radius:36px;background:radial-gradient(ellipse at 76% 42%,rgba(183,188,235,.12),transparent 48%),linear-gradient(155deg,rgba(255,255,255,.035),rgba(255,255,255,.005))}.contact-stars{position:absolute;inset:0;pointer-events:none}.contact-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e1e3f0;box-shadow:0 0 10px 2px rgba(183,188,235,.38);animation:pulse 4.2s var(--phase,0s) ease-in-out infinite}.contact-stage .eyebrow{position:relative;color:var(--accent)}.contact h2{position:relative;max-width:810px;margin:1.7rem 0;font:250 clamp(3.4rem,9vw,8rem)/.9 var(--serif);letter-spacing:-.06em}.contact h2 em{color:#c6c5d9;font-weight:260}.contact-text{position:relative;max-width:440px;color:var(--soft)}.contact-links{position:relative;display:flex;gap:1.1rem 2rem;flex-wrap:wrap;margin-top:1.6rem}.contact-links a{font-size:.92rem}.contact-links a:hover{color:var(--accent)}.footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.7rem .2rem 0;color:var(--faint);font:10px var(--mono);letter-spacing:.08em}.back-top{color:var(--soft)}.back-top:hover{color:var(--accent)}
-    .js [data-reveal]{opacity:0;transform:translateY(18px);filter:blur(3px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}.js [data-reveal].seen{opacity:1;transform:none;filter:none}
-    
-    @media(max-width:1000px){.compass{top:auto;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);flex-direction:row;padding:.42rem .62rem;gap:.25rem}.compass .tools{display:flex;gap:.1rem;border-top:0;border-left:1px solid var(--line);padding:0 0 0 .35rem;margin:0 0 0 .18rem}.compass a,.compass button{width:40px;height:40px}.tooltip{top:auto;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px)}.compass a:hover .tooltip,.compass button:hover .tooltip{transform:translate(-50%,0)}body{padding-bottom:env(safe-area-inset-bottom)}.hero-inner{padding-left:1rem;grid-template-columns:1fr minmax(240px,.72fr);gap:2rem}}
-    @media(max-width:700px){:root{--gutter:1.25rem}.section{padding:7.5rem 0}.hero{min-height:100svh;min-height:100dvh;padding:5rem var(--gutter) 8rem}.hero-inner{position:relative;grid-template-columns:1fr;gap:1rem;padding:0}.hero-copy{padding:2.8rem .25rem 0}.hero h1{font-size:clamp(4.25rem,17vw,7rem)}.hero-kicker{margin-bottom:1.45rem}.hero-lede{margin:1.6rem 0}.portrait-stage{position:relative;right:auto;top:auto;width:min(94vw,450px);height:auto;aspect-ratio:1;min-height:0;margin:-1.3rem auto 0;opacity:.9;transform:none;z-index:1}.portrait-stage canvas{display:none}.portrait-stage .portrait-static{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;object-fit:contain;opacity:1;transition:none}.hero-kicker,.hero h1,.hero-lede,.hero-links{animation:none;opacity:1}.section-head{grid-template-columns:1fr;gap:1rem;margin-bottom:3rem}.section-intro{grid-column:1;margin-top:0}.section h2{font-size:clamp(2.5rem,12vw,4.4rem)}.about-grid,.ground-grid{grid-template-columns:1fr;gap:2.5rem}.pull-quote{font-size:clamp(2.2rem,9vw,3.6rem)}.project,.project:nth-child(even){grid-template-columns:1fr;gap:1.5rem;min-height:0;padding:1.1rem;border-radius:22px}.project:nth-child(even) .project-mark{order:0}.project-mark{min-height:180px}.project-copy{padding:.2rem .4rem .5rem}.project-meta{font-size:.62rem}.work-note{text-align:left}.river:before{left:6px}.role,.role:nth-child(even){width:auto;margin-left:2rem!important}.role:before,.role:nth-child(even):before{left:-2.48rem;right:auto}.role+.role{margin-top:0}.study-card{padding:1.5rem}.soil-row{grid-template-columns:82px 1fr;gap:.75rem}.contact-stage{min-height:68svh;padding:2rem 1.35rem;border-radius:26px}.contact h2{font-size:clamp(3.5rem,17vw,6rem)}.footer{padding-bottom:5rem;align-items:flex-start;flex-direction:column}.scroll-cue{bottom:6rem}.world-orb{width:78vw;right:-34vw;top:7vh}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.portrait-stage{animation:none}.portrait-stage canvas{opacity:.7}.portrait-stage .portrait-static{animation:none;opacity:.9}}@media(prefers-reduced-motion:reduce) and (max-width:700px){.portrait-stage canvas{opacity:0}.portrait-stage .portrait-static{transition:none}}
-    @media(max-height:700px) and (min-width:701px){.hero{min-height:760px}.hero h1{font-size:clamp(4rem,8vw,7.5rem)}.portrait-stage{width:min(40vw,480px)}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js [data-reveal]{opacity:1;transform:none;filter:none}.world canvas{display:none}}
-    @media print{body{background:#fff;color:#111}body:before,body:after,.world,.compass,.scroll-cue{display:none!important}.section{padding:2rem 0;break-inside:avoid}.hero{min-height:0}.project,.role,.study-card,.contact-stage{background:#fff;border-color:#ccc}.muted,.faint,.section-intro,.project-copy p,.role p,.study-card p{color:#333}}
-  </style>
-  <style>
-    .compass a,.compass button{width:44px;height:44px}.compass .tools button{width:44px;height:44px}.compass a:focus-visible .tooltip,.compass button:focus-visible .tooltip{opacity:1;transform:translate(0,-50%)}
-    .experience-list{display:grid;gap:1.2rem}.experience .role{width:auto;margin:0!important;padding:clamp(1.35rem,3.3vw,2.35rem);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.014));box-shadow:inset 0 1px rgba(255,255,255,.035)}.experience .role:before{display:none}.role-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}.role-mark{color:var(--accent);font:italic 1.35rem var(--serif)}.experience .role h3{margin:.8rem 0 .45rem;font:400 clamp(1.6rem,3vw,2.25rem)/1.05 var(--serif);letter-spacing:-.025em}.role-lede{margin:0 0 1rem!important;color:var(--ink)!important;font-weight:600}.experience .role>p:not(.role-lede),.role-details p,.role-points{max-width:78ch;color:var(--soft);font-size:.98rem;line-height:1.65}.role-details{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.8rem;padding-top:1.5rem;border-top:1px solid var(--line)}.role-details h4{margin:0 0 .45rem;color:#a4d5d0;font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase}.role-details p{margin:0}.role-points{padding-left:1.1rem;margin:.85rem 0 0}.role-points li{padding-left:.25rem;margin:.35rem 0}.experience .role:not(.role-featured){padding-block:1.8rem}
-    .projects-section{position:relative;height:800vh;height:800svh;isolation:isolate;--glow:#f7a265;--accent:#f4c16b}.projects-section:before{position:absolute;z-index:-1;inset:0;content:"";background:radial-gradient(ellipse at 78% 46%,rgba(240,137,74,.085),transparent 62%)}.projects-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(.65rem,1.5vh,1rem);overflow:hidden;padding:clamp(3rem,6vh,4rem) 0 clamp(3rem,6vh,4rem)}.projects-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem}.projects-heading .section-index{margin:0 0 .7rem;color:var(--accent)}.projects-heading h2{max-width:620px;margin:0;font:400 clamp(2.5rem,5vw,4.6rem)/.92 var(--serif);letter-spacing:-.035em}.projects-heading h2 em{font-weight:400}.projects-window{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}.project-track{display:flex;align-items:center;gap:clamp(1rem,2vw,1.75rem);width:max-content;padding:0;will-change:transform}.project-slide{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:min(78vw,1060px);height:clamp(460px,54svh,560px);padding:clamp(1.4rem,3vw,2.5rem);overflow:visible;border:1px solid rgba(var(--card-rgb),.28);border-radius:30px;background:radial-gradient(520px circle at 9% 45%,rgba(var(--card-rgb),.13),transparent 56%),linear-gradient(142deg,rgba(255,255,255,.045),rgba(255,255,255,.012));box-shadow:inset 0 1px rgba(255,255,255,.055),0 28px 84px rgba(0,0,0,.17);transition:border-color .35s ease,background-color .35s ease}.project-slide:hover{border-color:rgba(var(--card-rgb),.6)}.project-slide:hover .art-caption{opacity:.08;transition:opacity .2s ease}.slide-meta{display:flex;justify-content:space-between;gap:1rem;color:var(--soft);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.slide-main{display:grid;grid-template-columns:minmax(210px,.7fr) minmax(0,1fr);align-items:center;gap:clamp(1.7rem,4vw,4.5rem);flex:1}.slide-art{position:relative;aspect-ratio:1/.95;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.2rem,2.5vw,2rem);overflow:hidden;border:1px solid rgba(var(--card-rgb),.2);border-radius:22px;background:radial-gradient(ellipse at 50% 46%,rgba(var(--card-rgb),.18),transparent 63%),linear-gradient(145deg,rgba(7,9,15,.22),rgba(7,9,15,.53))}.slide-art:before,.slide-art:after{position:absolute;content:"";width:62%;aspect-ratio:1;left:19%;top:17%;border:1px solid rgba(var(--card-rgb),.26);border-radius:50%;transform:scaleX(1.26) rotate(-25deg)}.slide-art:after{width:83%;left:8%;top:8%;opacity:.6;transform:scaleX(.74) rotate(35deg)}.art-number{position:relative;z-index:1;color:var(--card);font:italic 400 clamp(5.5rem,12vw,10rem)/.72 var(--serif);letter-spacing:-.07em}.art-caption{position:relative;z-index:1;max-width:12ch;color:var(--soft);font:400 clamp(1.1rem,2vw,1.6rem)/1.05 var(--serif)}.slide-art i,.slide-art b{position:absolute;z-index:1;top:28%;right:25%;width:8px;height:8px;border-radius:50%;background:var(--card);box-shadow:0 0 20px 6px rgba(var(--card-rgb),.38)}.slide-art b{top:auto;right:auto;bottom:26%;left:26%;width:5px;height:5px;opacity:.6}.slide-copy{position:relative;max-width:550px}.slide-copy>.eyebrow{margin:0;color:var(--card);font-size:.65rem}.slide-copy h3{margin:.5rem 0 .65rem;font:400 clamp(2.3rem,4.2vw,4rem)/.96 var(--serif);letter-spacing:-.035em;text-wrap:balance}.slide-summary{max-width:50ch;margin:0;color:var(--ink);font-size:1.03rem;line-height:1.55}.build-note{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line)}.build-note h4{margin:0 0 .35rem;color:var(--card);font:500 .65rem var(--mono);letter-spacing:.11em;text-transform:uppercase}.build-note p{margin:0;color:var(--soft);font-size:.93rem;line-height:1.55}.slide-links{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:1.15rem}.slide-links>a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:.9rem;text-decoration:underline;text-decoration-color:rgba(var(--card-rgb),.58);text-underline-offset:4px}.slide-links>a:hover{color:var(--card)}.projects-controls{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto;display:flex;align-items:center;gap:1.2rem}.project-position{min-width:56px;margin:0;color:var(--soft);font:11px var(--mono);letter-spacing:.08em}.project-position span{color:var(--ink)}.project-position i{display:inline-block;width:18px;height:1px;margin:0 5px 3px;background:var(--line)}.project-progress{height:1px;flex:1;background:var(--line)}.project-progress span{display:block;width:12.5%;height:2px;background:var(--accent);transform-origin:left;transition:width .16s linear}.project-buttons{display:flex;gap:.55rem}.project-buttons button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.025);color:var(--ink);font-size:1.2rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}.project-buttons button:hover{background:rgba(255,255,255,.09);border-color:rgba(244,193,107,.5);transform:translateY(-2px)}.project-buttons button:disabled{opacity:.35;cursor:not-allowed;transform:none}
-    
-    @media(max-width:1000px){.compass{max-width:calc(100vw - 1rem);overflow:visible}.compass .tooltip{display:none}.compass a,.compass button,.compass .tools button{width:44px;height:44px}.experience .section-head{margin-bottom:3rem}}
-    @media(max-width:700px){.experience-list{gap:.85rem}.experience .role{padding:1.25rem;border-radius:19px}.role-details{grid-template-columns:1fr;gap:1.25rem}.experience .role>p:not(.role-lede),.role-details p,.role-points{font-size:.9rem}.projects-section{height:800vh;height:800svh}.projects-stage{justify-content:flex-start;gap:.75rem;padding:5.4rem 0 5.5rem}.projects-heading{align-items:start;display:block}.projects-heading h2{font-size:clamp(2.55rem,10vw,3.4rem)}.projects-window{flex:1;min-height:0;display:flex;align-items:center}.project-track{height:100%;align-items:center;gap:1rem}.project-slide{width:100%;height:min(55svh,520px);min-height:450px;padding:1.1rem;border-radius:22px}.slide-meta{font-size:9px;letter-spacing:.035em}.slide-main{display:block;overflow-y:auto;overscroll-behavior:contain}.slide-art{display:none}.slide-copy{max-width:none}.slide-copy h3{font-size:2.35rem}.slide-summary{font-size:.95rem}.build-note{margin-top:1rem;padding-top:.8rem}.build-note p{font-size:.86rem}.build-note h4{font-size:.6rem}.slide-links{gap:.45rem .8rem;margin-top:.7rem}.slide-links>a{font-size:.82rem}.projects-controls{gap:.7rem}.project-position{min-width:45px;font-size:10px}.project-buttons{gap:.3rem}.project-buttons button{width:42px;height:42px}.compass{gap:.1rem;padding:.35rem .4rem}.compass a,.compass button,.compass .tools button{width:42px;height:42px}.compass .tools{padding-left:.25rem;margin-left:.1rem}.compass .tools button{width:42px;height:42px}}
-    @media(max-height:760px) and (min-width:701px){.projects-stage{padding:2rem 0;gap:.5rem}.projects-heading h2{font-size:clamp(2.4rem,4vw,3.5rem)}.project-slide{height:420px;min-height:420px}}
-    @media(max-width:370px){.compass{transform:translateX(-50%) scale(.91);transform-origin:center bottom}.project-slide{width:87vw;min-height:430px;padding:.9rem}.slide-copy h3{font-size:2.1rem}}
-    @media(prefers-reduced-motion:reduce){.projects-stage{position:sticky}.project-track{will-change:auto}.project-slide,.project-buttons button{transition:none!important}}
-    html:not(.js) .projects-section{height:auto}html:not(.js) .projects-stage{position:relative;height:auto;overflow:visible;padding-block:5rem}html:not(.js) .projects-window{overflow-x:auto}html:not(.js) .project-track{transform:none!important}html:not(.js) .project-slide{height:auto;min-height:480px}html:not(.js) .project-buttons{display:none}
-  
-    .welcome-overlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 50%,rgba(135,139,195,.08),transparent 65%),#090b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;pointer-events:none;opacity:1;visibility:visible;transition:opacity .85s cubic-bezier(.16,1,.3,1),visibility .85s}
-    .welcome-overlay.is-ready{opacity:0;visibility:hidden}
-    .welcome-mark{position:relative;display:flex;align-items:center;justify-content:center;width:200px;height:48px}
-    .welcome-star{width:26px;height:26px;filter:drop-shadow(0 0 14px rgba(212,194,161,.65));animation:starBreathe 2.4s ease-in-out infinite}
-    .welcome-horizon{position:absolute;left:50%;top:50%;height:1px;width:0;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,rgba(212,194,161,.6) 50%,transparent);transition:width .9s cubic-bezier(.16,1,.3,1),opacity .75s ease}
-    .welcome-mark.is-drawn .welcome-horizon{width:160px}
-    .welcome-label{margin:0;font-size:.68rem;letter-spacing:.26em;color:var(--soft);opacity:0;transform:translateY(6px);transition:opacity .65s ease,transform .65s var(--ease)}
-    .welcome-label.is-visible{opacity:.85;transform:translateY(0)}
-    @keyframes starBreathe{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.12);opacity:1;filter:drop-shadow(0 0 20px rgba(212,194,161,.95))}}
-    @media(prefers-reduced-motion:reduce){.welcome-star{animation:none}.welcome-overlay{transition-duration:.3s}}
-  </style>
-  <style>
-    html.intro-active{overflow:hidden}
-    .welcome-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;isolation:isolate;pointer-events:auto;color:#f4f0e8}
-    .welcome-curtain{position:absolute;inset-block:0;width:50.1%;background:radial-gradient(ellipse at 50% 50%,rgba(116,133,188,.11),transparent 60%),#090b14;transition:transform .82s cubic-bezier(.76,0,.18,1);transition-delay:.94s}
-    .welcome-curtain--left{left:0;border-right:1px solid rgba(217,219,240,.13)}
-    .welcome-curtain--right{right:0;border-left:1px solid rgba(217,219,240,.13)}
-    .welcome-copy{position:relative;z-index:2;text-align:center;opacity:1;transform:translateY(0);transition:opacity .24s ease,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:.72s}
-    .welcome-kicker{display:block;margin-bottom:.65rem;color:rgba(228,229,239,.58);font:10px var(--mono);letter-spacing:.22em;text-transform:uppercase}
-    .welcome-title{margin:0;font:400 clamp(3.8rem,10vw,7.5rem)/.9 var(--serif);letter-spacing:-.045em}
-    .welcome-light{position:absolute;z-index:3;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:#fff9e9;opacity:0;box-shadow:0 0 12px 5px rgba(255,246,215,.84),0 0 42px 16px rgba(191,205,255,.38);transform:translate(-50%,-50%)}
-    .welcome-light:after{position:absolute;top:4px;width:min(44vw,620px);height:1px;content:"";background:linear-gradient(90deg,transparent,rgba(255,248,223,.7),rgba(184,202,255,.14));filter:blur(.35px)}
-    .welcome-light--left:after{right:4px;transform:translateX(-100%)}
-    .welcome-light--right:after{left:4px;transform:rotate(180deg)}
-    .welcome-gate.is-opening .welcome-curtain--left{transform:translateX(-102%)}
-    .welcome-gate.is-opening .welcome-curtain--right{transform:translateX(102%)}
-    .welcome-gate.is-opening .welcome-copy{opacity:0;transform:translateY(-8px);transition-delay:.64s}
-    .welcome-gate.is-opening .welcome-light--left{animation:welcome-travel-left .92s cubic-bezier(.3,.7,.2,1) forwards}
-    .welcome-gate.is-opening .welcome-light--right{animation:welcome-travel-right .92s cubic-bezier(.3,.7,.2,1) forwards}
-    @keyframes welcome-travel-left{0%{opacity:0;transform:translate(-50%,-50%) translateX(0)}12%{opacity:1}100%{opacity:.92;transform:translate(-50%,-50%) translateX(-48vw)}}
-    @keyframes welcome-travel-right{0%{opacity:0;transform:translate(-50%,-50%) translateX(0)}12%{opacity:1}100%{opacity:.92;transform:translate(-50%,-50%) translateX(48vw)}}
-    .welcome-gate.is-gone{display:none}
-    @media(prefers-reduced-motion:reduce){.welcome-curtain,.welcome-copy{transition:none!important}.welcome-light{display:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agrim Srivastava — Systems with a human pulse</title>
+<meta name="description" content="Agrim Srivastava is a software engineer and IIT Madras student building thoughtful AI systems, developer tools, and full-stack products.">
+<meta property="og:title" content="Agrim Srivastava — Systems with a human pulse">
+<meta property="og:description" content="A quiet tour through the things I build, teach, and keep learning.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<script>
+/* Set theme before first paint: saved choice, else system preference. */
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f5f5f3':'#111111'})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z' fill='%23d4c2a1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ───────── 1. Tokens ───────── */
+:root{
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1120px; --gutter:clamp(1.25rem,5vw,2.5rem);
+  --space:clamp(5rem,12vw,10rem);
+}
+[data-theme=dark]{color-scheme:dark;--bg:#111;--ink:#d2d2d2;--strong:#f1f1ee;--soft:#8c8c8c;--surface:#181818;--line:#2a2a2a;--glow:rgba(255,255,255,.06);--btn:#f1f1ee;--btn-ink:#0b0b0c}
+[data-theme=light]{color-scheme:light;--bg:#f5f5f3;--ink:#1e1e1e;--strong:#0d0d0d;--soft:#6a6a66;--surface:#ecece8;--line:#dcdcd7;--glow:rgba(0,0,0,.05);--btn:#171717;--btn-ink:#fafaf8}
+
+/* ───────── 2. Base ───────── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
+body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color .25s,color .25s}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,figure,blockquote{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--strong);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:100;padding:.6rem 1rem;background:var(--btn);color:var(--btn-ink);border-radius:6px;transition:top .2s}
+.skip:focus{top:1rem}
+.mono{font:400 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.02;color:var(--strong)}
+.serif em{font-style:italic;color:var(--soft)}
+.section{padding-block:var(--space);border-top:1px solid var(--line)}
+.section-head{display:grid;gap:1.25rem;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.section-head h2{font-size:clamp(2.6rem,6.5vw,5.2rem)}
+.section-head p.lead{max-width:34rem;color:var(--soft)}
+
+/* ───────── 3. Buttons ───────── */
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1.25rem;border-radius:4px;font-weight:500;font-size:.95rem;letter-spacing:-.005em;transition:filter .25s,box-shadow .25s,color .25s,border-color .25s,background-color .25s}
+.btn.primary{background:linear-gradient(rgba(120,160,210,.3),rgba(30,30,34,0) 45%,rgba(255,190,140,.3)),var(--btn);color:var(--btn-ink);box-shadow:inset 0 1px rgba(255,255,255,.2),0 1px 3px rgba(5,6,10,.25)}
+.btn.primary:hover{filter:brightness(1.1);box-shadow:inset 0 1px rgba(255,255,255,.3),0 4px 18px rgba(120,150,190,.22)}
+.btn.ghost{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{color:var(--strong);box-shadow:inset 0 0 0 1px var(--soft)}
+
+/* ───────── 4. Header ───────── */
+.bar{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s,backdrop-filter .3s}
+.bar.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;height:4rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:500;color:var(--strong);font-size:.95rem}
+.brand svg{width:18px;height:18px;fill:#d4c2a1;transition:transform .6s var(--ease)}
+.brand:hover svg{transform:rotate(90deg)}
+.nav{display:flex;align-items:center;gap:1.6rem}
+.nav a:not(.btn){position:relative;font-size:.9rem;color:var(--soft);transition:color .25s;padding:.5rem 0}
+.nav a:not(.btn):hover,.nav a.active{color:var(--strong)}
+.nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:.1rem;height:1px;background:currentColor}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .25s}
+.icon-btn:hover{background:var(--surface)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.moon{display:block}.sun{display:none}
+[data-theme=light] .moon{display:none}[data-theme=light] .sun{display:block}
+.burger{display:none}
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(360px,calc(100% - 3rem));padding:5.5rem 1.5rem 1.5rem;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;transform:translateX(100%);transition:transform .45s var(--ease),visibility .45s}
+.drawer.open{visibility:visible;transform:none}
+.drawer .close{position:absolute;top:.6rem;right:.8rem}
+.drawer nav{display:flex;flex-direction:column}
+.drawer nav a{font:400 2.3rem/1.1 var(--serif);letter-spacing:-.02em;color:var(--strong);padding:.55rem 0;opacity:0;transform:translateX(20px);transition:opacity .2s,transform .2s}
+.drawer.open nav a{opacity:1;transform:none;transition:opacity .5s calc(.12s + var(--i)*.05s),transform .6s var(--ease) calc(.12s + var(--i)*.05s)}
+
+/* ───────── 5. Hero ───────── */
+.hero{position:relative;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:7rem var(--gutter) 8rem;overflow:hidden}
+.hero .mono{margin-bottom:1.75rem}
+.hero h1{width:min(100%,1100px);margin:0 auto}
+.hl-text{display:block;font:400 clamp(3.4rem,19vw,11rem)/.98 var(--serif);letter-spacing:-.035em;color:var(--strong)}
+.hl-text span{display:block}
+#hl{display:none;width:100%;height:auto;aspect-ratio:1400/300}
+.hl-on #hl{display:block}
+.hl-on .hl-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .tag{max-width:30rem;margin:1.75rem auto 0;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.45;color:var(--soft);text-wrap:balance}
+.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:2.5rem}
+.orn{position:absolute;left:0;right:0;bottom:0;width:100%;height:44px;color:var(--line);pointer-events:none}
+.orn *{vector-effect:non-scaling-stroke}
+.scroll-hint{position:absolute;left:50%;bottom:4.2rem;transform:translateX(-50%)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.js .hero .mono{animation:rise .9s .1s var(--ease) both}
+.js .hero .tag{animation:rise .9s .9s var(--ease) both}
+.js .hero .cta{animation:rise .9s 1.1s var(--ease) both}
+
+/* ───────── 6. Reveal motion ───────── */
+.js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* ───────── 7. Experience ───────── */
+.role{display:grid;grid-template-columns:minmax(150px,.32fr) 1fr;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(2rem,4vw,3rem);border-top:1px solid var(--line)}
+.role:first-child{border-top:0;padding-top:0}
+.role .when{padding-top:.55rem}
+.role h3{font:400 clamp(1.7rem,3.2vw,2.4rem)/1.1 var(--serif);letter-spacing:-.02em;color:var(--strong)}
+.role .org{margin:.5rem 0 1.25rem;color:var(--soft)}
+.role p+p,.role p+ul{margin-top:1rem}
+.role h4{margin:1.4rem 0 .35rem;font-weight:500;font-size:.95rem;color:var(--strong)}
+.role ul{display:grid;gap:.6rem;margin-top:1rem}
+.role li{position:relative;padding-left:1.3rem}
+.role li:before{content:"";position:absolute;left:0;top:.8em;width:.55rem;height:1px;background:var(--soft)}
+
+/* ───────── 8. About ───────── */
+.about-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(2rem,7vw,6rem);align-items:start}
+.portrait{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:.92;transition:opacity .6s,transform 1.2s var(--ease)}
+.portrait:hover img{opacity:1;transform:scale(1.03)}
+.pull{font:400 clamp(1.9rem,3.8vw,3.1rem)/1.12 var(--serif);letter-spacing:-.025em;color:var(--strong);margin-bottom:2.25rem;text-wrap:balance}
+.about-text{display:grid;gap:1.1rem;max-width:38rem}
+.about-text .intro{font-size:1.2rem;color:var(--strong)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.chips li{padding:.4rem .85rem;border:1px solid var(--line);border-radius:99px;font-size:.85rem;color:var(--soft);transition:color .25s,border-color .25s}
+.chips li:hover{color:var(--strong);border-color:var(--soft)}
+
+/* ───────── 9. Projects ───────── */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.tile{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;gap:1rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid var(--line);border-radius:8px;background:radial-gradient(520px circle at var(--mx) var(--my),var(--glow),transparent 60%),var(--surface);transition:border-color .3s,transform .5s var(--ease)}
+.tile:hover{border-color:var(--soft)}
+.tile.wide{grid-column:span 2}
+.tile .top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.tile h3{font:400 clamp(1.9rem,3.4vw,2.8rem)/1.05 var(--serif);letter-spacing:-.025em;color:var(--strong)}
+.tile .name{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin-top:.25rem}
+.tile .name b{font-weight:500;color:var(--strong)}
+.tile .desc{color:var(--ink)}
+.tile .detail{margin-top:auto;padding-top:1.1rem;border-top:1px solid var(--line);color:var(--soft);font-size:.97rem}
+.tile .detail h4{margin:0 0 .4rem;font-weight:500;font-size:.95rem;color:var(--strong)}
+.tile .repo{display:inline-flex;align-items:center;min-height:44px;margin-top:.25rem;color:var(--strong);font-weight:500;font-size:.95rem;border-bottom:1px solid transparent;width:max-content;transition:border-color .25s,gap .3s}
+.tile .repo:hover{border-color:currentColor}
+.tile.wide .detail{max-width:46rem}
+
+/* ───────── 10. Education ───────── */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,6rem)}
+.study h3{font:400 clamp(1.7rem,3vw,2.3rem)/1.1 var(--serif);letter-spacing:-.02em;color:var(--strong);margin:.75rem 0 1rem}
+.study p+p{margin-top:1.25rem}
+.skills{display:grid}
+.skills div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding-block:1.1rem;border-top:1px solid var(--line)}
+.skills div:last-child{border-bottom:1px solid var(--line)}
+.skills dt{padding-top:.2rem}.skills dd{margin:0}
+.creed{margin-top:clamp(3rem,7vw,5.5rem);display:flex;gap:1.25rem;align-items:baseline;justify-content:center;text-align:center}
+.creed span{color:#d4c2a1;font-size:1.4rem}
+.creed p{font:italic 400 clamp(1.4rem,2.6vw,2.1rem)/1.2 var(--serif);color:var(--soft);max-width:40rem;text-wrap:balance}
+
+/* ───────── 11. Contact ───────── */
+.contact{padding-bottom:3rem}
+.contact h2{font-size:clamp(3.2rem,10vw,8.5rem);margin:1.25rem 0 1.75rem}
+.contact p.lead{max-width:34rem;color:var(--soft);margin-bottom:2.5rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:clamp(4rem,9vw,7rem);padding-top:1.5rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--soft)}
+.foot a{transition:color .25s}.foot a:hover{color:var(--strong)}
+
+/* ───────── 12. Responsive ───────── */
+@media(max-width:1000px){.about-grid{grid-template-columns:1fr}.portrait{max-width:280px}.edu-grid{grid-template-columns:1fr}}
+@media(max-width:800px){
+  .nav a:not(.btn){display:none}.nav .btn{display:none}.burger{display:grid}
+  .role{grid-template-columns:1fr;gap:.6rem}.role .when{padding:0}
+  .grid{grid-template-columns:1fr}.tile.wide{grid-column:auto}
+}
+@media(max-width:480px){.skills div{grid-template-columns:1fr;gap:.25rem}.hero .cta .btn{width:100%;justify-content:center}.scroll-hint{display:none}}
+
+/* ───────── 13. Reduced motion & print ───────── */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+@media print{.bar,.drawer,.scrim,.orn,.scroll-hint{display:none}body{background:#fff;color:#111}.section{padding-block:2rem;break-inside:avoid}.js [data-reveal]{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <div class="welcome-gate" id="welcome-gate" role="status" aria-label="Welcome">
-    <div class="welcome-curtain welcome-curtain--left" aria-hidden="true"></div>
-    <div class="welcome-curtain welcome-curtain--right" aria-hidden="true"></div>
-    <div class="welcome-copy"><span class="welcome-kicker">Agrim Srivastava · portfolio</span><p class="welcome-title">Welcome</p></div>
-    <span class="welcome-light welcome-light--left" aria-hidden="true"></span>
-    <span class="welcome-light welcome-light--right" aria-hidden="true"></span>
-  </div>
-  <div id="welcome-overlay" class="welcome-overlay" aria-hidden="true">
-    <div class="welcome-mark">
-      <svg class="welcome-star" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z" fill="#d4c2a1"/>
-      </svg>
-      <div class="welcome-horizon"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="home">
+  <div class="wrap bar-in">
+    <a class="brand" href="#home" aria-label="Agrim Srivastava, back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z"/></svg>
+      Agrim Srivastava
+    </a>
+    <div style="display:flex;align-items:center;gap:.25rem">
+      <nav class="nav" aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education &amp; skills</a>
+        <a href="#contact">Contact</a>
+        <a class="btn ghost" href="assets/Agrim_Srivastava_Resume.pdf" style="min-height:36px;padding:0 .9rem;font-size:.85rem">Resume</a>
+      </nav>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.1A8.5 8.5 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn burger" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg>
+      </button>
     </div>
-    <p class="welcome-label mono">Agrim Srivastava</p>
   </div>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="world" aria-hidden="true"><canvas id="stars"></canvas><span class="world-orb"></span></div>
-  <nav class="compass" aria-label="Page sections">
-    <a href="#experience" aria-label="Experience" aria-current="location"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M4 12h16M10 12v2h4v-2"/></svg><span class="tooltip">Experience</span></a>
-    <a href="#about" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c.4-4 2.8-6 7-6s6.6 2 7 6"/></svg><span class="tooltip">About</span></a>
-    <a href="#projects" aria-label="Projects"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg><span class="tooltip">Projects</span></a>
-    <a href="#education" aria-label="Education and skills"><svg viewBox="0 0 24 24"><path d="M3 9 12 4l9 5-9 5-9-5Z"/><path d="M6 11v5c3 3 9 3 12 0v-5M21 9v6"/></svg><span class="tooltip">Education &amp; skills</span></a>
-    <a href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM4 7l8 6 8-6"/></svg><span class="tooltip">Contact</span></a>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true" inert>
+  <button class="icon-btn close" id="close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <nav>
+    <a style="--i:0" href="#experience">Experience</a>
+    <a style="--i:1" href="#about">About</a>
+    <a style="--i:2" href="#projects">Projects</a>
+    <a style="--i:3" href="#education">Education &amp; skills</a>
+    <a style="--i:4" href="#contact">Contact</a>
   </nav>
-  <main id="main" class="page">
-    <header class="hero" id="home" data-section="home">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="hero-kicker eyebrow">Software · systems · learning</p>
-          <h1>Agrim<span>Srivastava</span></h1>
-          <p class="hero-lede">I build useful software at the meeting point of intelligent systems and human problems.</p>
-          <div class="hero-links"><a class="text-link" href="#projects">Explore the projects <span aria-hidden="true">↘</span></a><a class="text-link" href="mailto:agrimsri26@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="portrait-stage">
-          <canvas id="portrait-dither" role="img" aria-label="An animated grayscale dither portrait of Agrim Srivastava"></canvas>
-          <img class="portrait-static" src="assets/portrait-dither.webp" alt="" aria-hidden="true" width="1024" height="1024" fetchpriority="high" decoding="async">
-        </div>
-      </div>
-      <a class="scroll-cue" href="#experience" aria-label="Scroll to experience"><span>Follow the thread</span><i></i></a>
-    </header>
+  <a class="btn primary" href="assets/Agrim_Srivastava_Resume.pdf" style="justify-content:center">Resume</a>
+</aside>
 
-    <section class="section experience" id="experience" data-section="experience" style="--glow:#7fd6d0;--accent:#6ec2be" aria-labelledby="experience-title">
-      <div class="wrap">
-        <header class="section-head" data-reveal><p class="section-index eyebrow">01 / Experience</p><h2 id="experience-title">People, systems,<br><em>and the work between.</em></h2><p class="section-intro">Teaching, product engineering, and a close look at what makes technology useful in real life.</p></header>
-        <div class="experience-list">
-          <article class="role role-featured" data-reveal>
-            <div class="role-top"><span class="meta">May 2026 — Present · IIT Madras</span><span class="role-mark">01</span></div>
+<main id="main">
+  <section class="hero" aria-label="Introduction">
+    <p class="mono">Software · systems · learning</p>
+    <h1>
+      <span class="hl-text"><span>Agrim</span><span>Srivastava</span></span>
+      <canvas id="hl" aria-hidden="true"></canvas>
+    </h1>
+    <p class="tag">I build useful software at the meeting point of intelligent systems and human problems.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">Explore the projects <span aria-hidden="true">↘</span></a>
+      <a class="btn ghost" href="mailto:agrimsri26@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+    </div>
+    <svg class="orn" viewBox="0 0 1440 44" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+      <g id="rosette"><circle cx="0" cy="38" r="19"/><circle cx="0" cy="38" r="10"/><ellipse cx="0" cy="38" rx="6" ry="14"/><ellipse cx="0" cy="38" rx="6" ry="14" transform="rotate(60 0 38)"/><ellipse cx="0" cy="38" rx="6" ry="14" transform="rotate(120 0 38)"/></g>
+      <use href="#rosette" x="76"/><use href="#rosette" x="720"/><use href="#rosette" x="1364"/>
+    </svg>
+  </section>
+
+  <!-- 01 Experience -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="mono">01 / Experience</p>
+        <h2 class="serif">People, systems,<br><em>and the work between.</em></h2>
+        <p class="lead">Teaching, product engineering, and a close look at what makes technology useful in real life.</p>
+      </div>
+      <div>
+        <article class="role" data-reveal>
+          <p class="mono when">May 2026 — Present · IIT Madras</p>
+          <div>
             <h3>Teaching Assistant &amp; Exam Administrator</h3>
-            <p class="role-lede">Tools in Data Science · working with S. Anand and the course team</p>
+            <p class="org">Tools in Data Science · working with S. Anand and the course team</p>
             <p>The course treats AI as a practical tool while keeping responsibility with the person using it. The emphasis is on checking generated answers, understanding system boundaries, and reasoning through the cases where a tool fails—not accepting output on trust.</p>
-            <div class="role-details"><div><h4>Assessment &amp; operations</h4><p>Help design dynamic, seed-randomized assignments and server-side checks that test whether a solution holds up when conditions change. Administer exam workflows across 19+ assessments using Cloudflare Workers, Durable Objects, and SQLite archives.</p></div><div><h4>Teaching &amp; mentorship</h4><p>Support students with Python and CLI workflows, FastAPI and Docker, local model serving with vLLM and Ollama, prompt caching, WebMCP, and multi-agent coordination. I also answer technical questions and help learners debug their own setup.</p></div></div>
-          </article>
-          <article class="role" data-reveal><div class="role-top"><span class="meta">2026 — Present · IIT Madras</span><span class="role-mark">02</span></div><h3>Tech Intern · Study Portal</h3><p class="role-lede">Student-facing infrastructure across IIT Madras programmes</p><p>I contribute to the study portal and its programme microsites, improving how course and faculty data moves from structured source files into published pages.</p><ul class="role-points"><li>Modernize static-site generation and shared portal templates.</li><li>Add schema checks that catch incomplete or inconsistent programme data before release.</li><li>Work across staged changes and production branches; contribute to the portal and IIM Udaipur microsite.</li></ul></article>
-          <article class="role" data-reveal><div class="role-top"><span class="meta">February — April 2026 · annam.ai</span><span class="role-mark">03</span></div><h3>Software Development Engineer Intern</h3><p class="role-lede">Live cohost polling and question-generation platform</p><p>I shipped seven verified production commits across the React and TypeScript platform, improving the experience for hosts, cohosts, and participants during live sessions.</p><ul class="role-points"><li>Built interval-based question generation from lecture segments and fixed the first-segment edge case.</li><li>Closed an authorization bug that allowed an unprivileged user to end a room.</li><li>Corrected participant and timer synchronization, and replaced disruptive full-page errors with non-blocking feedback.</li></ul></article>
-          <article class="role" data-reveal><div class="role-top"><span class="meta">October 2025 — January 2026 · IIT Madras</span><span class="role-mark">04</span></div><h3>Teaching Assistant Intern · Statistics</h3><p class="role-lede">Statistics for Data Science I &amp; II</p><p>Ran review sessions on probability and statistical inference, evaluated student submissions, and responded to course questions on Discourse.</p><ul class="role-points"><li>Built a citation-grounded retrieval assistant over course materials and more than 100 resolved forum threads.</li><li>Helped students connect statistical concepts with the practical details of assignments and tools.</li></ul></article>
+            <h4>Assessment &amp; operations</h4>
+            <p>Help design dynamic, seed-randomized assignments and server-side checks that test whether a solution holds up when conditions change. Administer exam workflows across 19+ assessments using Cloudflare Workers, Durable Objects, and SQLite archives.</p>
+            <h4>Teaching &amp; mentorship</h4>
+            <p>Support students with Python and CLI workflows, FastAPI and Docker, local model serving with vLLM and Ollama, prompt caching, WebMCP, and multi-agent coordination. I also answer technical questions and help learners debug their own setup.</p>
+          </div>
+        </article>
+        <article class="role" data-reveal>
+          <p class="mono when">2026 — Present · IIT Madras</p>
+          <div>
+            <h3>Tech Intern · Study Portal</h3>
+            <p class="org">Student-facing infrastructure across IIT Madras programmes</p>
+            <p>I contribute to the study portal and its programme microsites, improving how course and faculty data moves from structured source files into published pages.</p>
+            <ul>
+              <li>Modernize static-site generation and shared portal templates.</li>
+              <li>Add schema checks that catch incomplete or inconsistent programme data before release.</li>
+              <li>Work across staged changes and production branches; contribute to the portal and IIM Udaipur microsite.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role" data-reveal>
+          <p class="mono when">February — April 2026 · annam.ai</p>
+          <div>
+            <h3>Software Development Engineer Intern</h3>
+            <p class="org">Live cohost polling and question-generation platform</p>
+            <p>I shipped seven verified production commits across the React and TypeScript platform, improving the experience for hosts, cohosts, and participants during live sessions.</p>
+            <ul>
+              <li>Built interval-based question generation from lecture segments and fixed the first-segment edge case.</li>
+              <li>Closed an authorization bug that allowed an unprivileged user to end a room.</li>
+              <li>Corrected participant and timer synchronization, and replaced disruptive full-page errors with non-blocking feedback.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role" data-reveal>
+          <p class="mono when">October 2025 — January 2026 · IIT Madras</p>
+          <div>
+            <h3>Teaching Assistant Intern · Statistics</h3>
+            <p class="org">Statistics for Data Science I &amp; II</p>
+            <p>Ran review sessions on probability and statistical inference, evaluated student submissions, and responded to course questions on Discourse.</p>
+            <ul>
+              <li>Built a citation-grounded retrieval assistant over course materials and more than 100 resolved forum threads.</li>
+              <li>Helped students connect statistical concepts with the practical details of assignments and tools.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 About -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="mono">02 / About</p>
+        <h2 class="serif">Curious by nature.<br><em>Grounded in the details.</em></h2>
+      </div>
+      <div class="about-grid">
+        <figure class="portrait" data-reveal><img src="assets/portrait-grayscale.webp" alt="Portrait of Agrim Srivastava" loading="lazy" decoding="async"></figure>
+        <div>
+          <blockquote class="pull" data-reveal>“Good systems make room for people to think, learn, and do more meaningful work.”</blockquote>
+          <div class="about-text" data-reveal>
+            <p class="intro">I’m a software engineer and an undergraduate at IIT Madras, interested in how careful engineering can make complex things feel clear.</p>
+            <p>I work across applied AI, full-stack products, and the infrastructure that supports them.</p>
+            <p>In practice, that means checking what a model says against a source, tracing a bug to its actual cause, and sweating the small interaction that makes a tool easier to use.</p>
+            <p>I also teach and mentor. Explaining a technical idea clearly is one of my favourite ways to find out whether I understand it.</p>
+          </div>
+          <ul class="chips" data-reveal data-stagger>
+            <li>Applied AI</li><li>Reliable systems</li><li>Developer tools</li><li>Teaching</li>
+          </ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="about" data-section="about" style="--glow:#cfe6f5;--accent:#bfd7ea" aria-labelledby="about-title">
-      <div class="wrap">
-        <header class="section-head" data-reveal><p class="section-index eyebrow">02 / About</p><h2 id="about-title">Curious by nature.<br><em>Grounded in the details.</em></h2><p class="section-intro">I’m a software engineer and an undergraduate at IIT Madras, interested in how careful engineering can make complex things feel clear.</p></header>
-        <div class="about-grid"><blockquote class="pull-quote" data-reveal>“Good systems make room for people to think, learn, and do <em>more meaningful work.</em>”</blockquote><div class="about-prose" data-reveal><p>I work across applied AI, full-stack products, and the infrastructure that supports them.</p><p>In practice, that means checking what a model says against a source, tracing a bug to its actual cause, and sweating the small interaction that makes a tool easier to use.</p><p>I also teach and mentor. Explaining a technical idea clearly is one of my favourite ways to find out whether I understand it.</p><div class="values" aria-label="Areas of interest"><span class="value">Applied AI</span><span class="value">Reliable systems</span><span class="value">Developer tools</span><span class="value">Teaching</span></div></div></div>
+  <!-- 03 Projects -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="mono">03 / Selected projects</p>
+        <h2 class="serif">Problems worth<br><em>getting into.</em></h2>
       </div>
-    </section>
-
-    <section class="projects-section" id="projects" data-section="projects" style="--glow:#f7a265;--accent:#f4c16b" aria-labelledby="projects-title">
-      <div class="projects-stage">
-        <div class="projects-heading wrap"><div><p class="eyebrow section-index">03 / Selected projects</p><h2 id="projects-title">Problems worth<br><em>getting into.</em></h2></div></div>
-        <div class="projects-window wrap"><div class="project-track">
-          <article class="project-slide" style="--card:#e89b63;--card-rgb:232,155,99">
-            <header class="slide-meta"><span>Independent client project</span><span>01 / 08 · 2025–26</span></header><div class="slide-main"><div class="slide-art" aria-hidden="true"><span class="art-number">01</span><span class="art-caption">A marketplace<br>with real workflows</span><i></i><b></b></div><div class="slide-copy"><p class="eyebrow">Live product · Full stack</p><h3>TutorSolve</h3><p class="slide-summary">A live assignment marketplace connecting students with vetted subject experts.</p><div class="build-note"><h4>Engineering the transaction</h4><p>Built the student, expert, and admin workflows around verified quotations, funded milestones, approval-based release, and protected file previews. Added real-time chat and background task handling for the work around each transaction.</p></div><div class="slide-links"><a href="https://github.com/agrimsri/tutorsolve-website" target="_blank" rel="noreferrer">View repository ↗</a></div></div></div>
-          </article>
-          <article class="project-slide" style="--card:#a7d6d1;--card-rgb:110,194,190">
-            <header class="slide-meta"><span>Independent product</span><span>02 / 08 · 2025–26</span></header><div class="slide-main"><div class="slide-art" aria-hidden="true"><span class="art-number">02</span><span class="art-caption">Your notes.<br>Still yours.</span><i></i><b></b></div><div class="slide-copy"><p class="eyebrow">Desktop systems · Local first</p><h3>Inkpage</h3><p class="slide-summary">A cross-platform infinite-canvas notes app, built around local storage and a path out of proprietary OneNote archives.</p><div class="build-note"><h4>Reading a closed file format</h4><p>Implemented a Rust parser for OneNote’s revision store and page structures, then mapped rich text, images, and pen strokes into open data. Added SQLite FTS5 search and a local server connecting the Rust core to the canvas UI.</p></div><div class="slide-links"><a href="https://github.com/agrimsri/inkpage" target="_blank" rel="noreferrer">View repository ↗</a></div></div></div>
-          </article>
-          <article class="project-slide" style="--card:#b8b9e4;--card-rgb:140,145,210">
-            <header class="slide-meta"><span>Team project · Team Kernel Panic</span><span>03 / 08 · 2025–26</span></header><div class="slide-main"><div class="slide-art" aria-hidden="true"><span class="art-number">03</span><span class="art-caption">Consent, before<br>the first packet</span><i></i><b></b></div><div class="slide-copy"><p class="eyebrow">Android · Privacy engineering</p><h3>TraceVeil</h3><p class="slide-summary">A team-built Android privacy auditor that checks whether apps contact tracking services before a person gives consent.</p><div class="build-note"><h4>Inspecting locally, without root</h4><p>Combined an Android VpnService DNS inspector with an on-device INT8 TensorFlow Lite model for dark-pattern detection. The project includes a Python device-testing CLI and a GitHub Actions gate for pre-consent network activity.</p></div><div class="slide-links"><a href="https://github.com/agrimsri/IQOO-Kernel-Panic" target="_blank" rel="noreferrer">View repository ↗</a></div></div></div>
-          </article>
-          <article class="project-slide" style="--card:#f1bd7b;--card-rgb:240,137,74">
-            <header class="slide-meta"><span>Developer tools · Agent retrieval</span><span>04 / 08 · 2025–26</span></header><div class="slide-main"><div class="slide-art" aria-hidden="true"><span class="art-number">04</span><span class="art-caption">A map through<br>the codebase</span><i></i><b></b></div><div class="slide-copy"><p class="eyebrow">Code intelligence · MCP</p><h3>Code-Crawler</h3><p class="slide-summary">A local code intelligence engine that helps coding agents find symbols, understand dependencies, and trace calls.</p><div class="build-note"><h4>Search across three kinds of context</h4><p>Routes queries across Tantivy BM25, LanceDB semantic search, and SCIP code graphs with reciprocal-rank fusion. Syntax-aware chunking, caller/callee pointers, and Merkle-based incremental indexing preserve useful structure as a repository changes.</p></div><div class="slide-links"><a href="https://github.com/agrimsri/code-crawler" target="_blank" rel="noreferrer">View repository ↗</a></div></div></div>
-          </article>
-          <article class="project-slide" style="--card:#dbb8a1;--card-rgb:184,138,98">
-            <header class="slide-meta"><span>Kaggle competition</span><span>05 / 08 · 2024–26</span></header><div class="slide-main"><div class="slide-art" aria-hidden="true"><span class="art-number">05</span><span class="art-caption">Small defects.<br>High-resolution eyes.</span><i></i><b></b></div><div class="slide-copy"><p class="eyebrow">Computer vision · Segmentation</p><h3>Steel defect detection</h3><p class="slide-summary">A steel-surface inspection model designed for thin scratches and rare defects in high-resolution grayscale images.</p><div class="build-note"><h4>Keep the tiny signal</h4><p>Used a single-channel EfficientNetV2-S encoder with a stride-2 feature pyramid to retain fine boundaries. Combined Dice and weighted classification losses with stochastic weight averaging and four-view test-time augmentation; reached a 0.69420 leaderboard Dice score (top 18.8%).</p></div><div class="slide-links"><a href="https://github.com/agrimsri/industrial-surface-defect-detection" target="_blank" rel="noreferrer">View repository ↗</a></div></div></div>
-          </article>
-          <article class="project-slide" style="--card:#a7d1a3;--card-rgb:141,161,106">
-            <header class="slide-meta"><span>Applied AI · Active project</span><span>06 / 08 · 2026</span></header><div class="slide-main"><div class="slide-art" aria-hidden="true"><span class="art-number">06</span><span class="art-caption">Food context<br>matters.</span><i></i><b></b></div><div class="slide-copy"><p class="eyebrow">Multimodal · Multi-agent</p><h3>Nutri Agent</h3><p class="slide-summary">A nutrition assistant built around Indian meals, portions, ingredients, and the safety limits of generated advice.</p><div class="build-note"><h4>Make the answer earn its confidence</h4><p>A LangGraph supervisor routes between image understanding, retrieval, and structured nutrition data. A custom food dataset covers regional dishes and everyday portion terms; a guard layer checks recommendations and adversarial prompts before they reach a user.</p></div><div class="slide-links"><a href="https://github.com/agrimsri/nutri_agent" target="_blank" rel="noreferrer">View repository ↗</a></div></div></div>
-          </article>
-          <article class="project-slide" style="--card:#c7d9e7;--card-rgb:191,215,234">
-            <header class="slide-meta"><span>Teaching tool · IIT Madras</span><span>07 / 08 · 2025–26</span></header><div class="slide-main"><div class="slide-art" aria-hidden="true"><span class="art-number">07</span><span class="art-caption">Answers with<br>their sources</span><i></i><b></b></div><div class="slide-copy"><p class="eyebrow">Information retrieval · Education</p><h3>Teaching Assistant RAG</h3><p class="slide-summary">A course-support assistant that grounds answers in official material and resolved student discussions.</p><div class="build-note"><h4>Retrieve, cite, or say it doesn’t know</h4><p>Indexed more than 100 resolved Discourse threads alongside the course curriculum. Retrieval returns relevant passages with source references; response instructions limit the model to that context and route out-of-syllabus questions back to a human TA.</p></div><div class="slide-links"><a href="https://github.com/agrimsri/Teaching-Assistant-RAG-Implementation" target="_blank" rel="noreferrer">View repository ↗</a></div></div></div>
-          </article>
-          <article class="project-slide" style="--card:#e0c99b;--card-rgb:141,161,106">
-            <header class="slide-meta"><span>Production infrastructure · IIT Madras</span><span>08 / 08 · 2026</span></header><div class="slide-main"><div class="slide-art" aria-hidden="true"><span class="art-number">08</span><span class="art-caption">One portal.<br>Many programmes.</span><i></i><b></b></div><div class="slide-copy"><p class="eyebrow">Web infrastructure · Tech intern</p><h3>Study portal &amp; microsites</h3><p class="slide-summary">Shared site-generation infrastructure for student portals and programme microsites across multiple academic divisions.</p><div class="build-note"><h4>Make updates safer to publish</h4><p>Contributed 41 verified commits across the main portal and IIM Udaipur microsite. Work spans data schemas, Pelican builds, Jinja2 templates, responsive navigation, staged releases, and an integrated student-query assistant.</p></div><div class="slide-links"><a href="https://github.com/study-iitm/study-iitm-website" target="_blank" rel="noreferrer">View repository ↗</a></div></div></div>
-          </article>
-        </div></div>
-        <div class="projects-controls"><p class="project-position" aria-live="polite"><span id="project-current">01</span><i></i>08</p><div class="project-progress" aria-hidden="true"><span id="project-progress-fill"></span></div><div class="project-buttons"><button type="button" id="project-prev" aria-label="Previous project">←</button><button type="button" id="project-next" aria-label="Next project">→</button></div></div>
+      <div class="grid">
+        <article class="tile wide" data-reveal>
+          <div class="top"><span class="mono">01 / 08 · 2025–26</span><span class="mono">Independent client project</span></div>
+          <h3>A marketplace with real workflows</h3>
+          <div class="name"><b>TutorSolve</b><span class="mono">Live product · Full stack</span></div>
+          <p class="desc">A live assignment marketplace connecting students with vetted subject experts.</p>
+          <div class="detail"><h4>Engineering the transaction</h4><p>Built the student, expert, and admin workflows around verified quotations, funded milestones, approval-based release, and protected file previews. Added real-time chat and background task handling for the work around each transaction.</p></div>
+          <a class="repo" href="https://github.com/agrimsri/tutorsolve-website" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="top"><span class="mono">02 / 08 · 2025–26</span><span class="mono">Independent product</span></div>
+          <h3>Your notes. Still yours.</h3>
+          <div class="name"><b>Inkpage</b><span class="mono">Desktop systems · Local first</span></div>
+          <p class="desc">A cross-platform infinite-canvas notes app, built around local storage and a path out of proprietary OneNote archives.</p>
+          <div class="detail"><h4>Reading a closed file format</h4><p>Implemented a Rust parser for OneNote’s revision store and page structures, then mapped rich text, images, and pen strokes into open data. Added SQLite FTS5 search and a local server connecting the Rust core to the canvas UI.</p></div>
+          <a class="repo" href="https://github.com/agrimsri/inkpage" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="top"><span class="mono">03 / 08 · 2025–26</span><span class="mono">Team project · Team Kernel Panic</span></div>
+          <h3>Consent, before the first packet</h3>
+          <div class="name"><b>TraceVeil</b><span class="mono">Android · Privacy engineering</span></div>
+          <p class="desc">A team-built Android privacy auditor that checks whether apps contact tracking services before a person gives consent.</p>
+          <div class="detail"><h4>Inspecting locally, without root</h4><p>Combined an Android VpnService DNS inspector with an on-device INT8 TensorFlow Lite model for dark-pattern detection. The project includes a Python device-testing CLI and a GitHub Actions gate for pre-consent network activity.</p></div>
+          <a class="repo" href="https://github.com/agrimsri/IQOO-Kernel-Panic" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="top"><span class="mono">04 / 08 · 2025–26</span><span class="mono">Developer tools · Agent retrieval</span></div>
+          <h3>A map through the codebase</h3>
+          <div class="name"><b>Code-Crawler</b><span class="mono">Code intelligence · MCP</span></div>
+          <p class="desc">A local code intelligence engine that helps coding agents find symbols, understand dependencies, and trace calls.</p>
+          <div class="detail"><h4>Search across three kinds of context</h4><p>Routes queries across Tantivy BM25, LanceDB semantic search, and SCIP code graphs with reciprocal-rank fusion. Syntax-aware chunking, caller/callee pointers, and Merkle-based incremental indexing preserve useful structure as a repository changes.</p></div>
+          <a class="repo" href="https://github.com/agrimsri/code-crawler" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="top"><span class="mono">05 / 08 · 2024–26</span><span class="mono">Kaggle competition</span></div>
+          <h3>Small defects. High-resolution eyes.</h3>
+          <div class="name"><b>Steel defect detection</b><span class="mono">Computer vision · Segmentation</span></div>
+          <p class="desc">A steel-surface inspection model designed for thin scratches and rare defects in high-resolution grayscale images.</p>
+          <div class="detail"><h4>Keep the tiny signal</h4><p>Used a single-channel EfficientNetV2-S encoder with a stride-2 feature pyramid to retain fine boundaries. Combined Dice and weighted classification losses with stochastic weight averaging and four-view test-time augmentation; reached a 0.69420 leaderboard Dice score (top 18.8%).</p></div>
+          <a class="repo" href="https://github.com/agrimsri/industrial-surface-defect-detection" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="top"><span class="mono">06 / 08 · 2026</span><span class="mono">Applied AI · Active project</span></div>
+          <h3>Food context matters.</h3>
+          <div class="name"><b>Nutri Agent</b><span class="mono">Multimodal · Multi-agent</span></div>
+          <p class="desc">A nutrition assistant built around Indian meals, portions, ingredients, and the safety limits of generated advice.</p>
+          <div class="detail"><h4>Make the answer earn its confidence</h4><p>A LangGraph supervisor routes between image understanding, retrieval, and structured nutrition data. A custom food dataset covers regional dishes and everyday portion terms; a guard layer checks recommendations and adversarial prompts before they reach a user.</p></div>
+          <a class="repo" href="https://github.com/agrimsri/nutri_agent" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="top"><span class="mono">07 / 08 · 2025–26</span><span class="mono">Teaching tool · IIT Madras</span></div>
+          <h3>Answers with their sources</h3>
+          <div class="name"><b>Teaching Assistant RAG</b><span class="mono">Information retrieval · Education</span></div>
+          <p class="desc">A course-support assistant that grounds answers in official material and resolved student discussions.</p>
+          <div class="detail"><h4>Retrieve, cite, or say it doesn’t know</h4><p>Indexed more than 100 resolved Discourse threads alongside the course curriculum. Retrieval returns relevant passages with source references; response instructions limit the model to that context and route out-of-syllabus questions back to a human TA.</p></div>
+          <a class="repo" href="https://github.com/agrimsri/Teaching-Assistant-RAG-Implementation" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="tile wide" data-reveal>
+          <div class="top"><span class="mono">08 / 08 · 2026</span><span class="mono">Production infrastructure · IIT Madras</span></div>
+          <h3>One portal. Many programmes.</h3>
+          <div class="name"><b>Study portal &amp; microsites</b><span class="mono">Web infrastructure · Tech intern</span></div>
+          <p class="desc">Shared site-generation infrastructure for student portals and programme microsites across multiple academic divisions.</p>
+          <div class="detail"><h4>Make updates safer to publish</h4><p>Contributed 41 verified commits across the main portal and IIM Udaipur microsite. Work spans data schemas, Pelican builds, Jinja2 templates, responsive navigation, staged releases, and an integrated student-query assistant.</p></div>
+          <a class="repo" href="https://github.com/study-iitm/study-iitm-website" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="education" data-section="education" style="--glow:#c9b88f;--accent:#8da16a" aria-labelledby="roots-title">
-      <div class="wrap">
-        <header class="section-head" data-reveal><p class="section-index eyebrow">04 / Education &amp; practice</p><h2 id="roots-title">Built on <em>good roots.</em></h2><p class="section-intro">A foundation in data science, shaped by software engineering, systems work, and a habit of staying curious.</p></header>
-        <div class="ground-grid">
-          <article class="study-card" data-reveal><p class="eyebrow">Current chapter</p><h3>Indian Institute of Technology Madras</h3><p>Bachelor of Science in Data Science and Applications. My studies have moved from programming and statistics to machine learning, software engineering, and large language models.</p><div class="study-line">Degree-level study · enrolled 2023</div></article>
-          <div data-reveal><dl class="soil"><div class="soil-row"><dt>Build</dt><dd>Python · TypeScript · JavaScript · SQL · Java</dd></div><div class="soil-row"><dt>Systems</dt><dd>Linux · Docker · Cloudflare Workers · distributed workflows</dd></div><div class="soil-row"><dt>Intelligence</dt><dd>Retrieval · multi-agent systems · evaluation · computer vision</dd></div><div class="soil-row"><dt>Practice</dt><dd>Clear writing · teaching · debugging · careful review</dd></div></dl><p class="principle"><span>✳</span><span>Start from evidence. Make complexity earn its place. Leave things easier to understand.</span></p></div>
-        </div>
+  <!-- 04 Education -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="mono">04 / Education &amp; practice</p>
+        <h2 class="serif">Built on<br><em>good roots.</em></h2>
+        <p class="lead">A foundation in data science, shaped by software engineering, systems work, and a habit of staying curious.</p>
       </div>
-    </section>
-
-    <footer class="section contact" id="contact" data-section="contact" style="--glow:#b7bceb;--accent:#d4c2a1" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="contact-stage" data-reveal><div class="contact-stars" aria-hidden="true"><i style="top:12%;left:70%;--phase:-1s"></i><i style="top:30%;left:91%;--phase:-3s"></i><i style="top:78%;left:78%;--phase:-2s"></i><i style="top:68%;left:58%;--phase:-.5s"></i><i style="top:20%;left:53%;--phase:-2.5s"></i></div><p class="eyebrow">05 / Contact · the next chapter</p><h2 id="contact-title">Have a good<br><em>problem in mind?</em></h2><p class="contact-text">I’m always interested in thoughtful teams, interesting systems, and ideas worth making real.</p><div class="contact-links"><a class="text-link" href="mailto:agrimsri26@gmail.com">Write me an email <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.linkedin.com/in/agrim-srivastava-26l/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/agrimsri" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div>
-        <div class="footer"><span>Made slowly, with curiosity and care.</span><span>© <span id="year">2026</span> Agrim Srivastava</span><a class="back-top" href="#home">Back to the top ↑</a></div>
+      <div class="edu-grid">
+        <article class="study" data-reveal>
+          <p class="mono">Current chapter</p>
+          <h3>Indian Institute of Technology Madras</h3>
+          <p>Bachelor of Science in Data Science and Applications. My studies have moved from programming and statistics to machine learning, software engineering, and large language models.</p>
+          <p class="mono">Degree-level study · enrolled 2023</p>
+        </article>
+        <dl class="skills" data-reveal>
+          <div><dt class="mono">Build</dt><dd>Python · TypeScript · JavaScript · SQL · Java</dd></div>
+          <div><dt class="mono">Systems</dt><dd>Linux · Docker · Cloudflare Workers · distributed workflows</dd></div>
+          <div><dt class="mono">Intelligence</dt><dd>Retrieval · multi-agent systems · evaluation · computer vision</dd></div>
+          <div><dt class="mono">Practice</dt><dd>Clear writing · teaching · debugging · careful review</dd></div>
+        </dl>
       </div>
-    </footer>
-  </main>
-  <script>
-    (()=>{
-      const root=document.documentElement,sections=[...document.querySelectorAll('[data-section]')],navLinks=[...document.querySelectorAll('.compass a')],canvas=document.querySelector('#stars'),ctx=canvas.getContext('2d',{alpha:true});
-      document.querySelector('#year').textContent=new Date().getFullYear();
-      const prefersReducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-                                    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('seen');revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});document.querySelectorAll('[data-reveal]').forEach(el=>revealObserver.observe(el));
-      const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){sections.forEach(s=>s.classList.toggle('is-active',s===entry.target));navLinks.forEach(a=>{const active=a.getAttribute('href')==='#'+entry.target.id;if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});document.title=entry.target.dataset.section.replace(/^./,c=>c.toUpperCase())+' — Agrim Srivastava';document.querySelector('meta[name="theme-color"]').content=({experience:'#0c1a1e',about:'#111923',projects:'#1b1310',education:'#16130e',contact:'#090b14',home:'#090b14'}[entry.target.dataset.section]||'#090b14')} }),{threshold:0,rootMargin:'-48% 0px -48% 0px'});sections.forEach(s=>sectionObserver.observe(s));
-      const projectSection=document.querySelector('#projects'),projectStage=projectSection.querySelector('.projects-stage'),projectWindow=projectSection.querySelector('.projects-window'),projectTrack=projectSection.querySelector('.project-track'),projectSlides=[...projectTrack.querySelectorAll('.project-slide')],projectCurrent=document.querySelector('#project-current'),projectFill=document.querySelector('#project-progress-fill'),previousProject=document.querySelector('#project-prev'),nextProject=document.querySelector('#project-next');
-      const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
-      function updateProjectStatus(progress){const index=Math.round(progress*(projectSlides.length-1));projectCurrent.textContent=String(index+1).padStart(2,'0');projectFill.style.width=`${Math.max(12.5,progress*100)}%`;previousProject.disabled=index===0;nextProject.disabled=index===projectSlides.length-1}
-      function getProjectProgress(){const top=projectSection.getBoundingClientRect().top+scrollY,range=Math.max(1,projectSection.offsetHeight-innerHeight);return clamp((scrollY-top)/range,0,1)}
-      let projectTween;
-      if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);projectTween=gsap.to(projectTrack,{x:()=>-Math.max(0,projectTrack.scrollWidth-projectWindow.clientWidth),ease:'none',scrollTrigger:{trigger:projectSection,start:'top top',end:'bottom bottom',scrub:prefersReducedMotion?true:.65,invalidateOnRefresh:true,onUpdate:self=>updateProjectStatus(self.progress)}});ScrollTrigger.refresh()}else{const rail=()=>{const progress=getProjectProgress(),travel=Math.max(0,projectTrack.scrollWidth-projectWindow.clientWidth);projectTrack.style.transform=`translate3d(${-travel*progress}px,0,0)`;updateProjectStatus(progress)};addEventListener('scroll',rail,{passive:true});addEventListener('resize',rail,{passive:true});rail()}
-      function goToProject(delta){const top=projectSection.getBoundingClientRect().top+scrollY,range=Math.max(1,projectSection.offsetHeight-innerHeight),progress=getProjectProgress(),index=clamp(Math.round(progress*(projectSlides.length-1))+delta,0,projectSlides.length-1);scrollTo({top:top+range*index/(projectSlides.length-1),behavior:prefersReducedMotion?'auto':'smooth'})}
-      previousProject.addEventListener('click',()=>goToProject(-1));nextProject.addEventListener('click',()=>goToProject(1));
-      const portraitCanvas=document.querySelector('#portrait-dither'),portraitCtx=portraitCanvas.getContext('2d',{alpha:true}),sampleCanvas=document.createElement('canvas'),sampleCtx=sampleCanvas.getContext('2d',{willReadFrequently:true}),portraitImage=new Image();portraitImage.decoding='async';portraitImage.fetchPriority='high';portraitImage.src='assets/portrait-grayscale.webp';let portraitFrame=0,portraitWidth=0,portraitHeight=0,portraitDpr=1,portraitVisible=true,lastPortraitPaint=0,portraitRevealStart=0,portraitRevealDuration=880,portraitStage=document.querySelector('.portrait-stage'),portraitPointer={x:-1000,y:-1000,active:false};
-      const welcomeGate=document.querySelector('#welcome-gate');
-      if(welcomeGate){
-        document.documentElement.classList.add('intro-active');
-        const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const closeWelcome=()=>{welcomeGate.classList.add('is-gone');welcomeGate.setAttribute('aria-hidden','true');document.documentElement.classList.remove('intro-active')};
-        if(reducedMotion)closeWelcome();
-        else{
-          const poster=document.querySelector('.portrait-static');
-          const ready=[poster?.decode?.().catch(()=>{}),portraitImage.decode?.().catch(()=>{}),document.fonts?.ready].filter(Boolean);
-          const waitForAssets=Promise.allSettled(ready);
-          const safetyLimit=new Promise(resolve=>setTimeout(resolve,1100));
-          Promise.race([waitForAssets,safetyLimit]).then(()=>{
-            welcomeGate.classList.add('is-opening');
-            setTimeout(closeWelcome,1900);
-          });
+      <div class="creed" data-reveal><span aria-hidden="true">✳</span><p>Start from evidence. Make complexity earn its place. Leave things easier to understand.</p></div>
+    </div>
+  </section>
+
+  <!-- 05 Contact -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <p class="mono" data-reveal>05 / Contact · the next chapter</p>
+      <h2 class="serif" data-reveal>Have a good<br><em>problem in mind?</em></h2>
+      <p class="lead" data-reveal>I’m always interested in thoughtful teams, interesting systems, and ideas worth making real.</p>
+      <div class="links" data-reveal>
+        <a class="btn primary" href="mailto:agrimsri26@gmail.com">Write me an email <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/agrim-srivastava-26l/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://github.com/agrimsri" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <footer class="foot">
+        <span>Made slowly, with curiosity and care. © 2026 Agrim Srivastava</span>
+        <a href="#home">Back to the top ↑</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+var root=document.documentElement,$=function(s,c){return (c||document).querySelector(s)};
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Theme toggle */
+var meta=$('meta[name=theme-color]');
+$('#theme').addEventListener('click',function(){
+  var t=root.dataset.theme==='light'?'dark':'light';
+  root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}
+  meta.content=t==='light'?'#f5f5f3':'#111111';
+  window.dispatchEvent(new Event('themechange'));
+});
+
+/* Header: blur after scroll */
+var bar=$('.bar');
+function onScroll(){bar.classList.toggle('scrolled',scrollY>8)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* Mobile drawer */
+var drawer=$('#drawer'),scrim=$('#scrim'),menu=$('#menu');
+function setDrawer(open){
+  drawer.classList.toggle('open',open);scrim.classList.toggle('open',open);
+  drawer.inert=!open;drawer.setAttribute('aria-hidden',!open);menu.setAttribute('aria-expanded',open);
+  if(open)$('#close').focus();else if(document.activeElement&&drawer.contains(document.activeElement))menu.focus();
+}
+menu.addEventListener('click',function(){setDrawer(true)});
+$('#close').addEventListener('click',function(){setDrawer(false)});
+scrim.addEventListener('click',function(){setDrawer(false)});
+drawer.addEventListener('click',function(e){if(e.target.closest('a'))setDrawer(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false)});
+
+/* Reveal on scroll (stagger siblings that share a [data-stagger] parent) */
+document.querySelectorAll('[data-stagger]>*').forEach(function(el,i){el.dataset.reveal='';el.style.setProperty('--d',i*.06+'s')});
+if('IntersectionObserver' in window&&!reduced){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});
+}else document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('in')});
+
+/* Active section in nav */
+var links={};document.querySelectorAll('.nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+if('IntersectionObserver' in window){
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){
+    var a=links[e.target.id];if(a)a.classList.toggle('active',e.isIntersecting)})},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
+}
+
+/* Cursor-following highlight on project tiles */
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.tile').forEach(function(t){
+  t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();
+    t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')});
+});
+
+/* Hero headline: glyphs rendered to canvas, lit by a slowly rotating light.
+   Intro: letters fade in left→right with a glass shimmer; hovering a letter relights it.
+   Loop runs only while animating and on screen; otherwise a static frame. Plain text on touch / narrow / reduced motion. */
+(function(){
+  var cv=$('#hl');
+  if(!cv||reduced||matchMedia('(pointer:coarse)').matches||innerWidth<700)return;
+  var ctx=cv.getContext('2d');if(!ctx)return;
+  var W=1400,H=300,TEXT='Agrim Srivastava',FONT='"Instrument Serif"';
+  var clamp=function(x){return x<0?0:x>1?1:x};
+  document.fonts.load('190px '+FONT).then(function(){
+    cv.width=W;cv.height=H;
+    var o=document.createElement('canvas');o.width=W;o.height=H;
+    var g=o.getContext('2d',{willReadFrequently:true});
+    var size=190,tw;
+    do{g.font=size+'px '+FONT;g.letterSpacing=(-size*.035)+'px';tw=g.measureText(TEXT).width;size-=6}while(tw>W-120&&size>60);
+    var x0=(W-tw)/2,base=H*.74;
+    g.fillStyle='#fff';g.fillText(TEXT,x0,base);
+    var a=g.getImageData(0,0,W,H).data;
+    /* two-pass chamfer distance → surface normals for the glass shading */
+    var d=new Float32Array(W*H),i,x,y;
+    for(i=0;i<d.length;i++)d[i]=a[i*4+3]>127?1e3:0;
+    for(y=1;y<H;y++)for(x=1;x<W;x++){i=y*W+x;d[i]=Math.min(d[i],d[i-1]+1,d[i-W]+1,d[i-W-1]+1.414)}
+    for(y=H-2;y>=0;y--)for(x=W-2;x>=0;x--){i=y*W+x;d[i]=Math.min(d[i],d[i+1]+1,d[i+W]+1,d[i+W+1]+1.414)}
+    var glyphs=[],pen='',n=TEXT.length;
+    for(var k=0;k<n;k++){
+      var ch=TEXT[k],sx=x0+g.measureText(pen).width,cw=g.measureText(ch).width;pen+=ch;
+      if(ch===' ')continue;
+      var px=[];
+      for(y=1;y<H-1;y++)for(x=Math.max(1,Math.floor(sx));x<Math.min(W-1,Math.ceil(sx+cw));x++){
+        i=y*W+x;if(a[i*4+3])px.push(i)}
+      glyphs.push({x0:sx,x1:sx+cw,px:Int32Array.from(px),idx:k/(n-1),h:0,on:0});
+    }
+    var nx=new Float32Array(W*H),ny=new Float32Array(W*H);
+    glyphs.forEach(function(gl){gl.px.forEach(function(i){nx[i]=(d[i+1]-d[i-1])*.7;ny[i]=(d[i+W]-d[i-W])*.7})});
+    var img=ctx.createImageData(W,H),out=img.data,start=0,running=false,visible=true;
+
+    function paint(now){
+      var age=(now-start)/2600,light=root.dataset.theme==='light',base=light?30:210,ang=.75+now*.0006,
+          cs=Math.cos(ang),sn=Math.sin(ang),busy=age<3.4;
+      out.fill(0);
+      glyphs.forEach(function(gl){
+        gl.h+=(gl.on-gl.h)*.12;if(gl.h>.01||gl.on)busy=true;
+        var t=clamp((age-gl.idx*1.1)/.5),alpha=clamp(t/.25),shine=Math.max(gl.h,1-clamp((t-.5)/.48));
+        if(!alpha)return;
+        var A=alpha*255,p=gl.px;
+        for(var j=0;j<p.length;j++){
+          var i=p[j],col=base;
+          if(shine>.003){
+            var f=(nx[i]*cs-ny[i]*sn)*.5+.4;
+            col=base+(8+247*clamp((f-.36)*2.4)-base)*shine;
+          }
+          var q=i*4;out[q]=out[q+1]=out[q+2]=col;out[q+3]=a[q+3]*alpha;
         }
-      }
-      function sizePortrait(){const box=portraitCanvas.getBoundingClientRect();if(!box.width||!box.height)return;portraitDpr=Math.min(devicePixelRatio||1,1.5);portraitWidth=Math.round(box.width);portraitHeight=Math.round(box.height);portraitCanvas.width=Math.round(portraitWidth*portraitDpr);portraitCanvas.height=Math.round(portraitHeight*portraitDpr);sampleCanvas.width=portraitWidth;sampleCanvas.height=portraitHeight;cancelAnimationFrame(portraitFrame);paintPortrait()}
-      function paintPortrait(still=false){if(!portraitImage.complete||!portraitImage.naturalWidth||!portraitWidth)return;const now=performance.now(),reduced=prefersReducedMotion;if(!still&&!reduced&&now-lastPortraitPaint<32){portraitFrame=requestAnimationFrame(()=>paintPortrait(false));return}lastPortraitPaint=now;const w=portraitWidth,h=portraitHeight,cell=5;sampleCtx.clearRect(0,0,w,h);const scale=Math.max(w/portraitImage.naturalWidth,h/portraitImage.naturalHeight),sw=w/scale,sh=h/scale,sx=(portraitImage.naturalWidth-sw)/2,sy=(portraitImage.naturalHeight-sh)*.27;sampleCtx.drawImage(portraitImage,sx,sy,sw,sh,0,0,w,h);const pixels=sampleCtx.getImageData(0,0,w,h).data,t=now*.001,revealTime=reduced?1:clamp((now-portraitRevealStart)/portraitRevealDuration,0,1),revealProgress=revealTime*revealTime*(3-2*revealTime);portraitStage.style.setProperty('--portrait-reveal',revealProgress.toFixed(3));portraitCtx.setTransform(portraitDpr,0,0,portraitDpr,0,0);portraitCtx.clearRect(0,0,w,h);const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];for(let y=0;y<h;y+=cell){for(let x=0;x<w;x+=cell){const seedValue=Math.sin((x+17)*127.1+(y+31)*311.7)*43758.5453,scatter=seedValue-Math.floor(seedValue);if(scatter>revealProgress)continue;let r=0,g=0,b=0,alpha=0,n=0;for(let py=y;py<Math.min(y+cell,h);py+=3)for(let px=x;px<Math.min(x+cell,w);px+=3){const i=(py*w+px)*4;r+=pixels[i];g+=pixels[i+1];b+=pixels[i+2];alpha+=pixels[i+3];n++}r/=n;g/=n;b/=n;alpha/=n;if(alpha<160)continue;let lum=(.2126*r+.7152*g+.0722*b)/255;lum=clamp((lum-.5)*1.58+.5,0,1);const renderLum=lum;if(renderLum<.12)continue;const cx=x+cell/2,cy=y+cell/2,dist=Math.hypot(cx-portraitPointer.x,cy-portraitPointer.y),influence=portraitPointer.active&&!reduced?clamp(1-dist/165,0,1):0,shimmer=reduced?0:Math.sin(t*1.25+y*.018+x*.006)*.035,hoverWave=influence*Math.sin(t*3.1-dist*.035+(x+y)*.004)*.14,threshold=(bayer[(Math.floor(y/cell)%4)*4+Math.floor(x/cell)%4]+.5)/16;if(renderLum+shimmer+hoverWave<(threshold*.92))continue;const edge=Math.min(cx,w-cx,cy,h-cy),edgeT=clamp(edge/(Math.min(w,h)*.14),0,1),edgeFade=edgeT*edgeT*(3-2*edgeT),phase=t*3-dist*.03+(x+y)*.008,pulse=.9+.1*Math.sin(t*1.65-(cx+cy)*.006),driftX=influence*Math.sin(phase)*2.6,driftY=influence*Math.cos(phase*1.13)*2.6,density=.19+renderLum*.26+influence*.035*Math.sin(phase),rad=cell*density*pulse;portraitCtx.globalAlpha=clamp((.3+renderLum*.48+influence*.12*Math.sin(phase))*pulse*edgeFade*(alpha/255),0,.82);const tone=Math.round((r+g+b)/3);portraitCtx.fillStyle=`rgb(${tone},${tone},${tone})`;portraitCtx.beginPath();portraitCtx.arc(cx+driftX,cy+driftY,rad,0,Math.PI*2);portraitCtx.fill()}}portraitCtx.globalAlpha=1;if(!still&&!reduced&&portraitVisible)portraitFrame=requestAnimationFrame(()=>paintPortrait(false))}
-      portraitCanvas.addEventListener('pointerenter',()=>{portraitPointer.active=true});portraitCanvas.addEventListener('pointermove',event=>{const rect=portraitCanvas.getBoundingClientRect();portraitPointer.x=event.clientX-rect.left;portraitPointer.y=event.clientY-rect.top;portraitPointer.active=true});portraitCanvas.addEventListener('pointerleave',()=>{portraitPointer.active=false;portraitPointer.x=-1000;portraitPointer.y=-1000});if(portraitImage.complete&&portraitImage.naturalWidth){portraitRevealStart=performance.now();sizePortrait()}else portraitImage.addEventListener('load',()=>{portraitRevealStart=performance.now();sizePortrait()},{once:true});addEventListener('resize',sizePortrait,{passive:true});if('ResizeObserver'in window)new ResizeObserver(sizePortrait).observe(portraitCanvas);if('IntersectionObserver'in window)new IntersectionObserver(entries=>{portraitVisible=entries[0].isIntersecting;if(portraitVisible){cancelAnimationFrame(portraitFrame);paintPortrait()}}).observe(portraitCanvas);
-      const icons=Array.from({length:84},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.15+.25,a:Math.random()*.54+.12,p:Math.random()*Math.PI*2,s:Math.random()*.00045+.00012}));let width=0,height=0,dpr=1,frame=0;
-      function resize(){dpr=Math.min(devicePixelRatio||1,1.5);width=innerWidth;height=innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-      function draw(){if(document.hidden||prefersReducedMotion){frame=requestAnimationFrame(draw);return}ctx.clearRect(0,0,width,height);const t=performance.now()*.001;for(const star of icons){star.y-=star.s;if(star.y<0)star.y=1;const twinkle=.65+.35*Math.sin(t*.45+star.p);ctx.beginPath();ctx.arc(star.x*width,star.y*height,star.r,0,Math.PI*2);ctx.fillStyle=`rgba(210,214,232,${star.a*twinkle})`;ctx.fill()}frame=requestAnimationFrame(draw)}
-      resize();addEventListener('resize',resize,{passive:true});if(!prefersReducedMotion)draw();
-      
-            const welcomeOverlay = document.querySelector("#welcome-overlay");
-      if (welcomeOverlay) {
-        const welcomeMark = welcomeOverlay.querySelector(".welcome-mark");
-        const welcomeLabel = welcomeOverlay.querySelector(".welcome-label");
-        requestAnimationFrame(() => {
-          if (welcomeMark) welcomeMark.classList.add("is-drawn");
-          setTimeout(() => { if (welcomeLabel) welcomeLabel.classList.add("is-visible"); }, 220);
-        });
+      });
+      ctx.putImageData(img,0,0);return busy;
+    }
+    function tick(now){
+      if(!visible||document.hidden){running=false;return}
+      running=paint(now)||false;if(running)requestAnimationFrame(tick);
+    }
+    function wake(){if(!running&&visible){running=true;requestAnimationFrame(tick)}}
+    function at(e){var r=cv.getBoundingClientRect(),X=(e.clientX-r.left)*W/r.width,Y=(e.clientY-r.top)*H/r.height;
+      glyphs.forEach(function(gl){gl.on=X>gl.x0&&X<gl.x1&&Y>H*.1&&Y<H*.9?1:0});wake()}
+    cv.addEventListener('pointermove',at);
+    cv.addEventListener('pointerleave',function(){glyphs.forEach(function(gl){gl.on=0});wake()});
+    window.addEventListener('themechange',function(){paint(performance.now())});
+    document.addEventListener('visibilitychange',wake);
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)wake()}).observe(cv);
 
-        const hasVisited = sessionStorage.getItem("agrim-visited");
-        const minHold = prefersReducedMotion ? 150 : (hasVisited ? 400 : 750);
-        const maxHold = 3000;
-        const welcomeStart = performance.now();
-
-        function dismissOverlay() {
-          if (!welcomeOverlay || welcomeOverlay.classList.contains("is-ready")) return;
-          welcomeOverlay.classList.add("is-ready");
-          sessionStorage.setItem("agrim-visited", "1");
-          setTimeout(() => {
-            try { welcomeOverlay.remove(); } catch (_) {}
-          }, 900);
-        }
-
-        const waitList = [];
-        if (portraitImage && !portraitImage.complete) {
-          waitList.push(new Promise(res => {
-            portraitImage.addEventListener("load", res, { once: true });
-            portraitImage.addEventListener("error", res, { once: true });
-          }));
-        }
-        if (document.fonts && document.fonts.ready) {
-          waitList.push(document.fonts.ready.catch(() => {}));
-        }
-
-        Promise.all(waitList).then(() => {
-          const elapsed = performance.now() - welcomeStart;
-          const waitTime = Math.max(0, minHold - elapsed);
-          setTimeout(dismissOverlay, waitTime);
-        });
-
-        setTimeout(dismissOverlay, maxHold);
-      }
-
-      document.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const keys={'1':'#experience','2':'#about','3':'#projects','4':'#education','5':'#contact','0':'#home'};if(keys[event.key])document.querySelector(keys[event.key]).scrollIntoView({behavior:prefersReducedMotion?'auto':'smooth'})});
-    })();
-  </script>
+    start=performance.now();
+    $('.hero h1').classList.add('hl-on');
+    wake();
+  });
+})();
+})();
+</script>
 </body>
 </html>

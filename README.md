@@ -18,8 +18,9 @@ Then visit `http://localhost:8000`.
 
 ## Architecture & Design Notes
 
-- Self-contained, dependency-light static architecture with zero build step.
-- Scroll-choreographed experience powered by GSAP and ScrollTrigger.
-- Responsive typography with Instrument Serif, DM Sans, and DM Mono.
-- Accessible navigation and keyboard-friendly focus management.
-- Optimized portrait assets rendered in WebP with dithering fallback.
+- One self-contained `index.html`: inline CSS and vanilla JS, no build step, no dependencies.
+- Dark-first with a light theme. Both are CSS variable sets on `[data-theme]`; the choice follows the system setting and is saved in `localStorage`.
+- Type: Instrument Serif (display), DM Sans (body), DM Mono (labels).
+- Hero headline is drawn on a canvas with a slow glass shimmer and a cursor-lit letter effect. It falls back to plain text on touch devices, narrow screens, and with reduced motion, and its loop only runs while on screen.
+- Motion is limited to scroll reveals, hover transitions, and the mobile drawer. `prefers-reduced-motion` turns it all off.
+- Accessible: skip link, semantic landmarks, visible focus, 44px touch targets, inert drawer that closes on Esc.
