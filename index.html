@@ -10,111 +10,167 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#111111">
 <script>
-/* Set theme before first paint: saved choice, else system preference. */
+/* Before first paint: theme (saved choice, else system) and the .js hook. */
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
 if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
-document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');
-var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f5f5f3':'#111111'})();
+var d=document.documentElement;d.dataset.theme=t;d.classList.add('js');
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f5f5f3':'#111111';
+try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('loading')}catch(e){}})();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z' fill='%23d4c2a1'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
 <style>
 /* ───────── 1. Tokens ───────── */
 :root{
   --serif:"Instrument Serif",Georgia,serif;
   --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"DM Mono",ui-monospace,Menlo,monospace;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --wrap:1120px; --gutter:clamp(1.25rem,5vw,2.5rem);
-  --space:clamp(5rem,12vw,10rem);
+  --ease:cubic-bezier(.22,1,.36,1);--ease2:cubic-bezier(.76,0,.24,1);
+  --wrap:1120px;--gutter:clamp(1.25rem,5vw,2.5rem);
+  --space:clamp(5rem,12vw,10rem);--accent:#d4c2a1;
 }
-[data-theme=dark]{color-scheme:dark;--bg:#111;--ink:#d2d2d2;--strong:#f1f1ee;--soft:#8c8c8c;--surface:#181818;--line:#2a2a2a;--glow:rgba(255,255,255,.06);--btn:#f1f1ee;--btn-ink:#0b0b0c}
-[data-theme=light]{color-scheme:light;--bg:#f5f5f3;--ink:#1e1e1e;--strong:#0d0d0d;--soft:#6a6a66;--surface:#ecece8;--line:#dcdcd7;--glow:rgba(0,0,0,.05);--btn:#171717;--btn-ink:#fafaf8}
+[data-theme=dark]{color-scheme:dark;--bg:#111;--ink:#d2d2d2;--strong:#f1f1ee;--soft:#8c8c8c;--surface:#171717;--line:#2a2a2a;--btn:#f1f1ee;--btn-ink:#0b0b0c;--inv-bg:#f1f1ee;--inv-fg:#111;--grain:.07}
+[data-theme=light]{color-scheme:light;--bg:#f5f5f3;--ink:#1e1e1e;--strong:#0d0d0d;--soft:#6a6a66;--surface:#ecece8;--line:#dcdcd7;--btn:#171717;--btn-ink:#fafaf8;--inv-bg:#0d0d0d;--inv-fg:#f5f5f3;--grain:.09}
 
 /* ───────── 2. Base ───────── */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
-body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color .25s,color .25s}
+html{scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped,html.loading{overflow:hidden}
+body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color .3s,color .3s}
+/* paper grain: static, ~free */
+body:after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:var(--grain);mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,p,ul,figure,blockquote{margin:0}
+h1,h2,h3,p,ul,figure,blockquote,dl{margin:0}
+.proj-h{font:inherit;letter-spacing:inherit}
 ul{padding:0;list-style:none}
-img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--strong);outline-offset:3px;border-radius:4px}
 .wrap{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:fixed;left:1rem;top:-4rem;z-index:100;padding:.6rem 1rem;background:var(--btn);color:var(--btn-ink);border-radius:6px;transition:top .2s}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:300;padding:.6rem 1rem;background:var(--btn);color:var(--btn-ink);border-radius:6px;transition:top .2s}
 .skip:focus{top:1rem}
 .mono{font:400 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.02;color:var(--strong)}
 .serif em{font-style:italic;color:var(--soft)}
-.section{padding-block:var(--space);border-top:1px solid var(--line)}
+.section{position:relative;padding-block:var(--space);border-top:1px solid var(--line)}
 .section-head{display:grid;gap:1.25rem;margin-bottom:clamp(2.5rem,6vw,5rem)}
-.section-head h2{font-size:clamp(2.6rem,6.5vw,5.2rem)}
-.section-head p.lead{max-width:34rem;color:var(--soft)}
+.section-head h2{font-size:clamp(2.8rem,7.5vw,6.2rem)}
+.section-head .lead{max-width:34rem;color:var(--soft)}
 
-/* ───────── 3. Buttons ───────── */
-.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1.25rem;border-radius:4px;font-weight:500;font-size:.95rem;letter-spacing:-.005em;transition:filter .25s,box-shadow .25s,color .25s,border-color .25s,background-color .25s}
-.btn.primary{background:linear-gradient(rgba(120,160,210,.3),rgba(30,30,34,0) 45%,rgba(255,190,140,.3)),var(--btn);color:var(--btn-ink);box-shadow:inset 0 1px rgba(255,255,255,.2),0 1px 3px rgba(5,6,10,.25)}
-.btn.primary:hover{filter:brightness(1.1);box-shadow:inset 0 1px rgba(255,255,255,.3),0 4px 18px rgba(120,150,190,.22)}
-.btn.ghost{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* ───────── 3. Preloader (curtain with a curved edge) ───────── */
+.pre{display:none}
+.js .pre{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;justify-content:space-between;padding:1.75rem var(--gutter);background:#0e0e0e;color:#e7e7e2;transition:transform 1.1s var(--ease2)}
+.js .pre:after{content:"";position:absolute;left:0;right:0;top:99%;height:14vh;background:#0e0e0e;border-radius:0 0 50% 50%/0 0 100% 100%}
+.pre.done{transform:translateY(calc(-100% - 14vh))}
+.pre-top{display:flex;justify-content:space-between;align-items:center}
+.pre-top svg{width:22px;height:22px;fill:var(--accent);animation:spin 6s linear infinite}
+.pre-word{font:400 clamp(2.6rem,8vw,6.5rem)/1 var(--serif);letter-spacing:-.03em;display:flex;align-items:center;gap:1rem;min-height:1.1em}
+.pre-word i{width:.28em;height:.28em;border-radius:50%;background:var(--accent);flex:none}
+.pre-count{align-self:flex-end;font:400 clamp(3rem,12vw,10rem)/.8 var(--serif);letter-spacing:-.04em;color:#e7e7e2;font-variant-numeric:tabular-nums}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ───────── 4. Cursor: the star ───────── */
+.cur{display:none}
+.cur-on .cur{display:block;position:fixed;left:0;top:0;z-index:250;pointer-events:none;mix-blend-mode:difference;will-change:transform}
+.cur-on,.cur-on a,.cur-on button{cursor:none}
+.cur svg{display:block;width:22px;height:22px;margin:-11px 0 0 -11px;fill:#fff;transition:scale .35s var(--ease)}
+.cur-label{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:500 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;scale:0;transition:scale .4s var(--ease)}
+[data-cur=link] .cur svg{scale:2.2}
+[data-cur=row] .cur svg{scale:0}
+[data-cur=row] .cur-label{scale:1}
+
+/* ───────── 5. Buttons ───────── */
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1.35rem;border-radius:99px;font-weight:500;font-size:.95rem;letter-spacing:-.005em;transition:filter .25s,box-shadow .25s,color .25s,background-color .25s,transform .6s var(--ease)}
+.btn.primary{background:var(--btn);color:var(--btn-ink)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.ghost:hover{color:var(--strong);box-shadow:inset 0 0 0 1px var(--soft)}
 
-/* ───────── 4. Header ───────── */
-.bar{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s,backdrop-filter .3s}
+/* ───────── 6. Header ───────── */
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.bar{position:fixed;inset:0 0 auto;z-index:70;border-bottom:1px solid transparent;transition:transform .6s var(--ease),background-color .3s,border-color .3s}
 .bar.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-.bar-in{display:flex;align-items:center;justify-content:space-between;height:4rem}
+.bar.away{transform:translateY(-100%)}
+.bar-in{width:min(100% - 2*var(--gutter),1400px);display:flex;align-items:center;justify-content:space-between;height:4rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:500;color:var(--strong);font-size:.95rem}
-.brand svg{width:18px;height:18px;fill:#d4c2a1;transition:transform .6s var(--ease)}
-.brand:hover svg{transform:rotate(90deg)}
+.brand svg{width:18px;height:18px;fill:var(--accent);transition:transform .8s var(--ease)}
+.brand:hover svg{transform:rotate(180deg)}
 .nav{display:flex;align-items:center;gap:1.6rem}
 .nav a:not(.btn){position:relative;font-size:.9rem;color:var(--soft);transition:color .25s;padding:.5rem 0}
 .nav a:not(.btn):hover,.nav a.active{color:var(--strong)}
 .nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:.1rem;height:1px;background:currentColor}
-.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .25s}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .25s}
 .icon-btn:hover{background:var(--surface)}
 .icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
 .moon{display:block}.sun{display:none}
 [data-theme=light] .moon{display:none}[data-theme=light] .sun{display:block}
 .burger{display:none}
-.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
 .scrim.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(360px,calc(100% - 3rem));padding:5.5rem 1.5rem 1.5rem;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;transform:translateX(100%);transition:transform .45s var(--ease),visibility .45s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:101;width:min(360px,calc(100% - 3rem));padding:5.5rem 1.5rem 1.5rem;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;transform:translateX(100%);transition:transform .5s var(--ease),visibility .5s}
 .drawer.open{visibility:visible;transform:none}
 .drawer .close{position:absolute;top:.6rem;right:.8rem}
 .drawer nav{display:flex;flex-direction:column}
-.drawer nav a{font:400 2.3rem/1.1 var(--serif);letter-spacing:-.02em;color:var(--strong);padding:.55rem 0;opacity:0;transform:translateX(20px);transition:opacity .2s,transform .2s}
+.drawer nav a{font:400 2.4rem/1.1 var(--serif);letter-spacing:-.02em;color:var(--strong);padding:.55rem 0;opacity:0;transform:translateX(20px);transition:opacity .2s,transform .2s}
 .drawer.open nav a{opacity:1;transform:none;transition:opacity .5s calc(.12s + var(--i)*.05s),transform .6s var(--ease) calc(.12s + var(--i)*.05s)}
 
-/* ───────── 5. Hero ───────── */
-.hero{position:relative;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:7rem var(--gutter) 8rem;overflow:hidden}
-.hero .mono{margin-bottom:1.75rem}
-.hero h1{width:min(100%,1100px);margin:0 auto}
-.hl-text{display:block;font:400 clamp(3.4rem,19vw,11rem)/.98 var(--serif);letter-spacing:-.035em;color:var(--strong)}
-.hl-text span{display:block}
-#hl{display:none;width:100%;height:auto;aspect-ratio:1400/300}
-.hl-on #hl{display:block}
-.hl-on .hl-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.hero .tag{max-width:30rem;margin:1.75rem auto 0;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.45;color:var(--soft);text-wrap:balance}
-.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:2.5rem}
-.orn{position:absolute;left:0;right:0;bottom:0;width:100%;height:44px;color:var(--line);pointer-events:none}
-.orn *{vector-effect:non-scaling-stroke}
-.scroll-hint{position:absolute;left:50%;bottom:4.2rem;transform:translateX(-50%)}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.js .hero .mono{animation:rise .9s .1s var(--ease) both}
-.js .hero .tag{animation:rise .9s .9s var(--ease) both}
-.js .hero .cta{animation:rise .9s 1.1s var(--ease) both}
+/* ───────── 7. Hero ───────── */
+.hero{position:relative;min-height:100svh;padding:5.5rem 0 2rem;overflow:hidden}
+#flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;width:min(100% - 2*var(--gutter),1400px);margin-inline:auto;min-height:calc(100svh - 7.5rem);display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem}
+.hero-top{display:flex;justify-content:space-between;align-items:center}
+.cue{display:flex;align-items:center;gap:.75rem}
+.cue i{display:block;width:1px;height:38px;background:linear-gradient(var(--soft),transparent);transform-origin:top;animation:cue 2.4s var(--ease2) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.hero h1{font:400 clamp(4.4rem,17.5vw,17rem)/.86 var(--serif);letter-spacing:-.04em;color:var(--strong)}
+.word{display:inline-block;white-space:nowrap}
+.word+.word{display:block;margin-left:clamp(0rem,12vw,11rem)}
+.l{display:inline-block;overflow:hidden;padding:.2em .05em .2em;margin:-.2em -.05em -.2em}
+.ch{position:relative;display:inline-block;transform:translateY(105%)}
+.ch:after{content:attr(data-c);position:absolute;left:0;top:0;font-style:italic;color:var(--accent);opacity:0;transition:opacity .3s}
+.l.hot .ch{color:transparent;translate:0 -.04em}
+.l.hot .ch:after{opacity:1}
+.ready .ch{transform:none;transition:transform 1.2s var(--ease) calc(var(--i)*55ms + .15s),translate .5s var(--ease),color .3s}
+html:not(.js) .ch{transform:none}
+.hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.hero .tag{max-width:27rem;font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.4;color:var(--ink);text-wrap:balance}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.js .rise{opacity:0;transform:translateY(16px)}
+.ready .rise{opacity:1;transform:none;transition:opacity 1s var(--ease) var(--rd,.9s),transform 1s var(--ease) var(--rd,.9s)}
 
-/* ───────── 6. Reveal motion ───────── */
-.js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s)}
+/* ───────── 8. Reveal motion ───────── */
+.js [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
 .js [data-reveal].in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .1em .18em;margin:-.04em -.1em -.18em}
+.wi{display:inline-block}
+.js [data-split] .wi{transform:translateY(112%)}
+.js [data-split].in .wi{transform:none;transition:transform 1.1s var(--ease) calc(var(--i)*55ms)}
+.sw{opacity:.16;transition:opacity .25s}
 
-/* ───────── 7. Experience ───────── */
-.role{display:grid;grid-template-columns:minmax(150px,.32fr) 1fr;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(2rem,4vw,3rem);border-top:1px solid var(--line)}
-.role:first-child{border-top:0;padding-top:0}
+/* ───────── 9. Marquee (reacts to scroll velocity) ───────── */
+.marq{overflow:hidden;border-top:1px solid var(--line);padding-block:clamp(1.5rem,3vw,2.5rem);user-select:none}
+.marq-track{display:flex;width:max-content;will-change:transform}
+.grp{display:flex;align-items:center;flex:none}
+.grp span{font:400 clamp(3.2rem,9vw,8rem)/1 var(--serif);letter-spacing:-.03em;color:var(--strong);padding-inline:clamp(1rem,2.5vw,2.5rem);white-space:nowrap}
+.grp span:nth-of-type(even){font-style:italic;color:transparent;-webkit-text-stroke:1px var(--soft)}
+.grp i{font-style:normal;color:var(--accent);font-size:clamp(1.4rem,3vw,2.4rem)}
+
+/* ───────── 10. Experience (timeline draws as you scroll) ───────── */
+.roles{position:relative;padding-left:clamp(1.75rem,4vw,3rem)}
+.roles:before,.tl{content:"";position:absolute;left:.35rem;top:.5rem;bottom:.5rem;width:1px;background:var(--line)}
+.tl{background:var(--accent);transform-origin:top;transform:scaleY(0)}
+.role{position:relative;display:grid;grid-template-columns:minmax(150px,.32fr) 1fr;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(2rem,4vw,3.25rem);border-top:1px solid var(--line)}
+.role:first-child{border-top:0;padding-top:.25rem}
+.role:before{content:"";position:absolute;left:calc(-1*clamp(1.75rem,4vw,3rem) + .35rem - 4px);top:clamp(2.45rem,4.4vw,3.65rem);width:9px;height:9px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1px var(--soft);transition:background-color .5s,box-shadow .5s,transform .6s var(--ease)}
+.role:first-child:before{top:.7rem}
+.role.on:before{background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent);transform:scale(1.2)}
 .role .when{padding-top:.55rem}
-.role h3{font:400 clamp(1.7rem,3.2vw,2.4rem)/1.1 var(--serif);letter-spacing:-.02em;color:var(--strong)}
+.role h3{font:400 clamp(1.8rem,3.4vw,2.6rem)/1.08 var(--serif);letter-spacing:-.02em;color:var(--strong)}
 .role .org{margin:.5rem 0 1.25rem;color:var(--soft)}
 .role p+p,.role p+ul{margin-top:1rem}
 .role h4{margin:1.4rem 0 .35rem;font-weight:500;font-size:.95rem;color:var(--strong)}
@@ -122,71 +178,110 @@ img{display:block;max-width:100%}
 .role li{position:relative;padding-left:1.3rem}
 .role li:before{content:"";position:absolute;left:0;top:.8em;width:.55rem;height:1px;background:var(--soft)}
 
-/* ───────── 8. About ───────── */
-.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,7vw,6rem);align-items:start}
-.pull{font:400 clamp(1.9rem,3.8vw,3.1rem)/1.12 var(--serif);letter-spacing:-.025em;color:var(--strong);text-wrap:balance}
-.about-text{display:grid;gap:1.1rem;max-width:38rem}
+/* ───────── 11. About ───────── */
+#about{background:var(--surface);overflow:hidden}
+.rosette{position:absolute;right:-12vw;top:8%;width:min(52vw,640px);color:var(--line);pointer-events:none}
+.rosette *{vector-effect:non-scaling-stroke}
+.about-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,7vw,6rem);align-items:start}
+.pull{font:400 clamp(2.2rem,5vw,4.4rem)/1.06 var(--serif);letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
+.about-text{display:grid;gap:1.1rem;max-width:34rem;padding-top:.75rem}
 .about-text .intro{font-size:1.2rem;color:var(--strong)}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
-.chips li{padding:.4rem .85rem;border:1px solid var(--line);border-radius:99px;font-size:.85rem;color:var(--soft);transition:color .25s,border-color .25s}
-.chips li:hover{color:var(--strong);border-color:var(--soft)}
 
-/* ───────── 9. Projects ───────── */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.tile{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;gap:1rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid var(--line);border-radius:8px;background:radial-gradient(520px circle at var(--mx) var(--my),var(--glow),transparent 60%),var(--surface);transition:border-color .3s,transform .5s var(--ease)}
-.tile:hover{border-color:var(--soft)}
-.tile.wide{grid-column:span 2}
-.tile .top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.tile h3{font:400 clamp(1.9rem,3.4vw,2.8rem)/1.05 var(--serif);letter-spacing:-.025em;color:var(--strong)}
-.tile .name{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin-top:.25rem}
-.tile .name b{font-weight:500;color:var(--strong)}
-.tile .desc{color:var(--ink)}
-.tile .detail{margin-top:auto;padding-top:1.1rem;border-top:1px solid var(--line);color:var(--soft);font-size:.97rem}
-.tile .detail h4{margin:0 0 .4rem;font-weight:500;font-size:.95rem;color:var(--strong)}
-.tile .repo{display:inline-flex;align-items:center;min-height:44px;margin-top:.25rem;color:var(--strong);font-weight:500;font-size:.95rem;border-bottom:1px solid transparent;width:max-content;transition:border-color .25s,gap .3s}
-.tile .repo:hover{border-color:currentColor}
-.tile.wide .detail{max-width:46rem}
+/* ───────── 12. Projects (list + generative art) ───────── */
+.projs{border-top:1px solid var(--line)}
+.proj{border-bottom:1px solid var(--line);transition:opacity .4s}
+@media(hover:hover){.projs:hover .proj:not(:hover):not(.open){opacity:.32}}
+.proj-head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:10.5rem minmax(0,1fr) auto 2.5rem;align-items:center;gap:1.5rem;width:100%;padding-block:clamp(1.4rem,3vw,2.2rem);cursor:pointer}
+.proj-head:focus-visible{outline:2px solid var(--strong);outline-offset:-2px;border-radius:4px}
+.proj-title{font:400 clamp(1.9rem,4.6vw,4rem)/1 var(--serif);letter-spacing:-.03em;color:var(--strong);transition:transform .7s var(--ease),color .3s}
+.proj-head:hover .proj-title,.proj.open .proj-title{transform:translateX(clamp(.5rem,1.5vw,1.25rem))}
+.plus{position:relative;width:1.4rem;height:1.4rem;justify-self:end}
+.plus:before,.plus:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--strong);transition:transform .6s var(--ease)}
+.plus:after{transform:rotate(90deg)}
+.proj.open .plus:after{transform:rotate(0)}
+.proj.open .plus:before{transform:rotate(180deg)}
+.proj-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .8s var(--ease2),visibility 0s .8s}
+.proj.open .proj-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .8s var(--ease2),visibility 0s}
+.proj-body>.inner{overflow:hidden;min-height:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(1.5rem,5vw,4rem);padding:0 0 clamp(2rem,4vw,3rem) calc(10.5rem + 1.5rem)}
+.proj .name{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem}
+.proj .name b{font-weight:500;font-size:1.25rem;color:var(--strong)}
+.proj .desc{margin-top:.9rem;color:var(--ink);font-size:1.12rem}
+.proj .detail{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--line);color:var(--soft)}
+.proj .detail h4{margin:0 0 .4rem;font-weight:500;font-size:.95rem;color:var(--strong)}
+.repo{display:inline-flex;align-items:center;min-height:44px;margin-top:.9rem;color:var(--strong);font-weight:500;border-bottom:1px solid transparent;transition:border-color .25s}
+.repo:hover{border-color:currentColor}
+.art,.peek canvas{display:block;border-radius:10px;background:#121212;width:100%}
+.art{aspect-ratio:4/3;align-self:start}
+.peek{position:fixed;left:0;top:0;z-index:60;width:320px;height:400px;pointer-events:none;opacity:0;scale:.6;transition:opacity .35s,scale .5s var(--ease);will-change:transform;box-shadow:0 30px 80px rgba(0,0,0,.35);border-radius:10px;overflow:hidden}
+.peek.on{opacity:1;scale:1}
+.peek canvas{width:320px;height:400px;border-radius:0}
+.peek-cap{position:absolute;left:14px;bottom:12px;color:rgba(255,255,255,.7)!important}
 
-/* ───────── 10. Education ───────── */
+/* ───────── 13. Education ───────── */
 .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,6rem)}
-.study h3{font:400 clamp(1.7rem,3vw,2.3rem)/1.1 var(--serif);letter-spacing:-.02em;color:var(--strong);margin:.75rem 0 1rem}
+.study h3{font:400 clamp(1.9rem,3.4vw,2.7rem)/1.08 var(--serif);letter-spacing:-.02em;color:var(--strong);margin:.75rem 0 1rem}
 .study p+p{margin-top:1.25rem}
-.skills{display:grid}
-.skills div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding-block:1.1rem;border-top:1px solid var(--line)}
+.skills div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding-block:1.2rem;border-top:1px solid var(--line);transition:padding .6s var(--ease)}
 .skills div:last-child{border-bottom:1px solid var(--line)}
-.skills dt{padding-top:.2rem}.skills dd{margin:0}
-.creed{margin-top:clamp(3rem,7vw,5.5rem);display:flex;gap:1.25rem;align-items:baseline;justify-content:center;text-align:center}
-.creed span{color:#d4c2a1;font-size:1.4rem}
-.creed p{font:italic 400 clamp(1.4rem,2.6vw,2.1rem)/1.2 var(--serif);color:var(--soft);max-width:40rem;text-wrap:balance}
+.skills div:hover{padding-left:1rem}
+.skills dt{padding-top:.2rem}.skills dd{margin:0;color:var(--strong)}
+.creed{margin-top:clamp(3.5rem,8vw,6.5rem);display:flex;gap:1.25rem;align-items:baseline;justify-content:center;text-align:center}
+.creed span{color:var(--accent);font-size:1.6rem}
+.creed p{font:italic 400 clamp(1.7rem,3.6vw,3rem)/1.12 var(--serif);letter-spacing:-.02em;color:var(--strong);max-width:46rem;text-wrap:balance}
 
-/* ───────── 11. Contact ───────── */
-.contact{padding-bottom:3rem}
-.contact h2{font-size:clamp(3.2rem,10vw,8.5rem);margin:1.25rem 0 1.75rem}
-.contact p.lead{max-width:34rem;color:var(--soft);margin-bottom:2.5rem}
+/* ───────── 14. Contact (inverted, rounded top) ───────── */
+.contact{background:var(--inv-bg);color:var(--inv-fg);border-radius:clamp(28px,5vw,64px) clamp(28px,5vw,64px) 0 0;margin-top:-1px;padding-block:var(--space) 2.5rem;overflow:hidden}
+.contact-in{--strong:var(--inv-fg);--ink:var(--inv-fg);--soft:color-mix(in srgb,var(--inv-fg) 58%,transparent);--line:color-mix(in srgb,var(--inv-fg) 20%,transparent);--btn:var(--inv-fg);--btn-ink:var(--inv-bg);position:relative}
+.contact h2{font-size:clamp(3.4rem,11vw,9.5rem);margin:1.25rem 0 2rem;line-height:.94}
+.contact .lead{max-width:30rem;color:var(--soft);margin-bottom:2.5rem}
 .links{display:flex;flex-wrap:wrap;gap:.75rem}
+.badge{position:absolute;right:0;top:-1rem;width:clamp(110px,15vw,170px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;transition:transform .6s var(--ease)}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
+.badge text{font:500 10.4px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:#111}
+.badge span{font-size:clamp(1.6rem,3vw,2.4rem);transition:transform .5s var(--ease)}
+.badge:hover span{transform:rotate(45deg)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:clamp(4rem,9vw,7rem);padding-top:1.5rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--soft)}
 .foot a{transition:color .25s}.foot a:hover{color:var(--strong)}
 
-/* ───────── 12. Responsive ───────── */
-@media(max-width:1000px){.about-grid{grid-template-columns:1fr}.edu-grid{grid-template-columns:1fr}}
+/* ───────── 15. Responsive ───────── */
+@media(max-width:1000px){.about-grid,.edu-grid{grid-template-columns:1fr}.cols{padding-left:0;grid-template-columns:1fr}.proj-head{grid-template-columns:minmax(0,1fr) 2rem;grid-template-areas:"idx plus" "title plus" "cat plus";gap:.35rem 1rem}.proj-head .idx{grid-area:idx}.proj-head .proj-title{grid-area:title}.proj-head .cat{grid-area:cat}.proj-head .plus{grid-area:plus}}
 @media(max-width:800px){
-  .nav a:not(.btn){display:none}.nav .btn{display:none}.burger{display:grid}
+  .nav a:not(.btn),.nav .btn{display:none}.burger{display:grid}
   .role{grid-template-columns:1fr;gap:.6rem}.role .when{padding:0}
-  .grid{grid-template-columns:1fr}.tile.wide{grid-column:auto}
+  .hero-bot{align-items:flex-start}
+  .badge{position:relative;right:auto;top:auto;margin-bottom:1.5rem}
 }
-@media(max-width:480px){.skills div{grid-template-columns:1fr;gap:.25rem}.hero .cta .btn{width:100%;justify-content:center}.scroll-hint{display:none}}
+@media(max-width:700px){.hero h1{font-size:22vw}.word+.word{margin-left:8vw}}
+@media(max-width:480px){.skills div{grid-template-columns:1fr;gap:.25rem}.hero .cta .btn{flex:1 1 100%;justify-content:center}.cue{display:none}}
 
-/* ───────── 13. Reduced motion & print ───────── */
+/* ───────── 16. Reduced motion & print ───────── */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
-  .js [data-reveal]{opacity:1;transform:none}
+  *,*:before,*:after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js [data-reveal],.js [data-split] .wi,.js .rise,.ch{opacity:1;transform:none}
+  .sw{opacity:1}
+  .js .pre{display:none}
 }
-@media print{.bar,.drawer,.scrim,.orn,.scroll-hint{display:none}body{background:#fff;color:#111}.section{padding-block:2rem;break-inside:avoid}.js [data-reveal]{opacity:1;transform:none}}
+@media print{.bar,.drawer,.scrim,.pre,.cur,.peek,.prog,#flow,.rosette,.badge{display:none!important}body{background:#fff;color:#111}body:after{display:none}.section{padding-block:2rem;break-inside:avoid}.js [data-reveal],.js [data-split] .wi,.js .rise,.ch{opacity:1;transform:none}.sw{opacity:1}.proj-body{grid-template-rows:1fr;visibility:visible}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<div class="pre" aria-hidden="true">
+  <div class="pre-top"><svg viewBox="0 0 40 40"><path d="M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z"/></svg></div>
+  <p class="pre-word"><i></i><span id="pre-word">Hello</span></p>
+  <span class="pre-count" id="pre-count">0</span>
+</div>
+
+<div class="cur" aria-hidden="true">
+  <svg viewBox="0 0 40 40"><path d="M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z"/></svg>
+  <span class="cur-label" id="cur-label">Open</span>
+</div>
+<div class="prog" aria-hidden="true"></div>
 
 <header class="bar" id="home">
   <div class="wrap bar-in">
@@ -201,7 +296,7 @@ img{display:block;max-width:100%}
         <a href="#projects">Projects</a>
         <a href="#education">Education &amp; skills</a>
         <a href="#contact">Contact</a>
-        <a class="btn ghost" href="assets/Agrim_Srivastava_Resume.pdf" style="min-height:36px;padding:0 .9rem;font-size:.85rem">Resume</a>
+        <a class="btn ghost" href="assets/Agrim_Srivastava_Resume.pdf" style="min-height:36px;padding:0 1rem;font-size:.85rem">Resume</a>
       </nav>
       <button class="icon-btn" id="theme" type="button" aria-label="Switch theme">
         <svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.1A8.5 8.5 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg>
@@ -227,34 +322,45 @@ img{display:block;max-width:100%}
   <a class="btn primary" href="assets/Agrim_Srivastava_Resume.pdf" style="justify-content:center">Resume</a>
 </aside>
 
+<aside class="peek" id="peek" aria-hidden="true"><canvas width="640" height="800"></canvas><span class="mono peek-cap" id="peek-cap"></span></aside>
+
 <main id="main">
   <section class="hero" aria-label="Introduction">
-    <p class="mono">Software · systems · learning</p>
-    <h1>
-      <span class="hl-text"><span>Agrim</span><span>Srivastava</span></span>
-      <canvas id="hl" aria-hidden="true"></canvas>
-    </h1>
-    <p class="tag">I build useful software at the meeting point of intelligent systems and human problems.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects">Explore the projects <span aria-hidden="true">↘</span></a>
-      <a class="btn ghost" href="mailto:agrimsri26@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="hero-in" id="hero-in">
+      <div class="hero-top">
+        <p class="mono rise" style="--rd:.5s">Software · systems · learning</p>
+        <p class="mono cue rise" style="--rd:1.6s" aria-hidden="true">Scroll <i></i></p>
+      </div>
+      <h1>Agrim Srivastava</h1>
+      <div class="hero-bot">
+        <p class="tag rise" style="--rd:.95s">I build useful software at the meeting point of intelligent systems and human problems.</p>
+        <div class="cta rise" style="--rd:1.1s">
+          <a class="btn primary" data-mag href="#projects">Explore the projects <span aria-hidden="true">↘</span></a>
+          <a class="btn ghost" data-mag href="mailto:agrimsri26@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
-    <svg class="orn" viewBox="0 0 1440 44" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
-      <g id="rosette"><circle cx="0" cy="38" r="19"/><circle cx="0" cy="38" r="10"/><ellipse cx="0" cy="38" rx="6" ry="14"/><ellipse cx="0" cy="38" rx="6" ry="14" transform="rotate(60 0 38)"/><ellipse cx="0" cy="38" rx="6" ry="14" transform="rotate(120 0 38)"/></g>
-      <use href="#rosette" x="76"/><use href="#rosette" x="720"/><use href="#rosette" x="1364"/>
-    </svg>
   </section>
+
+  <div class="marq" aria-label="Focus areas">
+    <div class="marq-track" id="marq">
+      <div class="grp"><span>Applied AI</span><i aria-hidden="true">✳</i><span>Reliable systems</span><i aria-hidden="true">✳</i><span>Developer tools</span><i aria-hidden="true">✳</i><span>Teaching</span><i aria-hidden="true">✳</i></div>
+      <div class="grp" aria-hidden="true"><span>Applied AI</span><i>✳</i><span>Reliable systems</span><i>✳</i><span>Developer tools</span><i>✳</i><span>Teaching</span><i>✳</i></div>
+    </div>
+  </div>
 
   <!-- 01 Experience -->
   <section class="section" id="experience">
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <p class="mono">01 / Experience</p>
-        <h2 class="serif">People, systems,<br><em>and the work between.</em></h2>
-        <p class="lead">Teaching, product engineering, and a close look at what makes technology useful in real life.</p>
+      <div class="section-head">
+        <p class="mono" data-reveal>01 / Experience</p>
+        <h2 class="serif" data-split>People, systems,<br><em>and the work between.</em></h2>
+        <p class="lead" data-reveal>Teaching, product engineering, and a close look at what makes technology useful in real life.</p>
       </div>
-      <div>
-        <article class="role" data-reveal>
+      <div class="roles" id="roles">
+        <span class="tl" id="tl" aria-hidden="true"></span>
+        <article class="role">
           <p class="mono when">May 2026 — Present · IIT Madras</p>
           <div>
             <h3>Teaching Assistant &amp; Exam Administrator</h3>
@@ -266,7 +372,7 @@ img{display:block;max-width:100%}
             <p>Support students with Python and CLI workflows, FastAPI and Docker, local model serving with vLLM and Ollama, prompt caching, WebMCP, and multi-agent coordination. I also answer technical questions and help learners debug their own setup.</p>
           </div>
         </article>
-        <article class="role" data-reveal>
+        <article class="role">
           <p class="mono when">2026 — Present · IIT Madras</p>
           <div>
             <h3>Tech Intern · Study Portal</h3>
@@ -279,7 +385,7 @@ img{display:block;max-width:100%}
             </ul>
           </div>
         </article>
-        <article class="role" data-reveal>
+        <article class="role">
           <p class="mono when">February — April 2026 · annam.ai</p>
           <div>
             <h3>Software Development Engineer Intern</h3>
@@ -292,7 +398,7 @@ img{display:block;max-width:100%}
             </ul>
           </div>
         </article>
-        <article class="role" data-reveal>
+        <article class="role">
           <p class="mono when">October 2025 — January 2026 · IIT Madras</p>
           <div>
             <h3>Teaching Assistant Intern · Statistics</h3>
@@ -310,24 +416,22 @@ img{display:block;max-width:100%}
 
   <!-- 02 About -->
   <section class="section" id="about">
+    <svg class="rosette" id="rosette" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+      <circle r="96"/><circle r="78"/><circle r="52"/><circle r="22"/>
+      <g><ellipse rx="26" ry="70"/><ellipse rx="26" ry="70" transform="rotate(45)"/><ellipse rx="26" ry="70" transform="rotate(90)"/><ellipse rx="26" ry="70" transform="rotate(135)"/></g>
+    </svg>
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <p class="mono">02 / About</p>
-        <h2 class="serif">Curious by nature.<br><em>Grounded in the details.</em></h2>
+      <div class="section-head">
+        <p class="mono" data-reveal>02 / About</p>
+        <h2 class="serif" data-split>Curious by nature.<br><em>Grounded in the details.</em></h2>
       </div>
       <div class="about-grid">
-        
-        <blockquote class="pull" data-reveal>“Good systems make room for people to think, learn, and do more meaningful work.”</blockquote>
-        <div>
-          <div class="about-text" data-reveal>
-            <p class="intro">I’m a software engineer and an undergraduate at IIT Madras, interested in how careful engineering can make complex things feel clear.</p>
-            <p>I work across applied AI, full-stack products, and the infrastructure that supports them.</p>
-            <p>In practice, that means checking what a model says against a source, tracing a bug to its actual cause, and sweating the small interaction that makes a tool easier to use.</p>
-            <p>I also teach and mentor. Explaining a technical idea clearly is one of my favourite ways to find out whether I understand it.</p>
-          </div>
-          <ul class="chips" data-reveal data-stagger>
-            <li>Applied AI</li><li>Reliable systems</li><li>Developer tools</li><li>Teaching</li>
-          </ul>
+        <blockquote class="pull scrub">“Good systems make room for people to think, learn, and do more meaningful work.”</blockquote>
+        <div class="about-text" data-reveal>
+          <p class="intro">I’m a software engineer and an undergraduate at IIT Madras, interested in how careful engineering can make complex things feel clear.</p>
+          <p>I work across applied AI, full-stack products, and the infrastructure that supports them.</p>
+          <p>In practice, that means checking what a model says against a source, tracing a bug to its actual cause, and sweating the small interaction that makes a tool easier to use.</p>
+          <p>I also teach and mentor. Explaining a technical idea clearly is one of my favourite ways to find out whether I understand it.</p>
         </div>
       </div>
     </div>
@@ -336,75 +440,156 @@ img{display:block;max-width:100%}
   <!-- 03 Projects -->
   <section class="section" id="projects">
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <p class="mono">03 / Selected projects</p>
-        <h2 class="serif">Problems worth<br><em>getting into.</em></h2>
+      <div class="section-head">
+        <p class="mono" data-reveal>03 / Selected projects</p>
+        <h2 class="serif" data-split>Problems worth<br><em>getting into.</em></h2>
       </div>
-      <div class="grid">
-        <article class="tile wide" data-reveal>
-          <div class="top"><span class="mono">01 / 08 · 2025–26</span><span class="mono">Independent client project</span></div>
-          <h3>A marketplace with real workflows</h3>
-          <div class="name"><b>TutorSolve</b><span class="mono">Live product · Full stack</span></div>
-          <p class="desc">A live assignment marketplace connecting students with vetted subject experts.</p>
-          <div class="detail"><h4>Engineering the transaction</h4><p>Built the student, expert, and admin workflows around verified quotations, funded milestones, approval-based release, and protected file previews. Added real-time chat and background task handling for the work around each transaction.</p></div>
-          <a class="repo" href="https://github.com/agrimsri/tutorsolve-website" target="_blank" rel="noopener">View repository ↗</a>
+      <div class="projs" id="projs">
+
+        <article class="proj open" data-art="tutorsolve" data-name="TutorSolve">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="true" aria-controls="p1">
+            <span class="mono idx">01 / 08 · 2025–26</span>
+            <span class="proj-title">A marketplace with real workflows</span>
+            <span class="mono cat">Independent client project</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p1"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>TutorSolve</b><span class="mono">Live product · Full stack</span></div>
+              <p class="desc">A live assignment marketplace connecting students with vetted subject experts.</p>
+              <div class="detail"><h4>Engineering the transaction</h4><p>Built the student, expert, and admin workflows around verified quotations, funded milestones, approval-based release, and protected file previews. Added real-time chat and background task handling for the work around each transaction.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/tutorsolve-website" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
         </article>
-        <article class="tile" data-reveal>
-          <div class="top"><span class="mono">02 / 08 · 2025–26</span><span class="mono">Independent product</span></div>
-          <h3>Your notes. Still yours.</h3>
-          <div class="name"><b>Inkpage</b><span class="mono">Desktop systems · Local first</span></div>
-          <p class="desc">A cross-platform infinite-canvas notes app, built around local storage and a path out of proprietary OneNote archives.</p>
-          <div class="detail"><h4>Reading a closed file format</h4><p>Implemented a Rust parser for OneNote’s revision store and page structures, then mapped rich text, images, and pen strokes into open data. Added SQLite FTS5 search and a local server connecting the Rust core to the canvas UI.</p></div>
-          <a class="repo" href="https://github.com/agrimsri/inkpage" target="_blank" rel="noopener">View repository ↗</a>
+
+        <article class="proj" data-art="inkpage" data-name="Inkpage">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p2">
+            <span class="mono idx">02 / 08 · 2025–26</span>
+            <span class="proj-title">Your notes. Still yours.</span>
+            <span class="mono cat">Independent product</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p2"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Inkpage</b><span class="mono">Desktop systems · Local first</span></div>
+              <p class="desc">A cross-platform infinite-canvas notes app, built around local storage and a path out of proprietary OneNote archives.</p>
+              <div class="detail"><h4>Reading a closed file format</h4><p>Implemented a Rust parser for OneNote’s revision store and page structures, then mapped rich text, images, and pen strokes into open data. Added SQLite FTS5 search and a local server connecting the Rust core to the canvas UI.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/inkpage" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
         </article>
-        <article class="tile" data-reveal>
-          <div class="top"><span class="mono">03 / 08 · 2025–26</span><span class="mono">Team project · Team Kernel Panic</span></div>
-          <h3>Consent, before the first packet</h3>
-          <div class="name"><b>TraceVeil</b><span class="mono">Android · Privacy engineering</span></div>
-          <p class="desc">A team-built Android privacy auditor that checks whether apps contact tracking services before a person gives consent.</p>
-          <div class="detail"><h4>Inspecting locally, without root</h4><p>Combined an Android VpnService DNS inspector with an on-device INT8 TensorFlow Lite model for dark-pattern detection. The project includes a Python device-testing CLI and a GitHub Actions gate for pre-consent network activity.</p></div>
-          <a class="repo" href="https://github.com/agrimsri/IQOO-Kernel-Panic" target="_blank" rel="noopener">View repository ↗</a>
+
+        <article class="proj" data-art="traceveil" data-name="TraceVeil">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p3">
+            <span class="mono idx">03 / 08 · 2025–26</span>
+            <span class="proj-title">Consent, before the first packet</span>
+            <span class="mono cat">Team project · Team Kernel Panic</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p3"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>TraceVeil</b><span class="mono">Android · Privacy engineering</span></div>
+              <p class="desc">A team-built Android privacy auditor that checks whether apps contact tracking services before a person gives consent.</p>
+              <div class="detail"><h4>Inspecting locally, without root</h4><p>Combined an Android VpnService DNS inspector with an on-device INT8 TensorFlow Lite model for dark-pattern detection. The project includes a Python device-testing CLI and a GitHub Actions gate for pre-consent network activity.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/IQOO-Kernel-Panic" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
         </article>
-        <article class="tile" data-reveal>
-          <div class="top"><span class="mono">04 / 08 · 2025–26</span><span class="mono">Developer tools · Agent retrieval</span></div>
-          <h3>A map through the codebase</h3>
-          <div class="name"><b>Code-Crawler</b><span class="mono">Code intelligence · MCP</span></div>
-          <p class="desc">A local code intelligence engine that helps coding agents find symbols, understand dependencies, and trace calls.</p>
-          <div class="detail"><h4>Search across three kinds of context</h4><p>Routes queries across Tantivy BM25, LanceDB semantic search, and SCIP code graphs with reciprocal-rank fusion. Syntax-aware chunking, caller/callee pointers, and Merkle-based incremental indexing preserve useful structure as a repository changes.</p></div>
-          <a class="repo" href="https://github.com/agrimsri/code-crawler" target="_blank" rel="noopener">View repository ↗</a>
+
+        <article class="proj" data-art="crawler" data-name="Code-Crawler">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p4">
+            <span class="mono idx">04 / 08 · 2025–26</span>
+            <span class="proj-title">A map through the codebase</span>
+            <span class="mono cat">Developer tools · Agent retrieval</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p4"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Code-Crawler</b><span class="mono">Code intelligence · MCP</span></div>
+              <p class="desc">A local code intelligence engine that helps coding agents find symbols, understand dependencies, and trace calls.</p>
+              <div class="detail"><h4>Search across three kinds of context</h4><p>Routes queries across Tantivy BM25, LanceDB semantic search, and SCIP code graphs with reciprocal-rank fusion. Syntax-aware chunking, caller/callee pointers, and Merkle-based incremental indexing preserve useful structure as a repository changes.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/code-crawler" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
         </article>
-        <article class="tile" data-reveal>
-          <div class="top"><span class="mono">05 / 08 · 2024–26</span><span class="mono">Kaggle competition</span></div>
-          <h3>Small defects. High-resolution eyes.</h3>
-          <div class="name"><b>Steel defect detection</b><span class="mono">Computer vision · Segmentation</span></div>
-          <p class="desc">A steel-surface inspection model designed for thin scratches and rare defects in high-resolution grayscale images.</p>
-          <div class="detail"><h4>Keep the tiny signal</h4><p>Used a single-channel EfficientNetV2-S encoder with a stride-2 feature pyramid to retain fine boundaries. Combined Dice and weighted classification losses with stochastic weight averaging and four-view test-time augmentation; reached a 0.69420 leaderboard Dice score (top 18.8%).</p></div>
-          <a class="repo" href="https://github.com/agrimsri/industrial-surface-defect-detection" target="_blank" rel="noopener">View repository ↗</a>
+
+        <article class="proj" data-art="steel" data-name="Steel defect detection">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p5">
+            <span class="mono idx">05 / 08 · 2024–26</span>
+            <span class="proj-title">Small defects. High-resolution eyes.</span>
+            <span class="mono cat">Kaggle competition</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p5"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Steel defect detection</b><span class="mono">Computer vision · Segmentation</span></div>
+              <p class="desc">A steel-surface inspection model designed for thin scratches and rare defects in high-resolution grayscale images.</p>
+              <div class="detail"><h4>Keep the tiny signal</h4><p>Used a single-channel EfficientNetV2-S encoder with a stride-2 feature pyramid to retain fine boundaries. Combined Dice and weighted classification losses with stochastic weight averaging and four-view test-time augmentation; reached a 0.69420 leaderboard Dice score (top 18.8%).</p></div>
+              <a class="repo" href="https://github.com/agrimsri/industrial-surface-defect-detection" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
         </article>
-        <article class="tile" data-reveal>
-          <div class="top"><span class="mono">06 / 08 · 2026</span><span class="mono">Applied AI · Active project</span></div>
-          <h3>Food context matters.</h3>
-          <div class="name"><b>Nutri Agent</b><span class="mono">Multimodal · Multi-agent</span></div>
-          <p class="desc">A nutrition assistant built around Indian meals, portions, ingredients, and the safety limits of generated advice.</p>
-          <div class="detail"><h4>Make the answer earn its confidence</h4><p>A LangGraph supervisor routes between image understanding, retrieval, and structured nutrition data. A custom food dataset covers regional dishes and everyday portion terms; a guard layer checks recommendations and adversarial prompts before they reach a user.</p></div>
-          <a class="repo" href="https://github.com/agrimsri/nutri_agent" target="_blank" rel="noopener">View repository ↗</a>
+
+        <article class="proj" data-art="nutri" data-name="Nutri Agent">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p6">
+            <span class="mono idx">06 / 08 · 2026</span>
+            <span class="proj-title">Food context matters.</span>
+            <span class="mono cat">Applied AI · Active project</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p6"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Nutri Agent</b><span class="mono">Multimodal · Multi-agent</span></div>
+              <p class="desc">A nutrition assistant built around Indian meals, portions, ingredients, and the safety limits of generated advice.</p>
+              <div class="detail"><h4>Make the answer earn its confidence</h4><p>A LangGraph supervisor routes between image understanding, retrieval, and structured nutrition data. A custom food dataset covers regional dishes and everyday portion terms; a guard layer checks recommendations and adversarial prompts before they reach a user.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/nutri_agent" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
         </article>
-        <article class="tile" data-reveal>
-          <div class="top"><span class="mono">07 / 08 · 2025–26</span><span class="mono">Teaching tool · IIT Madras</span></div>
-          <h3>Answers with their sources</h3>
-          <div class="name"><b>Teaching Assistant RAG</b><span class="mono">Information retrieval · Education</span></div>
-          <p class="desc">A course-support assistant that grounds answers in official material and resolved student discussions.</p>
-          <div class="detail"><h4>Retrieve, cite, or say it doesn’t know</h4><p>Indexed more than 100 resolved Discourse threads alongside the course curriculum. Retrieval returns relevant passages with source references; response instructions limit the model to that context and route out-of-syllabus questions back to a human TA.</p></div>
-          <a class="repo" href="https://github.com/agrimsri/Teaching-Assistant-RAG-Implementation" target="_blank" rel="noopener">View repository ↗</a>
+
+        <article class="proj" data-art="rag" data-name="Teaching Assistant RAG">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p7">
+            <span class="mono idx">07 / 08 · 2025–26</span>
+            <span class="proj-title">Answers with their sources</span>
+            <span class="mono cat">Teaching tool · IIT Madras</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p7"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Teaching Assistant RAG</b><span class="mono">Information retrieval · Education</span></div>
+              <p class="desc">A course-support assistant that grounds answers in official material and resolved student discussions.</p>
+              <div class="detail"><h4>Retrieve, cite, or say it doesn’t know</h4><p>Indexed more than 100 resolved Discourse threads alongside the course curriculum. Retrieval returns relevant passages with source references; response instructions limit the model to that context and route out-of-syllabus questions back to a human TA.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/Teaching-Assistant-RAG-Implementation" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
         </article>
-        <article class="tile wide" data-reveal>
-          <div class="top"><span class="mono">08 / 08 · 2026</span><span class="mono">Production infrastructure · IIT Madras</span></div>
-          <h3>One portal. Many programmes.</h3>
-          <div class="name"><b>Study portal &amp; microsites</b><span class="mono">Web infrastructure · Tech intern</span></div>
-          <p class="desc">Shared site-generation infrastructure for student portals and programme microsites across multiple academic divisions.</p>
-          <div class="detail"><h4>Make updates safer to publish</h4><p>Contributed 41 verified commits across the main portal and IIM Udaipur microsite. Work spans data schemas, Pelican builds, Jinja2 templates, responsive navigation, staged releases, and an integrated student-query assistant.</p></div>
-          <a class="repo" href="https://github.com/study-iitm/study-iitm-website" target="_blank" rel="noopener">View repository ↗</a>
+
+        <article class="proj" data-art="study" data-name="Study portal &amp; microsites">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p8">
+            <span class="mono idx">08 / 08 · 2026</span>
+            <span class="proj-title">One portal. Many programmes.</span>
+            <span class="mono cat">Production infrastructure · IIT Madras</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p8"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Study portal &amp; microsites</b><span class="mono">Web infrastructure · Tech intern</span></div>
+              <p class="desc">Shared site-generation infrastructure for student portals and programme microsites across multiple academic divisions.</p>
+              <div class="detail"><h4>Make updates safer to publish</h4><p>Contributed 41 verified commits across the main portal and IIM Udaipur microsite. Work spans data schemas, Pelican builds, Jinja2 templates, responsive navigation, staged releases, and an integrated student-query assistant.</p></div>
+              <a class="repo" href="https://github.com/study-iitm/study-iitm-website" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
         </article>
+
       </div>
     </div>
   </section>
@@ -412,10 +597,10 @@ img{display:block;max-width:100%}
   <!-- 04 Education -->
   <section class="section" id="education">
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <p class="mono">04 / Education &amp; practice</p>
-        <h2 class="serif">Built on<br><em>good roots.</em></h2>
-        <p class="lead">A foundation in data science, shaped by software engineering, systems work, and a habit of staying curious.</p>
+      <div class="section-head">
+        <p class="mono" data-reveal>04 / Education &amp; practice</p>
+        <h2 class="serif" data-split>Built on<br><em>good roots.</em></h2>
+        <p class="lead" data-reveal>A foundation in data science, shaped by software engineering, systems work, and a habit of staying curious.</p>
       </div>
       <div class="edu-grid">
         <article class="study" data-reveal>
@@ -431,20 +616,24 @@ img{display:block;max-width:100%}
           <div><dt class="mono">Practice</dt><dd>Clear writing · teaching · debugging · careful review</dd></div>
         </dl>
       </div>
-      <div class="creed" data-reveal><span aria-hidden="true">✳</span><p>Start from evidence. Make complexity earn its place. Leave things easier to understand.</p></div>
+      <div class="creed"><span aria-hidden="true">✳</span><p class="scrub">Start from evidence. Make complexity earn its place. Leave things easier to understand.</p></div>
     </div>
   </section>
 
   <!-- 05 Contact -->
-  <section class="section contact" id="contact">
-    <div class="wrap">
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <a class="badge" data-mag href="mailto:agrimsri26@gmail.com" aria-hidden="true" tabindex="-1">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circ" textLength="270" lengthAdjust="spacing">Say hello · Write me an email · Say hello ·</textPath></text></svg>
+        <span>↗</span>
+      </a>
       <p class="mono" data-reveal>05 / Contact · the next chapter</p>
-      <h2 class="serif" data-reveal>Have a good<br><em>problem in mind?</em></h2>
+      <h2 class="serif" data-split>Have a good<br><em>problem in mind?</em></h2>
       <p class="lead" data-reveal>I’m always interested in thoughtful teams, interesting systems, and ideas worth making real.</p>
       <div class="links" data-reveal>
-        <a class="btn primary" href="mailto:agrimsri26@gmail.com">Write me an email <span aria-hidden="true">↗</span></a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/agrim-srivastava-26l/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="btn ghost" href="https://github.com/agrimsri" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn primary" data-mag href="mailto:agrimsri26@gmail.com">Write me an email <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" data-mag href="https://www.linkedin.com/in/agrim-srivastava-26l/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" data-mag href="https://github.com/agrimsri" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <footer class="foot">
         <span>Made slowly, with curiosity and care. © 2026 Agrim Srivastava</span>
@@ -455,133 +644,355 @@ img{display:block;max-width:100%}
 </main>
 
 <script>
-(function(){
-var root=document.documentElement,$=function(s,c){return (c||document).querySelector(s)};
+document.addEventListener('DOMContentLoaded',function(){
+'use strict';
+var root=document.documentElement;
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function mk(tag,cls){var e=document.createElement(tag);if(cls)e.className=cls;return e}
+function clamp(x,a,b){return x<a?a:x>b?b:x}
+function lerp(a,b,t){return a+(b-a)*t}
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* Theme toggle */
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 var meta=$('meta[name=theme-color]');
-$('#theme').addEventListener('click',function(){
+
+/* ── Smooth scroll (Lenis). Falls back to native if the CDN is blocked. ── */
+var lenis=null;
+if(!reduced&&window.Lenis){lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))}})}
+
+/* ── One animation loop drives every scroll/pointer effect ── */
+var hooks=[],sy=scrollY,vel=0,dir=1;
+function frame(t){
+  if(lenis)lenis.raf(t);
+  var ny=scrollY,d=ny-sy;sy=ny;vel=lerp(vel,d,.18);if(Math.abs(d)>.5)dir=d>0?1:-1;
+  for(var i=0;i<hooks.length;i++)hooks[i](t,sy,vel);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ── Preloader: greeting words + counter, then the curtain lifts ── */
+var pre=$('.pre'),started=false;
+function ready(){
+  if(started)return;started=true;
+  root.classList.remove('loading');root.classList.add('ready');
+  if(lenis)lenis.start();
+  try{sessionStorage.setItem('seen','1')}catch(e){}
+}
+if(!root.classList.contains('loading')||!pre){if(pre)pre.remove();root.classList.remove('loading');ready()}
+else{
+  if(lenis)lenis.stop();
+  var words=['Hello','नमस्ते','Hola','Bonjour','こんにちは','Ciao','Hello'],wi=0,t0=performance.now(),DUR=2000;
+  var wEl=$('#pre-word'),cEl=$('#pre-count');
+  var wt=setInterval(function(){wi=Math.min(wi+1,words.length-1);wEl.textContent=words[wi]},300);
+  (function tick(now){
+    var p=clamp((now-t0)/DUR,0,1),e=1-Math.pow(1-p,3);
+    cEl.textContent=Math.round(e*100);
+    if(p<1)return requestAnimationFrame(tick);
+    clearInterval(wt);
+    setTimeout(function(){pre.classList.add('done');setTimeout(ready,450);setTimeout(function(){pre.remove()},1300)},250);
+  })(t0);
+  setTimeout(ready,6000); // failsafe
+}
+
+/* ── Theme toggle: circular reveal from the button ── */
+function setTheme(t){root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}
+  meta.content=t==='light'?'#f5f5f3':'#111111';window.dispatchEvent(new Event('themechange'))}
+$('#theme').addEventListener('click',function(e){
   var t=root.dataset.theme==='light'?'dark':'light';
-  root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}
-  meta.content=t==='light'?'#f5f5f3':'#111111';
-  window.dispatchEvent(new Event('themechange'));
+  if(!document.startViewTransition||reduced){setTheme(t);return}
+  var x=e.clientX,y=e.clientY,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(function(){setTheme(t)}).ready.then(function(){
+    root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},
+      {duration:750,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'})});
 });
 
-/* Header: blur after scroll */
-var bar=$('.bar');
-function onScroll(){bar.classList.toggle('scrolled',scrollY>8)}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* ── Header: blur once scrolled, hide on scroll down, show on scroll up; progress line ── */
+var bar=$('.bar'),prog=$('.prog'),drawerOpen=false;
+hooks.push(function(t,y,v){
+  bar.classList.toggle('scrolled',y>8);
+  if(!drawerOpen){if(y>400&&v>1.2)bar.classList.add('away');else if(v<-1.2||y<400)bar.classList.remove('away')}
+  var max=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform='scaleX('+(max>0?clamp(y/max,0,1):0)+')';
+});
 
-/* Mobile drawer */
+/* ── Drawer ── */
 var drawer=$('#drawer'),scrim=$('#scrim'),menu=$('#menu');
 function setDrawer(open){
-  drawer.classList.toggle('open',open);scrim.classList.toggle('open',open);
+  drawerOpen=open;drawer.classList.toggle('open',open);scrim.classList.toggle('open',open);
   drawer.inert=!open;drawer.setAttribute('aria-hidden',!open);menu.setAttribute('aria-expanded',open);
+  if(lenis)open?lenis.stop():lenis.start();
   if(open)$('#close').focus();else if(document.activeElement&&drawer.contains(document.activeElement))menu.focus();
 }
 menu.addEventListener('click',function(){setDrawer(true)});
 $('#close').addEventListener('click',function(){setDrawer(false)});
 scrim.addEventListener('click',function(){setDrawer(false)});
-drawer.addEventListener('click',function(e){if(e.target.closest('a'))setDrawer(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false)});
 
-/* Reveal on scroll (stagger siblings that share a [data-stagger] parent) */
-document.querySelectorAll('[data-stagger]>*').forEach(function(el,i){el.dataset.reveal='';el.style.setProperty('--d',i*.06+'s')});
-if('IntersectionObserver' in window&&!reduced){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});
-}else document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('in')});
+/* ── Anchor links glide with Lenis ── */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href').slice(1),el=id==='home'?document.body:document.getElementById(id);if(!el)return;
+  if(drawer.contains(a))setDrawer(false);
+  if(lenis){e.preventDefault();lenis.scrollTo(id==='home'?0:el,{offset:id==='home'?0:-56,duration:1.6})}
+});
 
-/* Active section in nav */
-var links={};document.querySelectorAll('.nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+/* ── Split text into masked words ── */
+function splitWords(el){
+  var label=el.textContent.replace(/\s+/g,' ').trim(),n={i:0};
+  (function walk(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(c){
+      if(c.nodeType===3){
+        var f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(tok){
+          if(!tok)return;
+          if(/^\s+$/.test(tok)){f.appendChild(document.createTextNode(' '));return}
+          var w=mk('span','w'),i=mk('span','wi');i.textContent=tok;i.style.setProperty('--i',n.i++);w.appendChild(i);f.appendChild(w)});
+        node.replaceChild(f,c);
+      }else if(c.nodeType===1&&c.tagName!=='BR')walk(c);
+    });
+  })(el);
+  el.setAttribute('aria-label',label);
+  $$('.w',el).forEach(function(w){w.setAttribute('aria-hidden','true')});
+}
+$$('[data-split]').forEach(splitWords);
+
+/* ── Reveal on scroll ── */
+if('IntersectionObserver' in window&&!reduced){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.1});
+  $$('[data-reveal],[data-split]').forEach(function(el){io.observe(el)});
+}else $$('[data-reveal],[data-split]').forEach(function(el){el.classList.add('in')});
+
+/* ── Active section in nav ── */
+var links={};$$('.nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
 if('IntersectionObserver' in window){
-  var so=new IntersectionObserver(function(es){es.forEach(function(e){
-    var a=links[e.target.id];if(a)a.classList.toggle('active',e.isIntersecting)})},{rootMargin:'-45% 0px -50% 0px'});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(a)a.classList.toggle('active',e.isIntersecting)})},{rootMargin:'-45% 0px -50% 0px'});
   Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
 }
 
-/* Cursor-following highlight on project tiles */
-if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.tile').forEach(function(t){
-  t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();
-    t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')});
-});
-
-/* Hero headline: glyphs rendered to canvas, lit by a slowly rotating light.
-   Intro: letters fade in left→right with a glass shimmer; hovering a letter relights it.
-   Loop runs only while animating and on screen; otherwise a static frame. Plain text on touch / narrow / reduced motion. */
+/* ── Hero name: letters rise in; near the pointer they flip to italic ── */
+var h1=$('.hero h1'),letters=[];
 (function(){
-  var cv=$('#hl');
-  if(!cv||reduced||matchMedia('(pointer:coarse)').matches||innerWidth<700)return;
-  var ctx=cv.getContext('2d');if(!ctx)return;
-  var W=1400,H=300,TEXT='Agrim Srivastava',FONT='"Instrument Serif"';
-  var clamp=function(x){return x<0?0:x>1?1:x};
-  document.fonts.load('190px '+FONT).then(function(){
-    cv.width=W;cv.height=H;
-    var o=document.createElement('canvas');o.width=W;o.height=H;
-    var g=o.getContext('2d',{willReadFrequently:true});
-    var size=190,tw;
-    do{g.font=size+'px '+FONT;g.letterSpacing=(-size*.035)+'px';tw=g.measureText(TEXT).width;size-=6}while(tw>W-120&&size>60);
-    var x0=(W-tw)/2,base=H*.74;
-    g.fillStyle='#fff';g.fillText(TEXT,x0,base);
-    var a=g.getImageData(0,0,W,H).data;
-    /* two-pass chamfer distance → surface normals for the glass shading */
-    var d=new Float32Array(W*H),i,x,y;
-    for(i=0;i<d.length;i++)d[i]=a[i*4+3]>127?1e3:0;
-    for(y=1;y<H;y++)for(x=1;x<W;x++){i=y*W+x;d[i]=Math.min(d[i],d[i-1]+1,d[i-W]+1,d[i-W-1]+1.414)}
-    for(y=H-2;y>=0;y--)for(x=W-2;x>=0;x--){i=y*W+x;d[i]=Math.min(d[i],d[i+1]+1,d[i+W]+1,d[i+W+1]+1.414)}
-    var glyphs=[],pen='',n=TEXT.length;
-    for(var k=0;k<n;k++){
-      var ch=TEXT[k],sx=x0+g.measureText(pen).width,cw=g.measureText(ch).width;pen+=ch;
-      if(ch===' ')continue;
-      var px=[];
-      for(y=1;y<H-1;y++)for(x=Math.max(1,Math.floor(sx));x<Math.min(W-1,Math.ceil(sx+cw));x++){
-        i=y*W+x;if(a[i*4+3])px.push(i)}
-      glyphs.push({x0:sx,x1:sx+cw,px:Int32Array.from(px),idx:k/(n-1),h:0,on:0});
-    }
-    var nx=new Float32Array(W*H),ny=new Float32Array(W*H);
-    glyphs.forEach(function(gl){gl.px.forEach(function(i){nx[i]=(d[i+1]-d[i-1])*.7;ny[i]=(d[i+W]-d[i-W])*.7})});
-    var img=ctx.createImageData(W,H),out=img.data,start=0,running=false,visible=true;
-
-    function paint(now){
-      var age=(now-start)/2600,light=root.dataset.theme==='light',base=light?30:210,ang=.75+now*.0006,
-          cs=Math.cos(ang),sn=Math.sin(ang),busy=age<3.4;
-      out.fill(0);
-      glyphs.forEach(function(gl){
-        gl.h+=(gl.on-gl.h)*.12;if(gl.h>.01||gl.on)busy=true;
-        var t=clamp((age-gl.idx*1.1)/.5),alpha=clamp(t/.25),shine=Math.max(gl.h,1-clamp((t-.5)/.48));
-        if(!alpha)return;
-        var A=alpha*255,p=gl.px;
-        for(var j=0;j<p.length;j++){
-          var i=p[j],col=base;
-          if(shine>.003){
-            var f=(nx[i]*cs-ny[i]*sn)*.5+.4;
-            col=base+(8+247*clamp((f-.36)*2.4)-base)*shine;
-          }
-          var q=i*4;out[q]=out[q+1]=out[q+2]=col;out[q+3]=a[q+3]*alpha;
-        }
-      });
-      ctx.putImageData(img,0,0);return busy;
-    }
-    function tick(now){
-      if(!visible||document.hidden){running=false;return}
-      running=paint(now)||false;if(running)requestAnimationFrame(tick);
-    }
-    function wake(){if(!running&&visible){running=true;requestAnimationFrame(tick)}}
-    function at(e){var r=cv.getBoundingClientRect(),X=(e.clientX-r.left)*W/r.width,Y=(e.clientY-r.top)*H/r.height;
-      glyphs.forEach(function(gl){gl.on=X>gl.x0&&X<gl.x1&&Y>H*.1&&Y<H*.9?1:0});wake()}
-    cv.addEventListener('pointermove',at);
-    cv.addEventListener('pointerleave',function(){glyphs.forEach(function(gl){gl.on=0});wake()});
-    window.addEventListener('themechange',function(){paint(performance.now())});
-    document.addEventListener('visibilitychange',wake);
-    new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)wake()}).observe(cv);
-
-    start=performance.now();
-    $('.hero h1').classList.add('hl-on');
-    wake();
+  var parts=['Agrim','Srivastava'],k=0;
+  h1.setAttribute('aria-label','Agrim Srivastava');h1.textContent='';
+  parts.forEach(function(w,wi){
+    var word=mk('span','word');word.setAttribute('aria-hidden','true');
+    w.split('').forEach(function(c){var l=mk('span','l'),s=mk('span','ch');s.textContent=c;s.dataset.c=c;s.style.setProperty('--i',k++);l.appendChild(s);word.appendChild(l);letters.push(l)});
+    h1.appendChild(word);if(!wi)h1.appendChild(document.createTextNode(' '));
   });
 })();
+var flowEl=$('#flow'),hero=$('.hero'),heroIn=$('#hero-in'),heroVis=true,pmx=-999,pmy=-999;
+if(fine&&!reduced){
+  addEventListener('pointermove',function(e){pmx=e.clientX;pmy=e.clientY},{passive:true});
+  hooks.push(function(){
+    if(!heroVis||pmx<0)return;
+    letters.forEach(function(l){var r=l.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      l.classList.toggle('hot',Math.hypot(pmx-cx,pmy-cy)<r.height*.42)});
+  });
+}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroVis=es[0].isIntersecting}).observe(hero);
+
+/* ── Hero parallax ── */
+if(!reduced)hooks.push(function(t,y){
+  if(!heroVis)return;
+  heroIn.style.transform='translate3d(0,'+(y*.22).toFixed(1)+'px,0)';
+  heroIn.style.opacity=clamp(1-y/(innerHeight*.85),0,1).toFixed(3);
+  flowEl.style.transform='translate3d(0,'+(y*.4).toFixed(1)+'px,0)';
+});
+
+/* ── Hero art: a flow field of strands that bend away from the pointer ── */
+(function(){
+  var cv=$('#flow'),c=cv.getContext('2d');if(!c)return;
+  var W,H,dpr,P=[],L=30,mx=-999,my=-999,N=innerWidth<700?230:600;
+  function size(){var r=hero.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)}
+  function spawn(p){p.x=Math.random()*W;p.y=Math.random()*H;p.t=[];p.life=110+Math.random()*220;p.w=Math.random()<.14;return p}
+  function field(x,y,t){return (Math.sin(x*.0024+t*.00018)+Math.cos(y*.0031-t*.00013)+Math.sin((x+y)*.0016+t*.0001))*1.05}
+  function step(t){
+    for(var i=0;i<P.length;i++){var p=P[i],a=field(p.x,p.y,t),vx=Math.cos(a)*1.15,vy=Math.sin(a)*1.15;
+      var dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
+      if(d2<26000){var d=Math.sqrt(d2)||1,f=1-d/161;vx+=dx/d*f*3.2-dy/d*f*2;vy+=dy/d*f*3.2+dx/d*f*2}
+      p.x+=vx;p.y+=vy;p.t.push(p.x,p.y);if(p.t.length>L*2)p.t.splice(0,2);
+      if(--p.life<0||p.x<-20||p.x>W+20||p.y<-20||p.y>H+20)spawn(p);}
+  }
+  function draw(){
+    c.clearRect(0,0,W,H);var light=root.dataset.theme==='light',ink=light?'30,30,30':'215,215,215',warm=light?'160,120,60':'212,194,161';
+    c.lineWidth=1;
+    [[0,.34,.07],[.34,.67,.15],[.67,1,.28]].forEach(function(s){
+      [false,true].forEach(function(w){
+        c.beginPath();
+        for(var i=0;i<P.length;i++){var p=P[i];if(p.w!==w||p.t.length<6)continue;var n=p.t.length/2,a=Math.floor(n*s[0]),b=Math.floor(n*s[1]);
+          if(b-a<1)continue;c.moveTo(p.t[a*2],p.t[a*2+1]);for(var j=a+1;j<=b&&j<n;j++)c.lineTo(p.t[j*2],p.t[j*2+1])}
+        c.strokeStyle='rgba('+(w?warm:ink)+','+(w?s[2]*2.2:s[2])+')';c.stroke();
+      });
+    });
+  }
+  size();P=[];for(var i=0;i<N;i++)P.push(spawn({}));
+  addEventListener('resize',function(){size()});
+  addEventListener('themechange',function(){draw()});
+  if(reduced||!('IntersectionObserver' in window)){for(var k=0;k<90;k++)step(k*16);draw();return}
+  addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+  for(var k=0;k<40;k++)step(0);
+  hooks.push(function(t){if(!heroVis||document.hidden)return;step(t);draw()});
 })();
+
+/* ── Marquee: speeds up with scroll, reverses with direction ── */
+(function(){
+  var tr=$('#marq'),g=tr&&tr.firstElementChild;if(!g)return;
+  var x=0,gw=g.offsetWidth,sign=1;
+  addEventListener('resize',function(){gw=g.offsetWidth});
+  if(document.fonts)document.fonts.ready.then(function(){gw=g.offsetWidth});
+  if(reduced)return;
+  hooks.push(function(t,y,v){
+    sign=lerp(sign,dir,.06);x-=sign*(.7+Math.abs(v)*.5);
+    if(x<-gw)x+=gw;if(x>0)x-=gw;
+    tr.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';
+  });
+})();
+
+/* ── Scroll-scrubbed text: words light up as you read ── */
+$$('.scrub').forEach(function(el){
+  var words=[],text=el.textContent;el.setAttribute('aria-label',text.trim());el.textContent='';
+  text.trim().split(/\s+/).forEach(function(w,i,a){var s=mk('span','sw');s.setAttribute('aria-hidden','true');s.textContent=w;el.appendChild(s);if(i<a.length-1)el.appendChild(document.createTextNode(' '));words.push(s)});
+  if(reduced){words.forEach(function(w){w.style.opacity=1});return}
+  var last=-1;
+  hooks.push(function(){
+    var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    var p=clamp((innerHeight*.88-r.top)/(r.height+innerHeight*.35),0,1),n=Math.round(p*words.length*1.15);
+    if(n===last)return;last=n;words.forEach(function(w,i){w.style.opacity=i<n?1:''});
+  });
+});
+
+/* ── Timeline: line draws as you scroll, nodes light up ── */
+(function(){
+  var roles=$('#roles'),tl=$('#tl'),rs=$$('.role',roles);if(!roles)return;
+  if(reduced){tl.style.transform='scaleY(1)';rs.forEach(function(r){r.classList.add('on')});return}
+  hooks.push(function(){
+    var r=roles.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
+    tl.style.transform='scaleY('+clamp((innerHeight*.6-r.top)/r.height,0,1).toFixed(3)+')';
+    rs.forEach(function(el){el.classList.toggle('on',el.getBoundingClientRect().top<innerHeight*.62)});
+  });
+})();
+
+/* ── About: slow-turning rosette tied to scroll ── */
+(function(){var s=$('#rosette');if(s&&!reduced)hooks.push(function(t,y){s.style.transform='rotate('+(y*.045).toFixed(2)+'deg)'})})();
+
+/* ── Magnetic buttons ── */
+if(fine&&!reduced)$$('[data-mag]').forEach(function(el){
+  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();
+    el.style.transition='transform .15s';el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.32).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.32).toFixed(1)+'px)'});
+  el.addEventListener('pointerleave',function(){el.style.transition='';el.style.transform=''});
+});
+
+/* ── Generative art, one piece per project ── */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function frac(x){return x-Math.floor(x)}
+var ART={
+  tutorsolve:{bg:'#14110c',fg:'#e6b66a',draw:function(c,w,h,t,fg){ // milestones fill, then release
+    for(var i=0;i<4;i++){var y=h*(.2+i*.19),x=w*.14,bw=w*.64,bh=h*.075,p=clamp((((t*.35-i*.2)%1.8)+1.8)%1.8/.9,0,1);
+      c.fillStyle='rgba(255,255,255,.07)';rr(c,x,y,bw,bh,bh/2);c.fill();
+      c.fillStyle=fg;rr(c,x,y,Math.max(bh,bw*p),bh,bh/2);c.fill();
+      c.strokeStyle=fg;c.lineWidth=1.5;c.beginPath();c.arc(x+bw+w*.08,y+bh/2,bh*.55,0,7);c.stroke();
+      if(p>=1){c.fillStyle=fg;c.fill();c.strokeStyle='#14110c';c.beginPath();c.moveTo(x+bw+w*.062,y+bh/2);c.lineTo(x+bw+w*.076,y+bh*.72);c.lineTo(x+bw+w*.102,y+bh*.3);c.stroke()}}}},
+  inkpage:{bg:'#0f1220',fg:'#9db4ff',draw:function(c,w,h,t,fg){ // pen strokes being written
+    c.lineCap='round';c.strokeStyle=fg;
+    for(var i=0;i<6;i++){var prog=((t*.22+i*.14)%1.15),y0=h*(.16+i*.13);c.globalAlpha=.3+i*.1;c.beginPath();
+      for(var s=0;s<=100;s++){var u=s/100;if(u>prog)break;var x=w*(.08+.84*u),y=y0+Math.sin(u*8+i*1.3+t*.4)*h*.045+Math.sin(u*21+i)*h*.01;s?c.lineTo(x,y):c.moveTo(x,y)}
+      c.lineWidth=1+2.2*Math.sin(clamp(prog,0,1)*3.14);c.stroke()}c.globalAlpha=1}},
+  traceveil:{bg:'#1a0f12',fg:'#ff9a9a',draw:function(c,w,h,t,fg){ // packets meet the consent veil
+    var vx=w*.5,vw=w*.16,g=c.createLinearGradient(vx-vw,0,vx+vw,0);g.addColorStop(0,'rgba(255,154,154,0)');g.addColorStop(.5,'rgba(255,154,154,.2)');g.addColorStop(1,'rgba(255,154,154,0)');
+    c.fillStyle=g;c.fillRect(vx-vw,0,vw*2,h);c.strokeStyle='rgba(255,154,154,.35)';c.lineWidth=1;c.beginPath();c.moveTo(vx,h*.06);c.lineTo(vx,h*.94);c.stroke();
+    for(var i=0;i<9;i++){var y=h*(.12+i*.095),blocked=i%3===0;c.fillStyle='rgba(255,255,255,.05)';c.fillRect(w*.04,y,w*.92,1);
+      for(var k=0;k<5;k++){var u=(t*.1*(.8+i*.04)+k/5+i*.17)%1,x=u*w,a=1;
+        if(blocked){if(x>vx-vw*.4)continue;a=clamp((vx-vw*.4-x)/(w*.1),0,1)}
+        c.globalAlpha=a;c.fillStyle=fg;c.beginPath();c.arc(x,y,2.4,0,7);c.fill();c.globalAlpha=a*.3;c.fillRect(x-22,y-.5,20,1)}}c.globalAlpha=1}},
+  crawler:{bg:'#0b1612',fg:'#7de2b8',draw:function(c,w,h,t,fg){ // a crawler walks the graph
+    var N=[[.5,.14],[.2,.42],[.5,.42],[.8,.42],[.1,.78],[.28,.78],[.42,.78],[.58,.78],[.72,.78],[.9,.78]],E=[[0,1,0],[0,2,0],[0,3,0],[1,4,1],[1,5,1],[2,6,1],[2,7,1],[3,8,1],[3,9,1]],st=(t*.5)%3.2,lit={0:1};
+    c.lineWidth=1.2;E.forEach(function(e){var a=N[e[0]],b=N[e[1]],q=clamp(st-e[2],0,1);
+      c.strokeStyle='rgba(125,226,184,.16)';c.beginPath();c.moveTo(a[0]*w,a[1]*h);c.lineTo(b[0]*w,b[1]*h);c.stroke();
+      if(q>0){c.strokeStyle=fg;c.beginPath();c.moveTo(a[0]*w,a[1]*h);c.lineTo(lerp(a[0],b[0],q)*w,lerp(a[1],b[1],q)*h);c.stroke();
+        if(q<1){c.fillStyle='#fff';c.beginPath();c.arc(lerp(a[0],b[0],q)*w,lerp(a[1],b[1],q)*h,3,0,7);c.fill()}else lit[e[1]]=1}});
+    N.forEach(function(n,i){c.beginPath();c.arc(n[0]*w,n[1]*h,lit[i]?7:5,0,7);c.fillStyle=lit[i]?fg:'#0b1612';c.fill();c.strokeStyle=fg;c.lineWidth=1.2;c.stroke()})}},
+  steel:{bg:'#0d0d0d',fg:'#d6d6d6',draw:function(c,w,h,t,fg){ // brushed steel, a scratch, a scanner
+    for(var i=0;i<80;i++){c.fillStyle='rgba(255,255,255,'+(.03+.07*frac(Math.sin(i*12.9898)*43758.5)).toFixed(3)+')';c.fillRect(0,i*h/80,w,1)}
+    c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1.2;c.setLineDash([34,5,14,4]);c.beginPath();c.moveTo(w*.14,h*.28);c.lineTo(w*.82,h*.66);c.stroke();c.setLineDash([]);
+    var u=(t*.16)%1,bx=w*(.06+.7*u),by=clamp(h*.28+(bx-w*.14)/(w*.68)*h*.38,h*.18,h*.76)-h*.07,bw=w*.2,bh=h*.2;
+    c.strokeStyle=fg;c.lineWidth=1.5;[[0,0,1,1],[1,0,-1,1],[0,1,1,-1],[1,1,-1,-1]].forEach(function(k){var x=bx+k[0]*bw,y=by+k[1]*bh;c.beginPath();c.moveTo(x+k[2]*14,y);c.lineTo(x,y);c.lineTo(x,y+k[3]*14);c.stroke()});
+    c.fillStyle=fg;c.font='10px DM Mono,monospace';c.fillText('defect 0.92',bx,by-8)}},
+  nutri:{bg:'#18110b',fg:'#ffa25c',draw:function(c,w,h,t,fg){ // a plate of arcs and orbiting ingredients
+    var cx=w/2,cy=h/2,R=Math.min(w,h)*.3;c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=1;c.beginPath();c.arc(cx,cy,R*1.25,0,7);c.stroke();c.beginPath();c.arc(cx,cy,R*.45,0,7);c.stroke();
+    for(var i=0;i<5;i++){c.strokeStyle='hsla('+(18+i*52)+',75%,62%,.9)';c.lineWidth=R*.17;c.lineCap='round';c.beginPath();c.arc(cx,cy,R*.85,t*.25+i*1.2566,t*.25+i*1.2566+.95);c.stroke()}
+    for(var j=0;j<9;j++){var a=-t*.4+j*.698;c.fillStyle=j%3?'rgba(255,255,255,.7)':fg;c.beginPath();c.arc(cx+Math.cos(a)*R*1.25,cy+Math.sin(a)*R*1.25,j%3?2.5:4,0,7);c.fill()}}},
+  rag:{bg:'#120f1c',fg:'#b8a4ff',draw:function(c,w,h,t,fg){ // retrieve, then cite
+    var a=Math.floor(t*.8)%8,b=(a+3)%8,bx=w*.58,by=h*.28,bw=w*.32,bh=h*.44;
+    for(var i=0;i<8;i++){var y=h*(.1+i*.105),on=i===a||i===b;c.fillStyle=on?fg:'rgba(255,255,255,.12)';rr(c,w*.08,y,w*.38,h*.036,3);c.fill();
+      if(on){var p=frac(t*.8),q=clamp(p*1.6,0,1);c.strokeStyle=fg;c.lineWidth=1.3;c.globalAlpha=1-clamp((p-.7)/.3,0,1);c.beginPath();c.moveTo(w*.46,y+h*.018);
+        var ty=by+bh*(i===a?.3:.62);c.bezierCurveTo(w*.52,y,w*.52,ty,lerp(w*.46,bx,q),lerp(y+h*.018,ty,q));c.stroke();c.globalAlpha=1}}
+    c.strokeStyle='rgba(184,164,255,.6)';c.lineWidth=1.2;rr(c,bx,by,bw,bh,8);c.stroke();
+    for(var k=0;k<4;k++){c.fillStyle='rgba(255,255,255,.35)';rr(c,bx+bw*.1,by+bh*(.14+k*.17),bw*(k===3?.45:.8),h*.024,3);c.fill()}
+    c.fillStyle=fg;c.font='10px DM Mono,monospace';c.fillText('[1] [2]',bx,by+bh+18)}},
+  study:{bg:'#0b1519',fg:'#6fd3e6',draw:function(c,w,h,t,fg){ // one portal, many microsites
+    var cols=5,rows=4,gx=w*.12,gy=h*.14,cw=(w-gx*2)/cols,ch=(h-gy*2)/rows;
+    for(var r=0;r<rows;r++)for(var q=0;q<cols;q++){var x=gx+q*cw+cw*.12,y=gy+r*ch+ch*.14,d=Math.hypot(q-2,r-1.5),a=.12+.88*Math.max(0,Math.sin(t*1.4-d*1.1));
+      c.fillStyle='rgba(111,211,230,'+(a*.55).toFixed(3)+')';rr(c,x,y,cw*.76,ch*.72,4);c.fill();c.fillStyle='rgba(255,255,255,'+(a*.5).toFixed(3)+')';c.fillRect(x+6,y+7,cw*.3,2)}
+    c.strokeStyle=fg;c.lineWidth=1.5;rr(c,w*.38,h*.38,w*.24,h*.24,6);c.fillStyle='#0b1519';c.fill();c.stroke();c.fillStyle=fg;c.fillRect(w*.42,h*.45,w*.16,2);c.fillRect(w*.42,h*.5,w*.1,2)}}
+};
+function paintArt(canvas,kind,t,dpr){
+  var a=ART[kind];if(!a)return;var c=canvas.getContext('2d'),w=canvas.width/dpr,h=canvas.height/dpr;
+  c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=a.bg;c.fillRect(0,0,w,h);c.save();a.draw(c,w,h,t/1000,a.fg);c.restore();
+}
+
+/* ── Projects: accordion + inline art + cursor-following preview ── */
+var projs=$$('.proj'),peek=$('#peek'),pcv=$('canvas',peek),peekKind=null,
+    ppx=0,ppy=0,ptx=0,pty=0,prot=0,openProj=$('.proj.open');
+projs.forEach(function(p){
+  var head=$('.proj-head',p);
+  head.addEventListener('click',function(){
+    var o=!p.classList.contains('open');
+    projs.forEach(function(q){q.classList.remove('open');$('.proj-head',q).setAttribute('aria-expanded','false')});
+    if(o){p.classList.add('open');head.setAttribute('aria-expanded','true')}
+    openProj=o?p:null;setLabel(head);
+    if(lenis)setTimeout(function(){lenis.resize()},850);
+  });
+  if(fine){
+    head.addEventListener('pointerenter',function(){peekKind=p.dataset.art;$('#peek-cap').textContent=p.dataset.name;peek.classList.add('on');setLabel(head)});
+    head.addEventListener('pointerleave',function(){peek.classList.remove('on')});
+  }
+});
+function setLabel(head){$('#cur-label').textContent=head.getAttribute('aria-expanded')==='true'?'Close':'Open'}
+if(fine&&!reduced){
+  addEventListener('pointermove',function(e){ptx=e.clientX;pty=e.clientY},{passive:true});
+}
+hooks.push(function(t){
+  if(openProj&&!reduced){var cv=$('.art',openProj),r=cv.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight)paintArt(cv,openProj.dataset.art,t,1)}
+  if(peekKind&&peek.classList.contains('on')){
+    var W=320,H=400,tx=ptx+36,ty=clamp(pty-H/2,16,innerHeight-H-16);if(tx+W>innerWidth-16)tx=ptx-W-36;
+    ppx=lerp(ppx,tx,.14);ppy=lerp(ppy,ty,.14);prot=lerp(prot,clamp((tx-ppx)*.12,-8,8),.2);
+    peek.style.transform='translate3d('+ppx.toFixed(1)+'px,'+ppy.toFixed(1)+'px,0) rotate('+prot.toFixed(2)+'deg)';
+    paintArt(pcv,peekKind,t,2);
+  }
+});
+/* paint the first open piece once even under reduced motion */
+if(openProj)paintArt($('.art',openProj),openProj.dataset.art,2500,1);
+if(reduced)projs.forEach(function(p){paintArt($('.art',p),p.dataset.art,2500,1)});
+else projs.forEach(function(p){if(p!==openProj)paintArt($('.art',p),p.dataset.art,2500,1)});
+
+/* ── Cursor: a star that spins with motion, grows on links, says "Open" on projects ── */
+if(fine&&!reduced){
+  var cur=$('.cur'),star=$('svg',cur),cx=-100,cy=-100,tx=-100,ty=-100,rot=0,on=false;
+  addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;if(!on){on=true;cx=tx;cy=ty;root.classList.add('cur-on')}},{passive:true});
+  document.addEventListener('pointerover',function(e){var t=e.target;
+    root.dataset.cur=t.closest('.proj-head')?'row':t.closest('a,button,[data-mag]')?'link':''});
+  root.addEventListener('pointerleave',function(){root.classList.remove('cur-on');on=false});
+  hooks.push(function(){
+    var dx=tx-cx,dy=ty-cy;cx+=dx*.24;cy+=dy*.24;rot+=.5+clamp(dx*.5,-25,25);
+    cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';
+    star.style.rotate=rot.toFixed(1)+'deg';
+  });
+}
+
+/* ── Keep Lenis' height in sync once fonts/art settle ── */
+if(lenis)addEventListener('load',function(){lenis.resize()});
+});
 </script>
 </body>
 </html>
