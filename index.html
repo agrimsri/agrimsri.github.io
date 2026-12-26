@@ -49,9 +49,9 @@ try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: re
       <nav class="nav" aria-label="Primary">
         <a href="tds.html">TDS</a>
         <a href="#projects">Projects</a>
-        <a href="#stack">Stack</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
+        <a href="#stack">Stack</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
         <a class="btn ghost" href="assets/Agrim_Srivastava_Resume.pdf" style="min-height:36px;padding:0 1rem;font-size:.85rem">Resume</a>
@@ -73,10 +73,10 @@ try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: re
   <nav>
     <a style="--i:0" href="tds.html">TDS</a>
     <a style="--i:1" href="#projects">Projects</a>
-    <a style="--i:2" href="#stack">Stack</a>
-    <a style="--i:3" href="#experience">Experience</a>
-    <a style="--i:4" href="#about">About</a>
-    <a style="--i:5" href="#education">Education &amp; skills</a>
+    <a style="--i:2" href="#experience">Experience</a>
+    <a style="--i:3" href="#about">About</a>
+    <a style="--i:4" href="#stack">Stack</a>
+    <a style="--i:5" href="#education">Education</a>
     <a style="--i:6" href="#contact">Contact</a>
   </nav>
   <a class="btn primary" href="assets/Agrim_Srivastava_Resume.pdf" style="justify-content:center">Resume</a>
@@ -233,42 +233,11 @@ try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: re
     </div>
   </section>
 
-  <!-- 02 Technical depth -->
-  <section class="section" id="stack">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="mono" data-reveal>02 / Technical depth</p>
-        <h2 class="serif" data-split>What I work with,<br><em>and how deeply.</em></h2>
-        <p class="lead" data-reveal>Every tool here has code, a project or a course behind it. Filter by how I use it.</p>
-      </div>
-      <div class="legend" role="group" aria-label="Filter by depth" data-reveal>
-        <button class="lg" type="button" data-f="s" aria-pressed="false"><i class="t s"></i>Daily <small>used constantly</small></button>
-        <button class="lg" type="button" data-f="d" aria-pressed="false"><i class="t d"></i>Built with <small>shipped something</small></button>
-        <button class="lg" type="button" data-f="e" aria-pressed="false"><i class="t e"></i>Exploring <small>learning or one project</small></button>
-      </div>
-      <div class="stack" id="stack-list">
-        <div class="srow" data-reveal><div class="sh"><h3>AI agents &amp; orchestration</h3><p class="ev">Nutri Agent, an always-on Telegram agent, and the course’s agent problems</p></div><ul class="tags"><li class="t s">Tool-use loops</li><li class="t s">Headless coding agents (Claude Code, Antigravity)</li><li class="t d">LangGraph</li><li class="t d">Supervisor / worker routing</li><li class="t d">MCP &amp; WebMCP</li><li class="t d">Agent-to-agent delegation</li><li class="t d">Guardrails &amp; prompt-injection defence</li><li class="t d">Telethon userbots</li><li class="t d">Agent evaluation &amp; red-teaming</li></ul></div>
-        <div class="srow" data-reveal><div class="sh"><h3>LLMs: local &amp; hosted</h3><p class="ev">A terminal harness over Ollama; benchmarking on a 4 GB laptop GPU</p></div><ul class="tags"><li class="t s">Ollama</li><li class="t s">Structured output (JSON, Pydantic)</li><li class="t s">Gemini &amp; Claude APIs</li><li class="t d">vLLM</li><li class="t d">llama.cpp</li><li class="t d">LM Studio</li><li class="t d">Quantisation</li><li class="t d">Prompt caching</li><li class="t d">LiteLLM</li><li class="t d">LangSmith tracing</li><li class="t e">Apple MLX</li></ul></div>
-        <div class="srow" data-reveal><div class="sh"><h3>Retrieval &amp; RAG</h3><p class="ev">A teaching assistant over 100+ forum threads; a from-scratch RAG course</p></div><ul class="tags"><li class="t d">Hybrid search (BM25 + dense)</li><li class="t d">Reranking</li><li class="t d">Chunking strategies</li><li class="t d">Embeddings (nomic, mxbai)</li><li class="t d">pgvector</li><li class="t d">FAISS</li><li class="t d">Grounded answers &amp; citations</li><li class="t d">RAGAS evaluation</li><li class="t d">Agentic RAG</li><li class="t e">GraphRAG</li></ul></div>
-        <div class="srow" data-reveal><div class="sh"><h3>Vision &amp; machine learning</h3><p class="ev">Steel-defect segmentation (Kaggle, top 19%); a zero-shot labelling pipeline</p></div><ul class="tags"><li class="t s">PyTorch</li><li class="t s">scikit-learn</li><li class="t d">timm · EfficientNetV2</li><li class="t d">OpenCV</li><li class="t d">SAM 2</li><li class="t d">Grounding DINO · OWLv2</li><li class="t d">DINOv2 + FAISS clustering</li><li class="t d">TFLite INT8 on-device</li><li class="t d">ONNX · TensorRT</li><li class="t d">DVC data lineage</li><li class="t e">ROS 2 · LiDAR</li></ul></div>
-        <div class="srow" data-reveal><div class="sh"><h3>Backend &amp; data</h3><p class="ev">TutorSolve marketplace; the course exam platform</p></div><ul class="tags"><li class="t s">Python</li><li class="t s">SQL</li><li class="t s">Flask</li><li class="t s">REST design</li><li class="t d">FastAPI</li><li class="t d">WebSockets · Socket.IO</li><li class="t d">Celery + Redis</li><li class="t d">MongoDB</li><li class="t d">PostgreSQL · Supabase</li><li class="t d">SQLite · FTS5</li><li class="t d">Stripe · OAuth</li></ul></div>
-        <div class="srow" data-reveal><div class="sh"><h3>Edge, cloud &amp; ops</h3><p class="ev">Exams on the edge; a 24/7 agent on a Linux VM</p></div><ul class="tags"><li class="t s">Linux · Bash</li><li class="t s">Docker · Compose</li><li class="t d">Cloudflare Workers</li><li class="t d">Durable Objects</li><li class="t d">KV · D1</li><li class="t d">Cloudflare Tunnels</li><li class="t d">systemd</li><li class="t d">GCP VM</li><li class="t d">GitHub Actions</li><li class="t d">Git worktrees</li></ul></div>
-        <div class="srow" data-reveal><div class="sh"><h3>Frontend &amp; apps</h3><p class="ev">This site, Inkpage, TraceVeil</p></div><ul class="tags"><li class="t s">TypeScript</li><li class="t s">JavaScript</li><li class="t s">HTML · CSS</li><li class="t d">Canvas 2D</li><li class="t d">React 19</li><li class="t d">Vue + Pinia</li><li class="t d">Electron</li><li class="t d">Kotlin · Jetpack Compose</li><li class="t d">Rust</li><li class="t d">Playwright</li><li class="t d">Java</li></ul></div>
-        <div class="srow" data-reveal><div class="sh"><h3>Security &amp; verification</h3><p class="ev">Exams attacked by agents; signed receipts; a privacy auditor</p></div><ul class="tags"><li class="t s">Adversarial testing</li><li class="t d">HMAC &amp; signed JWTs</li><li class="t d">Per-user key derivation</li><li class="t d">Challenge–response attestation</li><li class="t d">IDOR · SSRF</li><li class="t d">Prompt injection</li><li class="t d">DNS-level tracker detection</li><li class="t d">pytest · Vitest · JUnit</li><li class="t e">Merkle proofs</li></ul></div>
-        <div class="srow" data-reveal><div class="sh"><h3>Data &amp; statistics</h3><p class="ev">Statistics TA; dashboards; course data analysis</p></div><ul class="tags"><li class="t s">Statistics &amp; inference</li><li class="t s">pandas · NumPy</li><li class="t s">uv · PEP 723</li><li class="t d">Dashboards</li><li class="t e">MLOps</li></ul></div>
-      </div>
-      <div class="term" data-reveal aria-label="My local setup">
-        <div class="term-bar"><i></i><i></i><i></i><span class="mono">the lab</span></div>
-        <pre class="mono"><span style="--i:0"><b>$</b> nvidia-smi --query-gpu=name,memory.total</span><span style="--i:1" class="o">NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB</span><span style="--i:2"><b>$</b> ollama list</span><span style="--i:3" class="o">llama3.2            2.0 GB    qwen2.5-coder:3b   1.9 GB</span><span style="--i:4" class="o">nomic-embed-text   274 MB    mxbai-embed-large  669 MB</span><span style="--i:5"><b>$</b> which uv docker cargo node claude agy</span><span style="--i:6" class="o">uv  docker  cargo  node  claude  agy</span><span style="--i:7"><b>$</b> <u></u></span></pre>
-      </div>
-    </div>
-  </section>
-
   <!-- 01 Experience -->
   <section class="section" id="experience">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono" data-reveal>03 / Experience</p>
+        <p class="mono" data-reveal>02 / Experience</p>
         <h2 class="serif" data-split>People, systems,<br><em>and the work between.</em></h2>
         <p class="lead" data-reveal>Teaching, product engineering, and a close look at what makes technology useful.</p>
       </div>
@@ -324,7 +293,7 @@ try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: re
     </svg>
     <div class="wrap">
       <div class="section-head">
-        <p class="mono" data-reveal>04 / About</p>
+        <p class="mono" data-reveal>03 / About</p>
         <h2 class="serif" data-split>Curious by nature.<br><em>Grounded in the details.</em></h2>
       </div>
       <div class="about-grid">
@@ -335,6 +304,37 @@ try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: re
           <p>In practice, that means checking what a model says against a source, tracing a bug to its actual cause, and sweating the small interaction that makes a tool easier to use.</p>
           <p>I also teach and mentor. Explaining a technical idea clearly is one of my favourite ways to find out whether I understand it.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Technical depth -->
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono" data-reveal>04 / Technical depth</p>
+        <h2 class="serif" data-split>What I work with,<br><em>and how deeply.</em></h2>
+        <p class="lead" data-reveal>Every tool here has code, a project or a course behind it. Solid means daily use, outlined means I have built with it, dashed means I am still exploring. Tap a filter to isolate one.</p>
+      </div>
+      <div class="legend" role="group" aria-label="Filter by depth" data-reveal>
+        <button class="lg" type="button" data-f="s" aria-pressed="false"><i class="t s"></i>Daily <small>used constantly</small></button>
+        <button class="lg" type="button" data-f="d" aria-pressed="false"><i class="t d"></i>Built with <small>shipped something</small></button>
+        <button class="lg" type="button" data-f="e" aria-pressed="false"><i class="t e"></i>Exploring <small>learning or one project</small></button>
+      </div>
+      <div class="stack" id="stack-list">
+        <div class="srow" data-reveal><div class="sh"><h3>AI agents &amp; orchestration</h3><p class="ev">Nutri Agent, an always-on Telegram agent, and the course’s agent problems</p></div><ul class="tags"><li class="t s">Tool-use loops</li><li class="t s">Headless coding agents (Claude Code, Antigravity)</li><li class="t d">LangGraph</li><li class="t d">Supervisor / worker routing</li><li class="t d">MCP &amp; WebMCP</li><li class="t d">Agent-to-agent delegation</li><li class="t d">Guardrails &amp; prompt-injection defence</li><li class="t d">Telethon userbots</li><li class="t d">Agent evaluation &amp; red-teaming</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>LLMs: local &amp; hosted</h3><p class="ev">A terminal harness over Ollama; benchmarking on a 4 GB laptop GPU</p></div><ul class="tags"><li class="t s">Ollama</li><li class="t s">Structured output (JSON, Pydantic)</li><li class="t s">Gemini &amp; Claude APIs</li><li class="t d">vLLM</li><li class="t d">llama.cpp</li><li class="t d">LM Studio</li><li class="t d">Quantisation</li><li class="t d">Prompt caching</li><li class="t d">LiteLLM</li><li class="t d">LangSmith tracing</li><li class="t e">Apple MLX</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Retrieval &amp; RAG</h3><p class="ev">A teaching assistant over 100+ forum threads; a from-scratch RAG course</p></div><ul class="tags"><li class="t d">Hybrid search (BM25 + dense)</li><li class="t d">Reranking</li><li class="t d">Chunking strategies</li><li class="t d">Embeddings (nomic, mxbai)</li><li class="t d">pgvector</li><li class="t d">FAISS</li><li class="t d">Grounded answers &amp; citations</li><li class="t d">RAGAS evaluation</li><li class="t d">Agentic RAG</li><li class="t e">GraphRAG</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Vision &amp; machine learning</h3><p class="ev">Steel-defect segmentation (Kaggle, top 19%); a zero-shot labelling pipeline</p></div><ul class="tags"><li class="t s">PyTorch</li><li class="t s">scikit-learn</li><li class="t d">timm · EfficientNetV2</li><li class="t d">OpenCV</li><li class="t d">SAM 2</li><li class="t d">Grounding DINO · OWLv2</li><li class="t d">DINOv2 + FAISS clustering</li><li class="t d">TFLite INT8 on-device</li><li class="t d">ONNX · TensorRT</li><li class="t d">DVC data lineage</li><li class="t e">ROS 2 · LiDAR</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Backend &amp; data</h3><p class="ev">TutorSolve marketplace; the course exam platform</p></div><ul class="tags"><li class="t s">Python</li><li class="t s">SQL</li><li class="t s">Flask</li><li class="t s">REST design</li><li class="t d">FastAPI</li><li class="t d">WebSockets · Socket.IO</li><li class="t d">Celery + Redis</li><li class="t d">MongoDB</li><li class="t d">PostgreSQL · Supabase</li><li class="t d">SQLite · FTS5</li><li class="t d">Stripe · OAuth</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Edge, cloud &amp; ops</h3><p class="ev">Exams on the edge; a 24/7 agent on a Linux VM</p></div><ul class="tags"><li class="t s">Linux · Bash</li><li class="t s">Docker · Compose</li><li class="t d">Cloudflare Workers</li><li class="t d">Durable Objects</li><li class="t d">KV · D1</li><li class="t d">Cloudflare Tunnels</li><li class="t d">systemd</li><li class="t d">GCP VM</li><li class="t d">GitHub Actions</li><li class="t d">Git worktrees</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Frontend &amp; apps</h3><p class="ev">This site, Inkpage, TraceVeil</p></div><ul class="tags"><li class="t s">TypeScript</li><li class="t s">JavaScript</li><li class="t s">HTML · CSS</li><li class="t d">Canvas 2D</li><li class="t d">React 19</li><li class="t d">Vue + Pinia</li><li class="t d">Electron</li><li class="t d">Kotlin · Jetpack Compose</li><li class="t d">Rust</li><li class="t d">Playwright</li><li class="t d">Java</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Security &amp; verification</h3><p class="ev">Exams attacked by agents; signed receipts; a privacy auditor</p></div><ul class="tags"><li class="t s">Adversarial testing</li><li class="t d">HMAC &amp; signed JWTs</li><li class="t d">Per-user key derivation</li><li class="t d">Challenge–response attestation</li><li class="t d">IDOR · SSRF</li><li class="t d">Prompt injection</li><li class="t d">DNS-level tracker detection</li><li class="t d">pytest · Vitest · JUnit</li><li class="t e">Merkle proofs</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Data &amp; statistics</h3><p class="ev">Statistics TA; dashboards; course data analysis</p></div><ul class="tags"><li class="t s">Statistics &amp; inference</li><li class="t s">pandas · NumPy</li><li class="t s">uv · PEP 723</li><li class="t d">Dashboards</li><li class="t e">MLOps</li></ul></div>
+      </div>
+      <div class="term" data-reveal aria-label="My local setup">
+        <div class="term-bar"><i></i><i></i><i></i><span class="mono">the lab</span></div>
+        <pre class="mono"><span style="--i:0"><b>$</b> nvidia-smi --query-gpu=name,memory.total</span><span style="--i:1" class="o">NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB</span><span style="--i:2"><b>$</b> ollama list</span><span style="--i:3" class="o">llama3.2            2.0 GB    qwen2.5-coder:3b   1.9 GB</span><span style="--i:4" class="o">nomic-embed-text   274 MB    mxbai-embed-large  669 MB</span><span style="--i:5"><b>$</b> which uv docker cargo node claude agy</span><span style="--i:6" class="o">uv  docker  cargo  node  claude  agy</span><span style="--i:7"><b>$</b> <u></u></span></pre>
       </div>
     </div>
   </section>

@@ -247,11 +247,11 @@ html:not(.js) .ch{transform:none}
 .t-hero .lead{max-width:36rem;color:var(--soft)}
 @media(max-width:700px){.tds-cta{grid-template-columns:1fr}.tds-cta .go{width:3.4rem;height:3.4rem}}
 /* ───────── 18. Technical depth ───────── */
-.legend{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:clamp(1.5rem,4vw,3rem)}
-.lg{display:inline-flex;align-items:center;gap:.6rem;min-height:40px;padding:0 1.1rem 0 .9rem;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-size:.88rem;color:var(--ink);transition:box-shadow .25s,background-color .25s}
-.lg small{color:var(--soft);font-size:.78rem}
-.lg:hover{box-shadow:inset 0 0 0 1px var(--soft)}
-.lg[aria-pressed=true]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent)}
+.legend{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.3rem;border-radius:99px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:clamp(1.5rem,4vw,3rem)}
+.lg{display:inline-flex;align-items:center;gap:.55rem;min-height:38px;padding:0 1rem 0 .85rem;border:0;border-radius:99px;background:transparent;font:500 .85rem var(--sans);color:var(--soft);cursor:pointer;transition:background-color .3s,color .3s}
+.lg small{display:none}
+.lg:hover{color:var(--strong)}
+.lg[aria-pressed=true]{background:var(--bg);color:var(--strong);box-shadow:0 0 0 1px var(--line)}
 .stack{border-bottom:1px solid var(--line)}
 .srow{display:grid;grid-template-columns:minmax(200px,.34fr) 1fr;gap:clamp(1.25rem,4vw,3rem);padding-block:1.6rem;border-top:1px solid var(--line)}
 .sh h3{font:400 clamp(1.5rem,2.4vw,2rem)/1.1 var(--serif);letter-spacing:-.015em;color:var(--strong)}
