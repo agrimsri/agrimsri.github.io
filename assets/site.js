@@ -347,6 +347,12 @@ if(fine&&!reduced){
   });
 }
 
+/* ── Technical depth: filter tags by how deeply I use them ── */
+(function(){var st=$('#stack-list');if(!st)return;var bs=$$('.lg');
+  bs.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')==='true';
+    bs.forEach(function(x){x.setAttribute('aria-pressed','false')});
+    if(on)delete st.dataset.f;else{b.setAttribute('aria-pressed','true');st.dataset.f=b.dataset.f}})})})();
+
 /* ── CTA card: a soft glow follows the pointer ── */
 $$('.tds-cta').forEach(function(a){a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-r.left)+'px');a.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 

@@ -49,6 +49,7 @@ try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: re
       <nav class="nav" aria-label="Primary">
         <a class="active" href="tds.html" aria-current="page">TDS</a>
         <a href="index.html#projects">Projects</a>
+        <a href="index.html#stack">Stack</a>
         <a href="index.html#experience">Experience</a>
         <a href="index.html#about">About</a>
         <a href="index.html#education">Education</a>
@@ -72,10 +73,11 @@ try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: re
   <nav>
     <a style="--i:0" href="tds.html">TDS</a>
     <a style="--i:1" href="index.html#projects">Projects</a>
-    <a style="--i:2" href="index.html#experience">Experience</a>
-    <a style="--i:3" href="index.html#about">About</a>
-    <a style="--i:4" href="index.html#education">Education &amp; skills</a>
-    <a style="--i:5" href="index.html#contact">Contact</a>
+    <a style="--i:2" href="index.html#stack">Stack</a>
+    <a style="--i:3" href="index.html#experience">Experience</a>
+    <a style="--i:4" href="index.html#about">About</a>
+    <a style="--i:5" href="index.html#education">Education &amp; skills</a>
+    <a style="--i:6" href="index.html#contact">Contact</a>
   </nav>
   <a class="btn primary" href="assets/Agrim_Srivastava_Resume.pdf" style="justify-content:center">Resume</a>
 </aside>
@@ -134,6 +136,23 @@ try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: re
         <li data-reveal><b>Weekend workshops.</b> Short written summaries of the weekend sessions. <a class="tlink" href="https://github.com/agrimsri/tds-workshop-summaries" target="_blank" rel="noopener">Read them ↗</a></li>
         <li data-reveal><b>Design notes.</b> A long set of notes on writing problems that AI can’t shortcut, which I use when proposing new ones.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="hood">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono" data-reveal>04 / Under the hood</p>
+        <h2 class="serif" data-split>The tools<br><em>behind it.</em></h2>
+        <p class="lead" data-reveal>Tag key: solid is daily use, outlined is something I have built with, dashed is still being explored.</p>
+      </div>
+      <div class="stack">
+        <div class="srow" data-reveal><div class="sh"><h3>Platform</h3><p class="ev">Course exams and games on Cloudflare</p></div><ul class="tags"><li class="t d">Cloudflare Workers</li><li class="t d">Durable Objects</li><li class="t d">KV · D1</li><li class="t d">SQLite archives</li><li class="t d">Tunnels</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Realtime</h3><p class="ev">The live team game</p></div><ul class="tags"><li class="t d">WebSockets</li><li class="t d">Durable Objects rooms</li><li class="t d">Phone tilt (DeviceOrientation)</li><li class="t d">Server-side scoring</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Integrity</h3><p class="ev">Making copying pointless</p></div><ul class="tags"><li class="t d">Per-student seeds (HMAC)</li><li class="t d">Signed JWT receipts</li><li class="t d">Per-student key derivation</li><li class="t d">Challenge–response attestation</li><li class="t e">Merkle proofs</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Attack &amp; verify</h3><p class="ev">Breaking my own problems</p></div><ul class="tags"><li class="t s">AI agents as students</li><li class="t d">Red / blue sweeps</li><li class="t d">IDOR · SSRF chains</li><li class="t e">Z3 constraint solving</li><li class="t d">Vitest · node:test</li></ul></div>
+        <div class="srow" data-reveal><div class="sh"><h3>Agents</h3><p class="ev">Teaching and running them</p></div><ul class="tags"><li class="t s">Claude Code</li><li class="t s">Antigravity CLI</li><li class="t d">Telethon</li><li class="t d">systemd on a VM</li></ul></div>
+      </div>
     </div>
   </section>
 
