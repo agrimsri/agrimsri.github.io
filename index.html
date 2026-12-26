@@ -219,6 +219,17 @@ html:not(.js) .ch{transform:none}
 .peek-cap{position:absolute;left:14px;bottom:12px;color:rgba(255,255,255,.7)!important}
 
 /* ───────── 13. Education ───────── */
+.t-pull{font:italic 400 clamp(1.8rem,4.2vw,3.4rem)/1.15 var(--serif);letter-spacing:-.02em;max-width:22ch;color:var(--strong);margin-bottom:2rem}
+.t-who{max-width:36rem;color:var(--soft);margin-bottom:clamp(2.5rem,6vw,4.5rem)}
+.ideas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,7vw,6rem)}
+.ideas li{padding-block:1.6rem 1.9rem;border-top:1px solid var(--line)}
+.ideas h3{font:400 clamp(1.4rem,2.3vw,1.9rem)/1.12 var(--serif);letter-spacing:-.015em;color:var(--strong);margin:.6rem 0 .6rem}
+.ideas p{color:var(--soft);max-width:30rem}
+.did-h{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:400;letter-spacing:-.02em;color:var(--strong);margin:clamp(3rem,7vw,5.5rem) 0 1.5rem}
+.did{list-style:none;margin:0;padding:0;max-width:46rem}
+.did li{padding-block:1.1rem;border-top:1px solid var(--line)}
+.did b{color:var(--strong);font-weight:500}
+.tlink{color:var(--strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em;transition:text-decoration-color .25s}.tlink:hover{text-decoration-color:currentColor}
 .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,6rem)}
 .study h3{font:400 clamp(1.9rem,3.4vw,2.7rem)/1.08 var(--serif);letter-spacing:-.02em;color:var(--strong);margin:.75rem 0 1rem}
 .study p+p{margin-top:1.25rem}
@@ -245,7 +256,7 @@ html:not(.js) .ch{transform:none}
 .foot a{transition:color .25s}.foot a:hover{color:var(--strong)}
 
 /* ───────── 15. Responsive ───────── */
-@media(max-width:1000px){.about-grid,.edu-grid{grid-template-columns:1fr}.cols{padding-left:0;grid-template-columns:1fr}.proj-head{grid-template-columns:minmax(0,1fr) 2rem;grid-template-areas:"idx plus" "title plus" "cat plus";gap:.35rem 1rem}.proj-head .idx{grid-area:idx}.proj-head .proj-title{grid-area:title}.proj-head .cat{grid-area:cat}.proj-head .plus{grid-area:plus}}
+@media(max-width:1000px){.ideas{grid-template-columns:1fr}.about-grid,.edu-grid{grid-template-columns:1fr}.cols{padding-left:0;grid-template-columns:1fr}.proj-head{grid-template-columns:minmax(0,1fr) 2rem;grid-template-areas:"idx plus" "title plus" "cat plus";gap:.35rem 1rem}.proj-head .idx{grid-area:idx}.proj-head .proj-title{grid-area:title}.proj-head .cat{grid-area:cat}.proj-head .plus{grid-area:plus}}
 @media(max-width:800px){
   .nav a:not(.btn),.nav .btn{display:none}.burger{display:grid}
   .role{grid-template-columns:1fr;gap:.6rem}.role .when{padding:0}
@@ -291,10 +302,11 @@ html:not(.js) .ch{transform:none}
     </a>
     <div style="display:flex;align-items:center;gap:.25rem">
       <nav class="nav" aria-label="Primary">
+        <a href="#teaching">Teaching</a>
+        <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education &amp; skills</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
         <a class="btn ghost" href="assets/Agrim_Srivastava_Resume.pdf" style="min-height:36px;padding:0 1rem;font-size:.85rem">Resume</a>
       </nav>
@@ -313,11 +325,12 @@ html:not(.js) .ch{transform:none}
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true" inert>
   <button class="icon-btn close" id="close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <nav>
-    <a style="--i:0" href="#experience">Experience</a>
-    <a style="--i:1" href="#about">About</a>
-    <a style="--i:2" href="#projects">Projects</a>
-    <a style="--i:3" href="#education">Education &amp; skills</a>
-    <a style="--i:4" href="#contact">Contact</a>
+    <a style="--i:0" href="#teaching">Teaching</a>
+    <a style="--i:1" href="#projects">Projects</a>
+    <a style="--i:2" href="#experience">Experience</a>
+    <a style="--i:3" href="#about">About</a>
+    <a style="--i:4" href="#education">Education &amp; skills</a>
+    <a style="--i:5" href="#contact">Contact</a>
   </nav>
   <a class="btn primary" href="assets/Agrim_Srivastava_Resume.pdf" style="justify-content:center">Resume</a>
 </aside>
@@ -350,13 +363,166 @@ html:not(.js) .ch{transform:none}
     </div>
   </div>
 
+  <!-- 01 Teaching -->
+  <section class="section" id="teaching">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono" data-reveal>01 / Teaching</p>
+        <h2 class="serif" data-split>A course that lets you<br><em>use AI for everything.</em></h2>
+        <p class="lead" data-reveal>Tools in Data Science is an IIT Madras course taught by S. Anand. Students may use AI on every problem, so the course has to teach, and test, what AI cannot do alone.</p>
+      </div>
+      <p class="pull scrub t-pull">“Delegate what AI can do. Learn what AI can’t.”</p>
+      <p class="t-who" data-reveal>Since May 2026 I have been a teaching assistant on the course. I help write the problems, build the systems that check them, and run the exams. These are the ideas we work from.</p>
+      <ol class="ideas">
+        <li data-reveal><span class="mono">01</span><h3>The problems are the lesson</h3><p>No lectures to memorise. Students learn by working through real problems, with an AI tutor beside them.</p></li>
+        <li data-reveal><span class="mono">02</span><h3>Copying is allowed, so make it pointless</h3><p>Everyone gets their own version of a problem, built from their own email address. A borrowed answer fails. Understanding the method still works.</p></li>
+        <li data-reveal><span class="mono">03</span><h3>Attack your own test</h3><p>Before students see a problem, we send AI agents to try to beat it. Whatever breaks, we fix.</p></li>
+        <li data-reveal><span class="mono">04</span><h3>Put the hard part where AI can’t reach</h3><p>Working with other people, predicting what has not happened yet, and using live systems that change while you use them.</p></li>
+        <li data-reveal><span class="mono">05</span><h3>Checking beats doing</h3><p>The skill that matters is being right 99 times out of 100, not “it worked once when I tried it”.</p></li>
+        <li data-reveal><span class="mono">06</span><h3>Measure it and share what you learn</h3><p>Results, failures and design discussions are shared openly, so mistakes are found sooner.</p></li>
+      </ol>
+      <h3 class="did-h serif" data-reveal>What I did with them</h3>
+      <ul class="did">
+        <li data-reveal><b>Eight hands-on problems.</b> Students build small web services that an automated checker then tests. Every student gets different data, so each one needs a real working solution.</li>
+        <li data-reveal><b>Then I tried to break them.</b> I had independent AI agents play capable students against the real checker. All eight could be solved. Three could be beaten by passing around one script, so I tightened two and added a check that proves a service belongs to the student who submitted it.</li>
+        <li data-reveal><b>A live team game.</b> Four students steer one marker by tilting their phones. It only works if they coordinate, which no single AI can do for them.</li>
+        <li data-reveal><b>Teaching sessions.</b> I wrote sessions on running AI agents unattended, and why that is risky when they read messages from strangers, and a step-by-step build of a search-and-answer system. Public notes: <a class="tlink" href="https://github.com/agrimsri/tds-workshop-summaries" target="_blank" rel="noopener">workshop summaries ↗</a> and <a class="tlink" href="https://github.com/agrimsri/rag-from-scratch-to-sota" target="_blank" rel="noopener">search from scratch ↗</a>.</li>
+        <li data-reveal><b>Design notes.</b> A long set of notes on writing problems AI can’t shortcut, which I use when proposing new ones.</li>
+        <li data-reveal><b>Running the exams.</b> Helped administer more than 19 exams and assignments over two terms.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 Projects -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono" data-reveal>02 / Selected projects</p>
+        <h2 class="serif" data-split>Problems worth<br><em>getting into.</em></h2>
+      </div>
+      <div class="projs" id="projs">
+
+        <article class="proj open" data-art="tutorsolve" data-name="TutorSolve">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="true" aria-controls="p1">
+            <span class="mono idx">01 / 06 · 2025–26</span>
+            <span class="proj-title">A marketplace with real workflows</span>
+            <span class="mono cat">Independent client project</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p1"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>TutorSolve</b><span class="mono">Live product · Full stack</span></div>
+              <p class="desc">A live assignment marketplace connecting students with vetted subject experts.</p>
+              <div class="detail"><h4>Engineering the transaction</h4><p>Built the student, expert and admin sides of the site: verified quotes, payment held in milestones and released on approval, protected file previews, and live chat. Added background jobs for the work around each transaction.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/tutorsolve-website" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
+        </article>
+
+        <article class="proj" data-art="inkpage" data-name="Inkpage">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p2">
+            <span class="mono idx">02 / 06 · 2025–26</span>
+            <span class="proj-title">Your notes. Still yours.</span>
+            <span class="mono cat">Independent product</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p2"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Inkpage</b><span class="mono">Desktop app · Local first</span></div>
+              <p class="desc">A cross-platform infinite-canvas notes app, built around local storage and a path out of proprietary OneNote archives.</p>
+              <div class="detail"><h4>Reading a closed file format</h4><p>Wrote a reader for OneNote’s closed file format, so text, images and pen strokes can be moved into open data. Added fast full-text search, all running on your own machine.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/inkpage" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
+        </article>
+
+        <article class="proj" data-art="traceveil" data-name="TraceVeil">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p3">
+            <span class="mono idx">03 / 06 · 2025–26</span>
+            <span class="proj-title">Consent, before the first packet</span>
+            <span class="mono cat">Team project · Team Kernel Panic</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p3"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>TraceVeil</b><span class="mono">Android · Privacy</span></div>
+              <p class="desc">A team-built Android privacy auditor that checks whether apps contact tracking services before a person gives consent.</p>
+              <div class="detail"><h4>Inspecting locally, without root</h4><p>The app watches which servers an app contacts and uses a small on-device model to spot manipulative consent screens. Nothing leaves the phone, and a test setup flags apps that track before asking.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/IQOO-Kernel-Panic" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
+        </article>
+
+
+        <article class="proj" data-art="steel" data-name="Steel defect detection">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p5">
+            <span class="mono idx">04 / 06 · 2024–26</span>
+            <span class="proj-title">Small defects. High-resolution eyes.</span>
+            <span class="mono cat">Kaggle competition</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p5"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Steel defect detection</b><span class="mono">Computer vision</span></div>
+              <p class="desc">A steel-surface inspection model designed for thin scratches and rare defects in high-resolution grayscale images.</p>
+              <div class="detail"><h4>Keep the tiny signal</h4><p>Designed the model to keep fine detail instead of shrinking it away, and combined several training and averaging tricks. It scored 0.694 on the competition’s overlap metric, in the top 19% of entries.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/industrial-surface-defect-detection" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
+        </article>
+
+        <article class="proj" data-art="nutri" data-name="Nutri Agent">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p6">
+            <span class="mono idx">05 / 06 · 2026</span>
+            <span class="proj-title">Food context matters.</span>
+            <span class="mono cat">Applied AI · Active project</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p6"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Nutri Agent</b><span class="mono">Photos · AI agents</span></div>
+              <p class="desc">A nutrition assistant built around Indian meals, portions, ingredients, and the safety limits of generated advice.</p>
+              <div class="detail"><h4>Make the answer earn its confidence</h4><p>One coordinating agent decides whether to read a meal photo, look up facts, or use nutrition data. A custom dataset covers regional dishes and everyday portions, and a safety layer checks advice before a person sees it.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/nutri_agent" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
+        </article>
+
+        <article class="proj" data-art="rag" data-name="Teaching Assistant RAG">
+          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p7">
+            <span class="mono idx">06 / 06 · 2025–26</span>
+            <span class="proj-title">Answers with their sources</span>
+            <span class="mono cat">Teaching tool · IIT Madras</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="proj-body" id="p7"><div class="inner"><div class="cols">
+            <div>
+              <div class="name"><b>Teaching Assistant RAG</b><span class="mono">Search · Education</span></div>
+              <p class="desc">A course-support assistant that grounds answers in official material and resolved student discussions.</p>
+              <div class="detail"><h4>Retrieve, cite, or say it doesn’t know</h4><p>Indexed more than 100 resolved forum threads alongside the course material. It answers only from those sources, shows where each answer came from, and sends off-topic questions to a human.</p></div>
+              <a class="repo" href="https://github.com/agrimsri/Teaching-Assistant-RAG-Implementation" target="_blank" rel="noopener">View repository ↗</a>
+            </div>
+            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
+          </div></div></div>
+        </article>
+
+
+      </div>
+    </div>
+  </section>
+
   <!-- 01 Experience -->
   <section class="section" id="experience">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono" data-reveal>01 / Experience</p>
+        <p class="mono" data-reveal>03 / Experience</p>
         <h2 class="serif" data-split>People, systems,<br><em>and the work between.</em></h2>
-        <p class="lead" data-reveal>Teaching, product engineering, and a close look at what makes technology useful in real life.</p>
+        <p class="lead" data-reveal>Teaching, product engineering, and a close look at what makes technology useful.</p>
       </div>
       <div class="roles" id="roles">
         <span class="tl" id="tl" aria-hidden="true"></span>
@@ -364,37 +530,20 @@ html:not(.js) .ch{transform:none}
           <p class="mono when">May 2026 — Present · IIT Madras</p>
           <div>
             <h3>Teaching Assistant &amp; Exam Administrator</h3>
-            <p class="org">Tools in Data Science · working with S. Anand and the course team</p>
-            <p>The course treats AI as a practical tool while keeping responsibility with the person using it. The emphasis is on checking generated answers, understanding system boundaries, and reasoning through the cases where a tool fails—not accepting output on trust.</p>
-            <h4>Assessment &amp; operations</h4>
-            <p>Help design dynamic, seed-randomized assignments and server-side checks that test whether a solution holds up when conditions change. Administer exam workflows across 19+ assessments using Cloudflare Workers, Durable Objects, and SQLite archives.</p>
-            <h4>Teaching &amp; mentorship</h4>
-            <p>Support students with Python and CLI workflows, FastAPI and Docker, local model serving with vLLM and Ollama, prompt caching, WebMCP, and multi-agent coordination. I also answer technical questions and help learners debug their own setup.</p>
-          </div>
-        </article>
-        <article class="role">
-          <p class="mono when">2026 — Present · IIT Madras</p>
-          <div>
-            <h3>Tech Intern · Study Portal</h3>
-            <p class="org">Student-facing infrastructure across IIT Madras programmes</p>
-            <p>I contribute to the study portal and its programme microsites, improving how course and faculty data moves from structured source files into published pages.</p>
-            <ul>
-              <li>Modernize static-site generation and shared portal templates.</li>
-              <li>Add schema checks that catch incomplete or inconsistent programme data before release.</li>
-              <li>Work across staged changes and production branches; contribute to the portal and IIM Udaipur microsite.</li>
-            </ul>
+            <p class="org">Tools in Data Science · with S. Anand and the course team</p>
+            <p>I help design the problems, build the systems that check students’ work, run the exams, and answer questions. The full story is in <a class="tlink" href="#teaching">Teaching</a>.</p>
           </div>
         </article>
         <article class="role">
           <p class="mono when">February — April 2026 · annam.ai</p>
           <div>
             <h3>Software Development Engineer Intern</h3>
-            <p class="org">Live cohost polling and question-generation platform</p>
-            <p>I shipped seven verified production commits across the React and TypeScript platform, improving the experience for hosts, cohosts, and participants during live sessions.</p>
+            <p class="org">Live polling and question platform</p>
+            <p>I worked on a live polling and quiz platform used during online sessions, improving the experience for hosts and participants.</p>
             <ul>
-              <li>Built interval-based question generation from lecture segments and fixed the first-segment edge case.</li>
-              <li>Closed an authorization bug that allowed an unprivileged user to end a room.</li>
-              <li>Corrected participant and timer synchronization, and replaced disruptive full-page errors with non-blocking feedback.</li>
+              <li>Built automatic question generation from lecture segments.</li>
+              <li>Fixed a bug that let the wrong person end a live session.</li>
+              <li>Fixed timers and participant counts drifting out of sync, and replaced disruptive error pages with gentle messages.</li>
             </ul>
           </div>
         </article>
@@ -405,7 +554,7 @@ html:not(.js) .ch{transform:none}
             <p class="org">Statistics for Data Science I &amp; II</p>
             <p>Ran review sessions on probability and statistical inference, evaluated student submissions, and responded to course questions on Discourse.</p>
             <ul>
-              <li>Built a citation-grounded retrieval assistant over course materials and more than 100 resolved forum threads.</li>
+              <li>Built an assistant that answers from course material and more than 100 resolved forum threads, and cites its sources.</li>
               <li>Helped students connect statistical concepts with the practical details of assignments and tools.</li>
             </ul>
           </div>
@@ -422,7 +571,7 @@ html:not(.js) .ch{transform:none}
     </svg>
     <div class="wrap">
       <div class="section-head">
-        <p class="mono" data-reveal>02 / About</p>
+        <p class="mono" data-reveal>04 / About</p>
         <h2 class="serif" data-split>Curious by nature.<br><em>Grounded in the details.</em></h2>
       </div>
       <div class="about-grid">
@@ -437,168 +586,11 @@ html:not(.js) .ch{transform:none}
     </div>
   </section>
 
-  <!-- 03 Projects -->
-  <section class="section" id="projects">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="mono" data-reveal>03 / Selected projects</p>
-        <h2 class="serif" data-split>Problems worth<br><em>getting into.</em></h2>
-      </div>
-      <div class="projs" id="projs">
-
-        <article class="proj open" data-art="tutorsolve" data-name="TutorSolve">
-          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="true" aria-controls="p1">
-            <span class="mono idx">01 / 08 · 2025–26</span>
-            <span class="proj-title">A marketplace with real workflows</span>
-            <span class="mono cat">Independent client project</span>
-            <span class="plus" aria-hidden="true"></span>
-          </button></h3>
-          <div class="proj-body" id="p1"><div class="inner"><div class="cols">
-            <div>
-              <div class="name"><b>TutorSolve</b><span class="mono">Live product · Full stack</span></div>
-              <p class="desc">A live assignment marketplace connecting students with vetted subject experts.</p>
-              <div class="detail"><h4>Engineering the transaction</h4><p>Built the student, expert, and admin workflows around verified quotations, funded milestones, approval-based release, and protected file previews. Added real-time chat and background task handling for the work around each transaction.</p></div>
-              <a class="repo" href="https://github.com/agrimsri/tutorsolve-website" target="_blank" rel="noopener">View repository ↗</a>
-            </div>
-            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
-          </div></div></div>
-        </article>
-
-        <article class="proj" data-art="inkpage" data-name="Inkpage">
-          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p2">
-            <span class="mono idx">02 / 08 · 2025–26</span>
-            <span class="proj-title">Your notes. Still yours.</span>
-            <span class="mono cat">Independent product</span>
-            <span class="plus" aria-hidden="true"></span>
-          </button></h3>
-          <div class="proj-body" id="p2"><div class="inner"><div class="cols">
-            <div>
-              <div class="name"><b>Inkpage</b><span class="mono">Desktop systems · Local first</span></div>
-              <p class="desc">A cross-platform infinite-canvas notes app, built around local storage and a path out of proprietary OneNote archives.</p>
-              <div class="detail"><h4>Reading a closed file format</h4><p>Implemented a Rust parser for OneNote’s revision store and page structures, then mapped rich text, images, and pen strokes into open data. Added SQLite FTS5 search and a local server connecting the Rust core to the canvas UI.</p></div>
-              <a class="repo" href="https://github.com/agrimsri/inkpage" target="_blank" rel="noopener">View repository ↗</a>
-            </div>
-            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
-          </div></div></div>
-        </article>
-
-        <article class="proj" data-art="traceveil" data-name="TraceVeil">
-          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p3">
-            <span class="mono idx">03 / 08 · 2025–26</span>
-            <span class="proj-title">Consent, before the first packet</span>
-            <span class="mono cat">Team project · Team Kernel Panic</span>
-            <span class="plus" aria-hidden="true"></span>
-          </button></h3>
-          <div class="proj-body" id="p3"><div class="inner"><div class="cols">
-            <div>
-              <div class="name"><b>TraceVeil</b><span class="mono">Android · Privacy engineering</span></div>
-              <p class="desc">A team-built Android privacy auditor that checks whether apps contact tracking services before a person gives consent.</p>
-              <div class="detail"><h4>Inspecting locally, without root</h4><p>Combined an Android VpnService DNS inspector with an on-device INT8 TensorFlow Lite model for dark-pattern detection. The project includes a Python device-testing CLI and a GitHub Actions gate for pre-consent network activity.</p></div>
-              <a class="repo" href="https://github.com/agrimsri/IQOO-Kernel-Panic" target="_blank" rel="noopener">View repository ↗</a>
-            </div>
-            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
-          </div></div></div>
-        </article>
-
-        <article class="proj" data-art="crawler" data-name="Code-Crawler">
-          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p4">
-            <span class="mono idx">04 / 08 · 2025–26</span>
-            <span class="proj-title">A map through the codebase</span>
-            <span class="mono cat">Developer tools · Agent retrieval</span>
-            <span class="plus" aria-hidden="true"></span>
-          </button></h3>
-          <div class="proj-body" id="p4"><div class="inner"><div class="cols">
-            <div>
-              <div class="name"><b>Code-Crawler</b><span class="mono">Code intelligence · MCP</span></div>
-              <p class="desc">A local code intelligence engine that helps coding agents find symbols, understand dependencies, and trace calls.</p>
-              <div class="detail"><h4>Search across three kinds of context</h4><p>Routes queries across Tantivy BM25, LanceDB semantic search, and SCIP code graphs with reciprocal-rank fusion. Syntax-aware chunking, caller/callee pointers, and Merkle-based incremental indexing preserve useful structure as a repository changes.</p></div>
-              <a class="repo" href="https://github.com/agrimsri/code-crawler" target="_blank" rel="noopener">View repository ↗</a>
-            </div>
-            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
-          </div></div></div>
-        </article>
-
-        <article class="proj" data-art="steel" data-name="Steel defect detection">
-          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p5">
-            <span class="mono idx">05 / 08 · 2024–26</span>
-            <span class="proj-title">Small defects. High-resolution eyes.</span>
-            <span class="mono cat">Kaggle competition</span>
-            <span class="plus" aria-hidden="true"></span>
-          </button></h3>
-          <div class="proj-body" id="p5"><div class="inner"><div class="cols">
-            <div>
-              <div class="name"><b>Steel defect detection</b><span class="mono">Computer vision · Segmentation</span></div>
-              <p class="desc">A steel-surface inspection model designed for thin scratches and rare defects in high-resolution grayscale images.</p>
-              <div class="detail"><h4>Keep the tiny signal</h4><p>Used a single-channel EfficientNetV2-S encoder with a stride-2 feature pyramid to retain fine boundaries. Combined Dice and weighted classification losses with stochastic weight averaging and four-view test-time augmentation; reached a 0.69420 leaderboard Dice score (top 18.8%).</p></div>
-              <a class="repo" href="https://github.com/agrimsri/industrial-surface-defect-detection" target="_blank" rel="noopener">View repository ↗</a>
-            </div>
-            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
-          </div></div></div>
-        </article>
-
-        <article class="proj" data-art="nutri" data-name="Nutri Agent">
-          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p6">
-            <span class="mono idx">06 / 08 · 2026</span>
-            <span class="proj-title">Food context matters.</span>
-            <span class="mono cat">Applied AI · Active project</span>
-            <span class="plus" aria-hidden="true"></span>
-          </button></h3>
-          <div class="proj-body" id="p6"><div class="inner"><div class="cols">
-            <div>
-              <div class="name"><b>Nutri Agent</b><span class="mono">Multimodal · Multi-agent</span></div>
-              <p class="desc">A nutrition assistant built around Indian meals, portions, ingredients, and the safety limits of generated advice.</p>
-              <div class="detail"><h4>Make the answer earn its confidence</h4><p>A LangGraph supervisor routes between image understanding, retrieval, and structured nutrition data. A custom food dataset covers regional dishes and everyday portion terms; a guard layer checks recommendations and adversarial prompts before they reach a user.</p></div>
-              <a class="repo" href="https://github.com/agrimsri/nutri_agent" target="_blank" rel="noopener">View repository ↗</a>
-            </div>
-            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
-          </div></div></div>
-        </article>
-
-        <article class="proj" data-art="rag" data-name="Teaching Assistant RAG">
-          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p7">
-            <span class="mono idx">07 / 08 · 2025–26</span>
-            <span class="proj-title">Answers with their sources</span>
-            <span class="mono cat">Teaching tool · IIT Madras</span>
-            <span class="plus" aria-hidden="true"></span>
-          </button></h3>
-          <div class="proj-body" id="p7"><div class="inner"><div class="cols">
-            <div>
-              <div class="name"><b>Teaching Assistant RAG</b><span class="mono">Information retrieval · Education</span></div>
-              <p class="desc">A course-support assistant that grounds answers in official material and resolved student discussions.</p>
-              <div class="detail"><h4>Retrieve, cite, or say it doesn’t know</h4><p>Indexed more than 100 resolved Discourse threads alongside the course curriculum. Retrieval returns relevant passages with source references; response instructions limit the model to that context and route out-of-syllabus questions back to a human TA.</p></div>
-              <a class="repo" href="https://github.com/agrimsri/Teaching-Assistant-RAG-Implementation" target="_blank" rel="noopener">View repository ↗</a>
-            </div>
-            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
-          </div></div></div>
-        </article>
-
-        <article class="proj" data-art="study" data-name="Study portal &amp; microsites">
-          <h3 class="proj-h"><button class="proj-head" type="button" aria-expanded="false" aria-controls="p8">
-            <span class="mono idx">08 / 08 · 2026</span>
-            <span class="proj-title">One portal. Many programmes.</span>
-            <span class="mono cat">Production infrastructure · IIT Madras</span>
-            <span class="plus" aria-hidden="true"></span>
-          </button></h3>
-          <div class="proj-body" id="p8"><div class="inner"><div class="cols">
-            <div>
-              <div class="name"><b>Study portal &amp; microsites</b><span class="mono">Web infrastructure · Tech intern</span></div>
-              <p class="desc">Shared site-generation infrastructure for student portals and programme microsites across multiple academic divisions.</p>
-              <div class="detail"><h4>Make updates safer to publish</h4><p>Contributed 41 verified commits across the main portal and IIM Udaipur microsite. Work spans data schemas, Pelican builds, Jinja2 templates, responsive navigation, staged releases, and an integrated student-query assistant.</p></div>
-              <a class="repo" href="https://github.com/study-iitm/study-iitm-website" target="_blank" rel="noopener">View repository ↗</a>
-            </div>
-            <canvas class="art" width="720" height="540" aria-hidden="true"></canvas>
-          </div></div></div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
   <!-- 04 Education -->
   <section class="section" id="education">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono" data-reveal>04 / Education &amp; practice</p>
+        <p class="mono" data-reveal>05 / Education &amp; practice</p>
         <h2 class="serif" data-split>Built on<br><em>good roots.</em></h2>
         <p class="lead" data-reveal>A foundation in data science, shaped by software engineering, systems work, and a habit of staying curious.</p>
       </div>
@@ -611,14 +603,17 @@ html:not(.js) .ch{transform:none}
         </article>
         <dl class="skills" data-reveal>
           <div><dt class="mono">Build</dt><dd>Python · TypeScript · JavaScript · SQL · Java</dd></div>
-          <div><dt class="mono">Systems</dt><dd>Linux · Docker · Cloudflare Workers · distributed workflows</dd></div>
-          <div><dt class="mono">Intelligence</dt><dd>Retrieval · multi-agent systems · evaluation · computer vision</dd></div>
+          <div><dt class="mono">Systems</dt><dd>Linux · Docker · Cloudflare · web services</dd></div>
+          <div><dt class="mono">Intelligence</dt><dd>Search · AI agents · testing AI · computer vision</dd></div>
           <div><dt class="mono">Practice</dt><dd>Clear writing · teaching · debugging · careful review</dd></div>
         </dl>
       </div>
       <div class="creed"><span aria-hidden="true">✳</span><p class="scrub">Start from evidence. Make complexity earn its place. Leave things easier to understand.</p></div>
     </div>
   </section>
+
+
+
 
   <!-- 05 Contact -->
   <section class="contact" id="contact">
@@ -627,7 +622,7 @@ html:not(.js) .ch{transform:none}
         <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circ" textLength="270" lengthAdjust="spacing">Say hello · Write me an email · Say hello ·</textPath></text></svg>
         <span>↗</span>
       </a>
-      <p class="mono" data-reveal>05 / Contact · the next chapter</p>
+      <p class="mono" data-reveal>06 / Contact · the next chapter</p>
       <h2 class="serif" data-split>Have a good<br><em>problem in mind?</em></h2>
       <p class="lead" data-reveal>I’m always interested in thoughtful teams, interesting systems, and ideas worth making real.</p>
       <div class="links" data-reveal>
