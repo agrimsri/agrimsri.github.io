@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching in Tools in Data Science — Agrim Srivastava</title>
+<meta name="description" content="What I build and teach in Tools in Data Science, an IIT Madras course where students may use AI for everything.">
+<meta property="og:title" content="Teaching in Tools in Data Science — Agrim Srivastava">
+<meta property="og:description" content="The ideas, the problems, the games and the sessions.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<script>
+/* Before first paint: theme (saved choice, else system) and the .js hook. */
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+var d=document.documentElement;d.dataset.theme=t;d.classList.add('js');
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f5f5f3':'#111111';
+try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('loading')}catch(e){}})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z' fill='%23d4c2a1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="pre" aria-hidden="true">
+  <div class="pre-top"><svg viewBox="0 0 40 40"><path d="M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z"/></svg></div>
+  <p class="pre-word"><i></i><span id="pre-word">Hello</span></p>
+  <span class="pre-count" id="pre-count">0</span>
+</div>
+
+<div class="cur" aria-hidden="true">
+  <svg viewBox="0 0 40 40"><path d="M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z"/></svg>
+  <span class="cur-label" id="cur-label">Open</span>
+</div>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="bar" id="home">
+  <div class="wrap bar-in">
+    <a class="brand" href="index.html#home" aria-label="Agrim Srivastava, back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 23 16 38 20 23 23 20 38 17 23 2 20 17 16Z"/></svg>
+      Agrim Srivastava
+    </a>
+    <div style="display:flex;align-items:center;gap:.25rem">
+      <nav class="nav" aria-label="Primary">
+        <a class="active" href="tds.html" aria-current="page">TDS</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="btn ghost" href="assets/Agrim_Srivastava_Resume.pdf" style="min-height:36px;padding:0 1rem;font-size:.85rem">Resume</a>
+      </nav>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.1A8.5 8.5 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn burger" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true" inert>
+  <button class="icon-btn close" id="close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <nav>
+    <a style="--i:0" href="tds.html">TDS</a>
+    <a style="--i:1" href="index.html#projects">Projects</a>
+    <a style="--i:2" href="index.html#experience">Experience</a>
+    <a style="--i:3" href="index.html#about">About</a>
+    <a style="--i:4" href="index.html#education">Education &amp; skills</a>
+    <a style="--i:5" href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn primary" href="assets/Agrim_Srivastava_Resume.pdf" style="justify-content:center">Resume</a>
+</aside>
+
+<main id="main">
+  <section class="t-hero wrap" aria-label="Introduction">
+    <p class="mono rise" style="--rd:.5s">Tools in Data Science · IIT Madras · since May 2026</p>
+    <h1 class="serif" data-split>What AI can’t do<br><em>is the syllabus.</em></h1>
+    <p class="lead rise" style="--rd:.9s">Tools in Data Science is a course taught by S. Anand. Students may use AI on every problem, so the course has to teach, and test, what AI cannot do alone. I am a teaching assistant: I help write the problems, build the systems that check them, run the exams, and teach sessions.</p>
+  </section>
+
+  <section class="section" id="ideas">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono" data-reveal>01 / The ideas</p>
+        <h2 class="serif" data-split>What we<br><em>work from.</em></h2>
+        <p class="lead" data-reveal>These come from the way S. Anand designs the course. Everything below is an attempt to live by them.</p>
+      </div>
+      <p class="pull scrub t-pull">“Delegate what AI can do. Learn what AI can’t.”</p>
+      <ol class="ideas">
+        <li data-reveal><span class="mono">01</span><h3>The problems are the lesson</h3><p>No lectures to memorise. Students learn by working through real problems, with an AI tutor beside them.</p></li>
+        <li data-reveal><span class="mono">02</span><h3>Copying is allowed, so make it pointless</h3><p>Everyone gets their own version of a problem, built from their own email address. A borrowed answer fails. Understanding the method still works.</p></li>
+        <li data-reveal><span class="mono">03</span><h3>Attack your own test</h3><p>Before students see a problem, we send AI agents to try to beat it. Whatever breaks, we fix.</p></li>
+        <li data-reveal><span class="mono">04</span><h3>Put the hard part where AI can’t reach</h3><p>Working with other people, predicting what has not happened yet, and using live systems that change while you use them.</p></li>
+        <li data-reveal><span class="mono">05</span><h3>Checking beats doing</h3><p>The skill that matters is being right 99 times out of 100, not “it worked once when I tried it”.</p></li>
+        <li data-reveal><span class="mono">06</span><h3>Measure it and share what you learn</h3><p>Results, failures and design discussions are shared openly, so mistakes are found sooner.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="build">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono" data-reveal>02 / What I build</p>
+        <h2 class="serif" data-split>Problems that<br><em>test themselves.</em></h2>
+      </div>
+      <ul class="did">
+        <li data-reveal><b>Eight hands-on problems.</b> Students build small web services that an automated checker then tests. Every student gets different data, so each one needs a real working solution, not a borrowed one.</li>
+        <li data-reveal><b>Then I tried to break them.</b> I had independent AI agents play capable students against the real checker. All eight could be solved. Three could be beaten by passing around one script, so I tightened two and added a check that proves a service belongs to the student who submitted it.</li>
+        <li data-reveal><b>A live team game.</b> Four students steer one marker by tilting their phones. It only works if they coordinate, which an AI working alone cannot do for them.</li>
+        <li data-reveal><b>Running the exams.</b> Helped administer more than 19 exams and assignments over two terms.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="teach">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono" data-reveal>03 / What I teach</p>
+        <h2 class="serif" data-split>Sessions for<br><em>real situations.</em></h2>
+      </div>
+      <ul class="did">
+        <li data-reveal><b>Agents in the wild.</b> A 90-minute session on what it takes to run an AI agent that works while you sleep, why it is risky when it reads messages from strangers, and what it still cannot do on its own, such as agreeing with other people.</li>
+        <li data-reveal><b>A project build-along.</b> A walk through one course project for students new to servers and agents: split the problem into pieces, build each one, check each one, and treat an agent’s “done” as a claim to verify.</li>
+        <li data-reveal><b>Search and answer, from scratch.</b> A step-by-step build of a system that answers questions from documents and shows its sources. <a class="tlink" href="https://github.com/agrimsri/rag-from-scratch-to-sota" target="_blank" rel="noopener">Public notes ↗</a></li>
+        <li data-reveal><b>Weekend workshops.</b> Short written summaries of the weekend sessions. <a class="tlink" href="https://github.com/agrimsri/tds-workshop-summaries" target="_blank" rel="noopener">Read them ↗</a></li>
+        <li data-reveal><b>Design notes.</b> A long set of notes on writing problems that AI can’t shortcut, which I use when proposing new ones.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <p class="mono" data-reveal>Back to the rest</p>
+      <h2 class="serif" data-split>That was the<br><em>teaching side.</em></h2>
+      <p class="lead" data-reveal>The projects and the rest of the story are on the main page.</p>
+      <div class="links" data-reveal>
+        <a class="btn primary" data-mag href="index.html">Back to the portfolio <span aria-hidden="true">↖</span></a>
+        <a class="btn ghost" data-mag href="mailto:agrimsri26@gmail.com">Write me an email <span aria-hidden="true">↗</span></a>
+      </div>
+      <footer class="foot">
+        <span>© 2026 Agrim Srivastava</span>
+        <a href="#home">Back to the top ↑</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
